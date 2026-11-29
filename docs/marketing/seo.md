@@ -13,9 +13,32 @@ for directories. Competitor facts come only from `docs/marketing/competitors/`.
 - **No keyword-volume data was used**: no keyword tool was queried. Volume and difficulty words
   below ("head", "mid", "long tail") are judgement from the SERP shape and the brands in it.
 - Since 2026-11-02 Google Search Console is verified for the domain property `freero.app` and
-  `https://freero.app/sitemap.xml` is submitted (read as a sitemap index, status Success). After
-  4–6 weeks of data, replace the judgement column with real impressions and positions and re-order
-  the backlog.
+  `https://freero.app/sitemap.xml` is submitted (read as a sitemap index, status Success).
+
+## Google Search Console baseline (2026-11-29, covering 2026-11-01 to 2026-11-28)
+
+First 28 days of Search Console data for `sc-domain:freero.app`:
+
+- **Totals:** 69 clicks · 11,268 impressions · 0.6% avg CTR · 15.6 avg position.
+- **Indexing:** 676 / 710 sitemap pages indexed (95.2%); 0 Soft 404s; 2 "Crawled - currently not
+  indexed" (`llms.txt`, `/templates/persuasive-essay-planner`); 35 "Discovered - currently not
+  indexed" (including `/integrations/microsoft-teams-app`, `/integrations/webhooks`, and
+  `/templates/category/diagrams` — enriched and submitted via IndexNow on 2026-11-29).
+- **External links:** 15 links across 4 referring domains (`mcpservers.org`: 11, `github.com`: 2,
+  `allmcpservers.com`: 1, `laudex.dev`: 1).
+- **Brand collision:** Query `freero` sits at position 5.8 (203 imp, 17 clicks, 8.4% CTR) because a
+  long-running Ragnarok Online private server (`FreeRO`, `freero.web.id`, `r/RagnarokOnline`) shares
+  the name. Off-site entity listings and `Organization.sameAs` links are the main lever to
+  disambiguate Freero the whiteboard.
+- **Page-1 / near-Page-1 commercial quick wins (pushing pos 5–16 into top 3 via authority):**
+  - `/answers/free-whiteboard-with-sso`: pos 6.0 (94 imp, 0 clicks; `whiteboard tool with sso` pos 5.3,
+    `whiteboard platform with audit logs` pos 7.3) — high-intent B2B query already mid-page-1.
+  - `/vs/miro`: pos 13.5 (27 imp, 4 clicks, **14.8% CTR** on page 2).
+  - `/features/online-whiteboard`: pos 9.9 (45 imp, 4 clicks, 8.9% CTR).
+  - `/open-source`: pos 16.3 (102 imp, 1 click; `mural open source` 40 imp at pos 24.5).
+  - Engineering templates: `/templates/category/engineering` (4,681 imp, pos 6.3),
+    `/templates/release-notes-draft` (724 imp, pos 6.3), `/templates/migration-plan` (528 imp, pos 6.8),
+    `/templates/competitor-comparison` (471 imp, pos 5.4).
 
 ## What we learned from the SERPs (2026-11-02)
 
@@ -312,8 +335,8 @@ months ago** (counted from a tagged release), **submitted by a human: "Machine/L
 contributions are not allowed and will result in a ban"**, descriptions under 250 characters
 without the words "open-source", "free" or "self-hosted", "(alternative to …)" appended.
 
-- **Not eligible yet**: the repository was created on 2026-10-27 and has no tagged release. Earliest
-  filing: four months after the first release (a `v0.1.0` tagged in November 2026 → March 2027).
+- **Not eligible yet**: `v0.1.0` was tagged on `2026-11-06`. Earliest filing (4-month rule):
+  **2027-03-06**.
 - **When eligible, the owner files this by hand** (`software/freero.yml`):
 
   ```yaml
@@ -389,10 +412,10 @@ Limits per Product Hunt's launch guide (2026-11-02): tagline ≤ 60 characters, 
   > runs from one Docker image.
   >
   > I'd love feedback on the agent workflow, and on what would make you move a team over.
-- **Gallery**: 1270×760 crops of the site screenshots (`apps/site/src/assets/shots/*-1600.webp`:
-  workshop, proposal, review, tracker, kanban, mindmap, flowchart, control-room).
+- **Gallery**: 1270×760 PNGs already exported to `docs/marketing/directory-assets/gallery/`
+  (`workshop`, `proposal`, `review`, `tracker`, `kanban`, `mindmap`, `flowchart`, `control-room`).
 - **Needs from the owner**: a Product Hunt account (personal, not a company account), a launch date
-  (Tuesday–Thursday, 00:01 PT), the gallery images exported to PNG, a 1-minute demo video (optional).
+  (Tuesday–Thursday, 00:01 PT), and a 1-minute demo video (optional).
 
 ### Hacker News (Show HN)
 
@@ -420,6 +443,59 @@ that people can try, "ideally without barriers such as signups or emails"; no la
   > Demo board (no sign-up to look): <public board link>. Hosted: https://freero.app.
   > Happy to answer questions about the CRDT layer, the layout-from-structure API or the MCP side.
 - **Needs from the owner**: the public demo board link; be around for the first hours to answer.
+
+### Reddit launch posts (`r/selfhosted`, `r/ClaudeAI`, `r/mcp`)
+
+Post authentically from a real account (space posts out across different days; stick around to answer
+technical questions; never cross-post identical copy).
+
+#### `r/selfhosted`
+- **Title:** `Freero – MIT-licensed self-hosted Miro alternative in one Docker image (real-time Yjs, SSO/SCIM, built-in MCP server)`
+- **Body:**
+  > I built **Freero**, an open-source (MIT) real-time collaborative whiteboard that runs from a single Docker image (`ghcr.io/antonber/freero`) — no separate collaboration server needed.
+  >
+  > **Why I built it:** Self-hosting Excalidraw with real-time persistence takes extra moving parts, and commercial whiteboards lock SSO/SCIM, audit logs, and board counts behind per-seat tiers. Freero includes everything out of the box with no paid tier or license gate.
+  >
+  > **What's inside:**
+  > - Infinite canvas (Yjs CRDT + Postgres/PGlite): sticky notes, 21 shapes, connectors, mind maps, Mermaid paste, kanban with WIP limits, guided retros, voting, timer, planning poker, 580+ templates.
+  > - Enterprise features included free: SAML / OIDC SSO, SCIM provisioning, audit logs, S3-compatible upload storage, two-way Jira / Linear / GitHub sync.
+  > - Built-in remote MCP server (`/mcp` over Streamable HTTP + OAuth 2.1): connect Claude, ChatGPT, or Cursor to read boards and **propose** ghost changes that humans accept or reject (read + propose by default; direct writes opt-in).
+  >
+  > **Links:**
+  > - GitHub (MIT): https://github.com/antonber/freero
+  > - Hosted instance (free, no paid tier): https://freero.app
+  > - Docker / deployment guide: https://github.com/antonber/freero/blob/main/docs/deployment.md
+  >
+  > Happy to answer questions on the Yjs persistence layer, single-container PGlite vs Postgres setup, or the MCP proposal model.
+
+#### `r/ClaudeAI`
+- **Title:** `I built an open-source whiteboard with a native MCP server where Claude proposes ghost edits you Accept/Reject`
+- **Body:**
+  > Most whiteboard integrations let an LLM overwrite your canvas blindly or dump a static image you can't edit. I built **Freero** (free, MIT open source) around a human-in-the-loop MCP workflow for Claude.
+  >
+  > **How it works with Claude (Desktop, Web, or Claude Code):**
+  > 1. Add the remote MCP server (`https://freero.app/mcp`) and sign in via OAuth.
+  > 2. By default, Claude only gets **read + propose** permissions — every sticky note cluster, kanban card, roadmap, or flowchart Claude creates appears as a ghost proposal labeled *"Claude for [You]"* so your team can Accept or Reject changes individually.
+  > 3. Server-side layout handles placement so Claude never has to guess pixel coordinates.
+  > 4. With MCP Apps (`open_board`), the live editable board renders directly inside the conversation.
+  >
+  > Works on Claude Code via:
+  > `claude mcp add --transport http freero https://freero.app/mcp`
+  >
+  > Free hosted version: https://freero.app/claude · Open-source repo (MIT, self-hostable): https://github.com/antonber/freero
+
+#### `r/mcp`
+- **Title:** `Freero: open-source collaborative whiteboard with a remote Streamable HTTP MCP server (OAuth 2.1 + MCP Apps live view)`
+- **Body:**
+  > Sharing **Freero** — an MIT-licensed real-time collaborative whiteboard with a first-party remote MCP server (`https://freero.app/mcp`) and MCP Apps views.
+  >
+  > **Technical highlights for MCP builders:**
+  > - **Transport & Auth:** Streamable HTTP, OAuth 2.1 + PKCE + Dynamic Client Registration (`/.well-known` metadata).
+  > - **28 annotated tools:** Every tool carries explicit `readOnlyHint`, `destructiveHint`, and `openWorldHint`, plus `confirm: true` on destructive deletes and an `untrusted_board_content` envelope around board text for prompt-injection defense.
+  > - **MCP Apps UI:** `open_board` renders a live interactive board inside clients that support MCP Apps (`ui://freero/board-live.html`), and `get_board_outline` returns a structured outline so models reason over structure instead of pixel coordinates.
+  > - **Proposal workflow:** Default scope is read + propose (ghost suggestions that humans approve on the canvas); direct write is opt-in on the OAuth consent screen.
+  >
+  > Repo: https://github.com/antonber/freero · MCP docs: https://github.com/antonber/freero/blob/main/docs/mcp.md · Live endpoint info: https://freero.app/agents
 
 ### Other free directories worth a listing
 

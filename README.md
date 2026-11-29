@@ -7,6 +7,8 @@ clients read boards and propose changes that people accept.
 Use it free at **[freero.app](https://freero.app)**, or self-host it from one Docker image
 ([deployment](docs/deployment.md)). Key facts: [freero.app/facts](https://freero.app/facts).
 
+[![Freero MCP connector](https://glama.ai/mcp/connectors/io.github.antonber/freero/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.antonber/freero)
+
 ## What's in it
 
 - **Canvas** — infinite pan/zoom, dot grid, minimap, snapping and alignment guides, multi-select,
