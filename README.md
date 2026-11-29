@@ -8,6 +8,7 @@ Use it free at **[freero.app](https://freero.app)**, or self-host it from one Do
 ([deployment](docs/deployment.md)). Key facts: [freero.app/facts](https://freero.app/facts).
 
 [![Freero MCP connector](https://glama.ai/mcp/connectors/io.github.antonber/freero/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.antonber/freero)
+[![Freero MCP server](https://glama.ai/mcp/servers/antonber/freero/badges/score.svg)](https://glama.ai/mcp/servers/antonber/freero)
 
 ## What's in it
 
