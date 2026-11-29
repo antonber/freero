@@ -41,6 +41,8 @@ export interface PageDef {
    * and the "Updated" date every page shows under its breadcrumbs (or above the closing band).
    */
   updated: string;
+  /** Optional original publication date, YYYY-MM-DD (defaults to `updated` in structured data). */
+  published?: string;
   /** The body shows the date itself (a legal article's "Last updated"), so the page frame doesn't repeat it. */
   dateInBody?: boolean;
   /** false: `noindex`, left out of the sitemap (drafts, the comparison placeholder, 404). */

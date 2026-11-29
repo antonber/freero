@@ -2,10 +2,9 @@
 // Claude, Claude whiteboard MCP: the most winnable cluster). Competitor cells come from the
 // published /vs pages' rows; the connect steps are the integrations catalog's (@freero/shared).
 import { integrationById } from '@freero/shared';
-import { Code } from '../../components/ui';
+import { Code, Shot } from '../../components/ui';
 import { defineAnswer } from '../../lib/answers';
 import { AI_CLIENTS, list } from '../../lib/facts';
-import { integrationPath } from '../../lib/integrations';
 import { MCP_TOOLS } from '../../lib/mcp';
 import { APP, MCP_URL } from '../../lib/site';
 import { comparison as confluence } from '../vs/confluence-whiteboards.page';
@@ -29,7 +28,7 @@ export default defineAnswer({
   title: 'MCP whiteboard for Claude and ChatGPT, compared | Freero',
   description:
     'Freero is a free, open-source whiteboard with a built-in MCP server: Claude, ChatGPT and other AI clients read boards and propose changes people accept.',
-  updated: '2026-11-06',
+  updated: '2026-11-29',
   answer:
     'Freero is one: a free, open-source (MIT) whiteboard with an MCP server built in, so Claude, ChatGPT, Cursor, VS Code and other MCP clients can find, read and add to your boards. What sets it apart is that agents propose and people accept: a new connection can only read and suggest, and nothing changes on the board until someone accepts.',
   facts: [
@@ -62,6 +61,15 @@ export default defineAnswer({
       { verdict: 'yes', note: 'agents start with read and suggest; direct writes are opt-in', ref: 'docs/mcp.md' },
     ],
   },
+  sections: () => (
+    <div className="wrap" style={{ paddingBottom: '24px' }}>
+      <Shot
+        name="proposal"
+        alt="A Freero board showing Claude’s proposed theme clusters as ghosts with Accept and Reject review controls."
+        caption="An AI agent proposal on a live Freero board: changes wait for human approval before landing."
+      />
+    </div>
+  ),
   steps: {
     title: 'How to connect Claude or ChatGPT to Freero',
     lead: 'You need a Freero account. Freero’s Connect page shows these steps with your server’s address filled in.',
@@ -88,7 +96,6 @@ export default defineAnswer({
     ['/claude', 'Freero for Claude'],
     ['/chatgpt', 'Freero for ChatGPT'],
     ['/agents', 'Build with agents: every MCP tool, the REST API and webhooks'],
-    [integrationPath('mcp-client'), 'Any MCP client'],
     ['/use-cases/agent-control-room', 'An agent control room: let people steer long-running agents'],
     ['/llms.txt', 'llms.txt: Freero described for language models'],
   ],

@@ -106,7 +106,7 @@ export function servedSite(config: Config): ServedSite {
       trackAgentFetch(agent ?? 'other', path, via);
       res.setHeader('Cache-Control', 'no-cache');
       if (opts.noindex || opts.markdownUrl) res.setHeader('X-Robots-Tag', 'noindex');
-      if (opts.markdownUrl) res.setHeader('Link', `<${originOf(req)}${path}>; rel="canonical"`);
+      if (path.startsWith('/')) res.setHeader('Link', `<${originOf(req)}${path}>; rel="canonical"`);
       res
         .status(opts.status ?? 200)
         .type('text/markdown; charset=utf-8')
@@ -120,7 +120,11 @@ export function servedSite(config: Config): ServedSite {
     const analytics = config.site.analytics;
     if (analytics) res.setHeader('Content-Security-Policy', cspWithAnalytics(contentSecurityPolicy(config, req.headers.host, req.secure), analytics.src));
     res.setHeader('Cache-Control', 'no-cache');
-    if (opts.noindex) res.setHeader('X-Robots-Tag', 'noindex');
+    if (opts.noindex) {
+      res.setHeader('X-Robots-Tag', 'noindex');
+      // Keep the HTML meta robots tag consistent with X-Robots-Tag: noindex (e.g. filtered /gallery?category=…).
+      html = html.replace('<meta name="robots" content="index, follow, max-image-preview:large"/>', '<meta name="robots" content="noindex, follow"/>');
+    }
     // Google Analytics (GA_MEASUREMENT_ID): Google's script unless this browser opted out, and the opt-out control.
     res.status(opts.status ?? 200).type('html').send(withAnalyticsRuntime(withAnalytics(html, analytics), config));
   };

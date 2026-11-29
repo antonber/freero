@@ -7,9 +7,17 @@ import { handle } from '../../platform/http';
 import { trackAgentFetch } from '../analytics/index';
 import { userFromCookieHeader } from '../auth/index';
 import type { SiteLegal } from '@freero/shared';
+import { hasPublicGalleryTemplates } from '../gallery/index';
 import { aiAgentOf } from './agents';
 import { servedSite } from './served';
 import { ROBOTS_NO_SITE } from './site';
+
+/** Consolidated integration paths that now live at their dedicated Tier-1 guides. */
+const CANONICAL_REDIRECTS: Record<string, string> = {
+  '/integrations/claude': '/claude',
+  '/integrations/chatgpt': '/chatgpt',
+  '/integrations/mcp-client': '/agents',
+};
 
 // Mounted at the root: it serves `/`, the marketing pages, robots.txt and the sitemaps.
 export const mountPath = '/';
@@ -38,11 +46,20 @@ export default function siteRoutes({ config }: ServerContext): Router {
       res.type('text/plain').send(indexNowKey);
     });
 
-  r.get('/robots.txt', (req, res) => {
-    res.setHeader('Cache-Control', 'no-cache');
-    const robots = site?.files.get('/robots.txt');
-    res.type('text/plain').send(robots ? textFor(req, '/robots.txt', robots.text) : ROBOTS_NO_SITE);
-  });
+  r.get(
+    '/robots.txt',
+    handle(async (req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+      const robots = site?.files.get('/robots.txt');
+      if (!robots) return void res.type('text/plain').send(ROBOTS_NO_SITE);
+      let body = textFor(req, '/robots.txt', robots.text);
+      const origin = config.publicUrl ?? `${req.protocol}://${req.get('host') ?? 'localhost'}`;
+      if (!body.includes('/sitemap-community.xml') && (await hasPublicGalleryTemplates().catch(() => false))) {
+        body = `${body.trimEnd()}\nSitemap: ${origin}/sitemap-community.xml\n`;
+      }
+      res.type('text/plain').send(body);
+    }),
+  );
 
   r.get(
     '/',
@@ -70,9 +87,15 @@ export default function siteRoutes({ config }: ServerContext): Router {
       return res.type(file.type).send(textFor(req, p, file.text));
     }
     // One URL per page: /claude/ → /claude (the canonical form).
-    if (p.length > 1 && p.endsWith('/') && site.pages.has(p.replace(/\/+$/, ''))) {
+    const trimmed = p.length > 1 && p.endsWith('/') ? p.replace(/\/+$/, '') : p;
+    const redirectTarget = CANONICAL_REDIRECTS[trimmed];
+    if (redirectTarget) {
       const q = req.originalUrl.indexOf('?');
-      return res.redirect(301, p.replace(/\/+$/, '') + (q >= 0 ? req.originalUrl.slice(q) : ''));
+      return res.redirect(301, redirectTarget + (q >= 0 ? req.originalUrl.slice(q) : ''));
+    }
+    if (p.length > 1 && p.endsWith('/') && site.pages.has(trimmed)) {
+      const q = req.originalUrl.indexOf('?');
+      return res.redirect(301, trimmed + (q >= 0 ? req.originalUrl.slice(q) : ''));
     }
     const page = site.pages.get(p);
     if (page !== undefined) return sendPage(req, res, p, page);

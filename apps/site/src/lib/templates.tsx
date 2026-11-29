@@ -238,21 +238,25 @@ export function TemplatePreviewImage({ t, eager, alt }: { t: SiteTemplate; eager
       height={p.height}
       alt={alt ?? `Preview of the ${t.name} template: its layout as it lands on the board`}
       loading={eager ? 'eager' : 'lazy'}
+      {...(eager ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
       decoding="async"
     />
   );
 }
 
+/** Templates whose bare name matches a dedicated feature or use-case page: suffix with "template" so two pages never share the same anchor. */
+const COLLIDING_TEMPLATE_ANCHORS = new Set(['kanban', 'agent-control-room']);
+
 export function TemplateCards({ templates }: { templates: readonly SiteTemplate[] }) {
   return (
     <ul className="tpl-cards">
-      {templates.map((t) => (
+      {templates.map((t, i) => (
         <li key={t.id} className="tpl-card">
           <span className="tpl-card__thumb">
-            <TemplatePreviewImage t={t} alt={`Preview of the ${t.name} template`} />
+            <TemplatePreviewImage t={t} eager={i < 4} alt={`Preview of the ${t.name} template`} />
           </span>
           <h3 className="tpl-card__title">
-            <a href={templatePath(t.id)}>{t.name}</a>
+            <a href={templatePath(t.id)}>{COLLIDING_TEMPLATE_ANCHORS.has(t.id) ? `${t.name} template` : t.name}</a>
           </h3>
           <p>{t.description}</p>
         </li>

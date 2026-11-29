@@ -41,11 +41,11 @@ const GROUPS: Array<{ id: string; title: string; lead: string; docs: Array<[stri
 export default definePage({
   path: '/docs',
   name: 'Documentation',
-  title: 'Freero documentation: MCP, API, webhooks, self-hosting',
+  title: 'Documentation: MCP whiteboard, API & self-hosting | Freero',
   ogTitle: 'Documentation',
   description:
     'Guides for connecting AI agents over MCP, the REST API and webhooks, Jira and Linear sync, and deploying and operating a self-hosted Freero.',
-  updated: '2026-10-28',
+  updated: '2026-11-29',
   body: () => (
     <>
       <Hero
@@ -55,7 +55,7 @@ export default definePage({
       >
         <p className="works-with">
           Quick starts: <a href="/claude#setup">connect Claude</a> · <a href="/chatgpt#setup">connect ChatGPT</a> · <a href="/agents">build an agent</a> ·{' '}
-          <a href="/open-source#self-host">self-host</a>
+          <a href="/open-source#self-host">self-host</a> · <a href="/about">about Freero</a>
         </p>
       </Hero>
       {GROUPS.map((g, i) => (
@@ -69,10 +69,15 @@ export default definePage({
           </Cards>
         </Section>
       ))}
-      <Section id="reference" title="API reference" narrow tone="tint">
+      <Section id="reference" title="API, storage and self-hosting references" narrow tone="tint">
         <p>
-          Every Freero server serves its OpenAPI 3.1 description at <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>; load it into your API client or
-          code generator.
+          Every Freero server serves its OpenAPI 3.1 description at <a href="/api/v1/openapi.json" rel="nofollow">/api/v1/openapi.json</a>; load it into your API client or
+          code generator. For multi-replica self-hosted clusters, configure{' '}
+          <a href="/integrations/s3">S3-compatible storage for Freero</a> for uploaded files and board thumbnails alongside PostgreSQL and Redis.
+        </p>
+        <p>
+          Need a concise reference for a security review or procurement checklist? Start with the <a href="/security">security overview</a>,{' '}
+          <a href="/accessibility">accessibility conformance report</a>, and <a href="/facts">key facts</a>, or reach out via <a href="/support">help and support</a>.
         </p>
       </Section>
     </>

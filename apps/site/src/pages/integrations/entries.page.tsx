@@ -4,7 +4,27 @@
 import { INTEGRATION_STATUS_LABEL, INTEGRATIONS, integrationDocsUrl, type Integration } from '@freero/shared';
 import { ButtonLink, Card, Cards, Hero, Section, Step, Steps } from '../../components/ui';
 import { definePage, type PageDef } from '../../lib/define';
-import { appEntryPath, categoryAnchor, categoryOf, connectHowTo, entriesIn, integrationPath, SITE_GUIDE } from '../../lib/integrations';
+import { appEntryPath, categoryAnchor, categoryOf, connectHowTo, entriesIn, hasOwnIntegrationPage, integrationPath, SITE_GUIDE } from '../../lib/integrations';
+
+/** Category-specific practical context (checked against Freero's code) so integration pages explain privacy, hosting and pricing plainly. */
+const CATEGORY_NOTES: Record<Integration['category'], string> = {
+  agents:
+    'Every MCP connection acts for one person, capped by their role on each board. New connections start with read and suggest permissions only, every call is written to the workspace audit log, and the same MCP server ships in every self-hosted installation with no daily quota.',
+  trackers:
+    'Tracker connections work on both the hosted service and self-hosted Freero servers with no paid plan. Linked sticky notes and cards show live issue status and assignee, and workspace admins can configure shared connections for the whole team.',
+  chat:
+    'Chat integrations use Freero’s signed webhooks and board links with no paid tier. Workspace admins decide which boards and events post to a channel, and deliveries are logged with automatic retries.',
+  embeds:
+    'Embedded links stay interactive right beside sticky notes, shapes and comments on the same infinite canvas. For privacy, an embed loads from its own provider only after someone clicks it—so passive viewers on a board never send requests to the third-party site automatically—and runs inside a sandboxed frame.',
+  calls:
+    'Freero carries no audio or video of its own: call links are sealed at rest with AES-256-GCM and stay pinned to the board’s top bar so everyone in a workshop or retro joins the same room in one click.',
+  identity:
+    'Single sign-on (SAML 2.0 and OpenID Connect), SCIM 2.0 provisioning and domain verification are included free in every Freero team workspace—both hosted and self-hosted—with no enterprise add-on or per-seat charge.',
+  automation:
+    'Every Freero server exposes the same versioned REST API, OAuth 2.1 app registration and signed webhooks with no plan gate. Tokens carry only the scopes you choose and can be paused or revoked immediately.',
+  storage:
+    'Object storage is optional for a single-instance self-hosted server and required when scaling horizontally behind a load balancer alongside PostgreSQL and Redis. Switching from local disk to an S3-compatible bucket preserves every existing board link.',
+};
 
 const page = (i: Integration): PageDef => {
   const category = categoryOf(i.category);
@@ -16,7 +36,7 @@ const page = (i: Integration): PageDef => {
     title: i.seo.title,
     ogTitle: i.name,
     description: i.seo.description,
-    updated: '2026-10-29',
+    updated: '2026-11-29',
     sitemap: 'integrations',
     jsonLd: [connectHowTo(i)],
     body: () => (
@@ -27,7 +47,7 @@ const page = (i: Integration): PageDef => {
           lead={i.oneLiner}
           actions={
             <>
-              <ButtonLink href={appEntryPath(i)}>Connect in Freero</ButtonLink>
+              <ButtonLink href={appEntryPath(i)} rel="nofollow">Connect in Freero</ButtonLink>
               {i.connect.docs ? (
                 <ButtonLink href={integrationDocsUrl(i.connect.docs)} variant="secondary">
                   {i.connect.docs.label}
@@ -50,6 +70,11 @@ const page = (i: Integration): PageDef => {
           {i.description.map((p, n) => (
             <p key={n}>{p}</p>
           ))}
+          <p>{CATEGORY_NOTES[i.category]}</p>
+          <p>
+            Available free on hosted Freero and in every <a href="/open-source">self-hosted installation</a>. Security details are in the{' '}
+            <a href="/security">security overview</a>, and technical guides live in the <a href="/docs">Freero documentation</a>.
+          </p>
         </Section>
         <Section id="connect" title={`Connect ${i.name}`} tone="tint" narrow>
           <Steps>
@@ -61,7 +86,7 @@ const page = (i: Integration): PageDef => {
           </Steps>
           {i.operatorSetup ? <p className="note">{i.operatorSetup}</p> : null}
           <p>
-            In Freero, <a href={appEntryPath(i)}>Apps &amp; agents → {i.name}</a> takes you straight to this step.
+            In Freero, <a href={appEntryPath(i)} rel="nofollow">Apps &amp; agents → {i.name}</a> takes you straight to this step.
           </p>
         </Section>
         {siblings.length ? (
@@ -89,4 +114,4 @@ const page = (i: Integration): PageDef => {
   });
 };
 
-export default INTEGRATIONS.map(page);
+export default INTEGRATIONS.filter(hasOwnIntegrationPage).map(page);

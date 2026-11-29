@@ -17,6 +17,7 @@ import { log, logError } from './platform/log';
 import { rateLimit } from './platform/rateLimit';
 import { drain, startPlatform, stopPlatform } from './platform/runtime';
 import { attachWebSockets, type WsRoute } from './platform/ws';
+import { sendSiteNotFound } from './modules/site/index';
 
 const MODULES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'modules');
 
@@ -70,11 +71,18 @@ async function main(): Promise<void> {
     app.use('/assets', express.static(path.join(config.webDist, 'assets'), { index: false, immutable: true, maxAge: '1y' }));
     app.use(express.static(config.webDist, { index: false, maxAge: 0 }));
     // App pages (boards, share and invite links, sign-in) are never search results: the marketing
-    // site (modules/site) is what search engines index. /.well-known/* is never the app: a
-    // discovery document no module serves (openid-configuration, oauth-authorization-server/mcp)
-    // must be a 404, or an OAuth client that falls back to it parses the app's HTML.
-    app.get(/^(?!\/(api|uploads|ws|\.well-known)(\/|$)).*/, (_req, res) => {
+    // site (modules/site) is what search engines index. Only known web-app routes fall through to
+    // the SPA with HTTP 200; unknown top-level paths return a real HTTP 404 (not a Soft 404).
+    // /.well-known/* is never the app: an unserved discovery document must be a 404.
+    const APP_SPA_ROUTES =
+      /^\/(app|login|signup|forgot-password|reset-password|revert-email|undo-two-factor|recover-two-factor|cancel-recovery|verify-email|confirm-email|invite|workspace-invite|unsubscribe|appeal|operator|oauth|settings|apps|share|admin|org|decision|board|respond|embed|doc|teams|atlassian|zoom|meet)(\/|$)/;
+    app.get(APP_SPA_ROUTES, (_req, res) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.sendFile(indexHtml);
+    });
+    app.get(/^(?!\/(api|uploads|ws|\.well-known)(\/|$)).*/, (req, res) => {
+      if (sendSiteNotFound(config, req, res)) return;
+      res.status(404).setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.sendFile(indexHtml);
     });
     log(`serving web app from ${config.webDist}`);

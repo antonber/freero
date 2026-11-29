@@ -121,8 +121,9 @@ docker build -t freero .`}</Code>
           </Step>
         </Steps>
         <p>
-          Guides: <a href={docsUrl('docs/deployment.md')}>deployment</a>, <a href={docsUrl('docs/configuration.md')}>configuration</a>,{' '}
-          <a href={docsUrl('docs/operations.md')}>operations and backups</a>.
+          Guides in the <a href="/docs">Freero documentation</a>: <a href={docsUrl('docs/deployment.md')}>deployment</a>,{' '}
+          <a href={docsUrl('docs/configuration.md')}>configuration</a>, <a href={docsUrl('docs/operations.md')}>operations and backups</a>, and{' '}
+          <a href="/integrations/s3">S3-compatible storage for Freero</a>. Read more <a href="/about">about Freero</a>.
         </p>
       </Section>
 

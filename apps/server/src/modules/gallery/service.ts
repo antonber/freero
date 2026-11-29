@@ -116,6 +116,11 @@ export async function publicTemplates(q: unknown, category: unknown): Promise<Ga
   }
 }
 
+/** Whether at least one community template is currently public (so robots.txt never advertises an empty sitemap). */
+export async function hasPublicGalleryTemplates(): Promise<boolean> {
+  return (await publicTemplates('', null)).length > 0;
+}
+
 /** A public template, or null for anything else (pending, decided against, withdrawn, its submitter suspended, unknown). */
 export async function publicTemplate(id: unknown): Promise<GalleryTemplate | null> {
   if (!validId(id)) return null;

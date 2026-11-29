@@ -1,4 +1,4 @@
-import { ButtonLink, Card, Cards, Checks, Code, Hero, Prompts, Section, Step, Steps, Table } from '../components/ui';
+import { ButtonLink, Card, Cards, Checks, Code, Hero, Prompts, Section, Shot, Step, Steps, Table } from '../components/ui';
 import { definePage } from '../lib/define';
 import { softwareApplication } from '../lib/seo';
 import { APP, docsUrl, MCP_URL } from '../lib/site';
@@ -6,11 +6,11 @@ import { APP, docsUrl, MCP_URL } from '../lib/site';
 export default definePage({
   path: '/chatgpt',
   name: 'Freero for ChatGPT',
-  title: 'Freero for ChatGPT: connect a whiteboard to ChatGPT',
+  title: 'ChatGPT whiteboard (MCP): connect ChatGPT to Freero',
   ogTitle: 'Work on your whiteboard from a ChatGPT chat',
   description:
     'Add Freero to ChatGPT as a custom MCP server. ChatGPT reads and searches your boards and proposes notes and diagrams your team approves. Free, open source.',
-  updated: '2026-10-29',
+  updated: '2026-11-29',
   jsonLd: [softwareApplication()],
   faq: [
     {
@@ -50,11 +50,19 @@ export default definePage({
         lead="Add Freero to ChatGPT as a custom MCP server. Ask about a board, turn a pasted list into sticky notes, or have ChatGPT sketch a flowchart, and review what it proposes before anything changes."
         actions={
           <>
-            <ButtonLink href={`${APP.connect}#chatgpt`}>Connect ChatGPT from Freero</ButtonLink>
+            <ButtonLink href={`${APP.connect}#chatgpt`} rel="nofollow">Connect ChatGPT from Freero</ButtonLink>
             <ButtonLink href="#setup" variant="secondary">
               See the steps
             </ButtonLink>
           </>
+        }
+        aside={
+          <Shot
+            name="proposal"
+            eager
+            alt="An AI assistant proposal on a Freero whiteboard: clustered notes shown as ghosts with Accept and Reject review."
+            sizes="(min-width: 960px) 520px, 100vw"
+          />
         }
       >
         <p className="works-with">
@@ -94,8 +102,8 @@ export default definePage({
       <Section id="setup" tone="tint" title="Connect Freero to ChatGPT" lead="ChatGPT adds custom MCP servers as plugins. Here is the whole path, start to finish.">
         <Code label="MCP server URL to paste into ChatGPT">{MCP_URL}</Code>
         <p className="note">
-          Signed in to Freero? <a href={`${APP.connect}#chatgpt`}>Connect an agent</a> shows these steps with your server’s address to copy, and tells
-          you when ChatGPT has connected. New to Freero? <a href={APP.signup}>Create a free account</a> first.
+          Signed in to Freero? <a href={`${APP.connect}#chatgpt`} rel="nofollow">Connect an agent</a> shows these steps with your server’s address to copy, and tells
+          you when ChatGPT has connected. New to Freero? <a href={APP.signup} rel="nofollow">Create a free account</a> first.
         </p>
         <Steps>
           <Step title="Add a custom MCP server">
@@ -253,9 +261,14 @@ export default definePage({
           address (the sign-in metadata is built from it) and use <code>https://&lt;your-freero&gt;/mcp</code> as the connector URL. No other setup: the MCP
           server and its consent screen ship with every Freero.
         </p>
+        <Shot
+          name="review"
+          alt="The suggestions review list on a Freero board showing Accept and Reject buttons for proposed changes."
+          caption="By default ChatGPT can only propose changes: editors review and accept them from the board."
+        />
         <p>
-          Prefer to keep your server on a private network? Use an MCP client that runs on your machine, such as Claude Code or Cursor. More in{' '}
-          <a href={docsUrl('docs/mcp.md')}>the MCP server guide</a>.
+          Prefer to keep your server on a private network? Use an MCP client that runs on your machine, such as Claude Code or Cursor. More in the{' '}
+          <a href="/docs">Freero documentation</a> and <a href={docsUrl('docs/mcp.md')}>the MCP server guide</a>.
         </p>
       </Section>
     </>

@@ -95,12 +95,20 @@ it('marketing pages carry PUBLIC_URL and the operator’s analytics script, whos
   expect(app.headers.get('content-security-policy')).toContain("script-src 'self';");
 });
 
-it('a missing page under a site prefix is the site’s own 404, and /claude/ redirects to the one canonical URL', async () => {
+it('a missing page under a site prefix is the site’s own 404, /claude/ redirects to the one canonical URL, and consolidated integration URLs 301-redirect to their Tier-1 guides', async () => {
   const missing = await fetch(`${base}/vs/nobody`);
   expect(missing.status).toBe(404);
   expect(await missing.text()).toContain('Not here');
   const slash = await fetch(`${base}/claude/?ref=x`, { redirect: 'manual' });
   expect([slash.status, slash.headers.get('location')]).toEqual([301, '/claude?ref=x']);
+  for (const [from, to] of [
+    ['/integrations/claude', '/claude'],
+    ['/integrations/chatgpt/', '/chatgpt'],
+    ['/integrations/mcp-client?utm_source=x', '/agents?utm_source=x'],
+  ]) {
+    const r = await fetch(`${base}${from}`, { redirect: 'manual' });
+    expect([r.status, r.headers.get('location')], from).toEqual([301, to]);
+  }
 });
 
 it('the IndexNow key file is served at /<key>.txt only while SITE_INDEXNOW_KEY is set, so search engines accept this host’s submissions and nobody else’s key verifies', async () => {

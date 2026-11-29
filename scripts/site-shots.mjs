@@ -105,7 +105,7 @@ async function panTo(page, locator, x, y) {
   }
 }
 
-/** Saves the page (or a clip of it) as <name>-1600.webp and <name>-800.webp. */
+/** Saves the page (or a clip of it) as <name>-1600.webp, <name>-800.webp and <name>-480.webp. */
 async function save(page, name, clip) {
   const png = await page.screenshot({ clip, type: 'png' });
   const b64 = png.toString('base64');
@@ -122,10 +122,11 @@ async function save(page, name, clip) {
       g.drawImage(img, 0, 0, c.width, c.height);
       return c.toDataURL('image/webp', 0.86).split(',')[1];
     };
-    return { big: enc(1600), small: enc(800) };
+    return { big: enc(1600), med: enc(800), small: enc(480) };
   }, b64);
   fs.writeFileSync(path.join(OUT, `${name}-1600.webp`), Buffer.from(out.big, 'base64'));
-  fs.writeFileSync(path.join(OUT, `${name}-800.webp`), Buffer.from(out.small, 'base64'));
+  fs.writeFileSync(path.join(OUT, `${name}-800.webp`), Buffer.from(out.med, 'base64'));
+  fs.writeFileSync(path.join(OUT, `${name}-480.webp`), Buffer.from(out.small, 'base64'));
   console.log(`saved ${name}`);
 }
 

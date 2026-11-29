@@ -1,4 +1,4 @@
-import { ButtonLink, Card, Cards, Checks, Code, Hero, Section, Step, Steps, Table } from '../components/ui';
+import { ButtonLink, Card, Cards, Checks, Code, Hero, Section, Shot, Step, Steps, Table } from '../components/ui';
 import { definePage } from '../lib/define';
 import { softwareApplication } from '../lib/seo';
 import { MCP_PROMPTS, MCP_TOOLS } from '../lib/mcp';
@@ -12,7 +12,7 @@ export default definePage({
   ogTitle: 'An MCP whiteboard your agents can build on',
   description:
     'Freero’s remote MCP server, REST API and signed webhooks let your agents read boards, propose changes people approve and react to what the team does.',
-  updated: '2026-10-29',
+  updated: '2026-11-29',
   jsonLd: [softwareApplication()],
   body: () => (
     <>
@@ -22,7 +22,7 @@ export default definePage({
         lead="Freero is a whiteboard with a public contract for agents: a remote MCP server, a versioned REST API and signed webhooks. Agents act for a person, with that person’s access and nothing more, and people review what they propose."
         actions={
           <>
-            <ButtonLink href={APP.connect}>Connect an agent</ButtonLink>
+            <ButtonLink href={APP.connect} rel="nofollow">Connect an agent</ButtonLink>
             <ButtonLink href="#mcp" variant="secondary">
               MCP server
             </ButtonLink>
@@ -34,14 +34,22 @@ export default definePage({
             </ButtonLink>
           </>
         }
+        aside={
+          <Shot
+            name="control-room"
+            eager
+            alt="A Freero agent control room board where Claude Code posts its plan, status and kanban tasks."
+            sizes="(min-width: 960px) 520px, 100vw"
+          />
+        }
       />
 
       <Section id="mcp" title="The MCP server" lead="One endpoint for Claude, ChatGPT, Cursor, VS Code and any client that speaks MCP over Streamable HTTP.">
         <Code label="Endpoint">{MCP_URL}</Code>
         <p className="note">
-          The quickest way in: <a href={APP.connect}>Connect an agent</a> in Freero gives each client its one-click install link, command or config with
-          this address filled in, makes a personal token when you need one, and shows when the client has connected. Agents can read{' '}
-          <a href="/llms.txt">/llms.txt</a> for the endpoint, sign-in and tools.
+          The quickest way in: <a href={APP.connect} rel="nofollow">Connect an agent</a> in Freero gives each client its one-click install link, command or config with
+          this address filled in, makes a personal token when you need one, and shows when the client has connected. Browse all guides in the{' '}
+          <a href="/docs">Freero documentation</a>, or let agents read <a href="/llms.txt">/llms.txt</a> for the endpoint, sign-in and tools.
         </p>
         <div className="columns-2">
           <Checks

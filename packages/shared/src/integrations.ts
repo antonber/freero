@@ -481,7 +481,7 @@ const TRACKERS: Integration[] = [
     operatorSetup: 'Off by default: needs ATLASSIAN_APP_ID (a Forge app) on the server, and the app deployed to your Atlassian site.',
     keywords: ['confluence', 'jira', 'atlassian', 'forge', 'macro', 'issue panel', 'embed', 'wiki'],
     seo: {
-      title: 'Freero boards in Confluence pages and Jira issues',
+      title: 'Embed whiteboards in Confluence and Jira | Freero',
       description: 'Put a live Freero board in a Confluence page with a macro, and show the board an issue was planned on in its Jira issue panel.',
     },
   },
@@ -1012,7 +1012,7 @@ const AUTOMATION: Integration[] = [
     operatorSetup: 'On unless the server’s operator set PUBLIC_API=false.',
     keywords: ['rest', 'http', 'openapi', 'token', 'scripts', 'sdk', 'developer'],
     seo: {
-      title: 'Freero REST API: automate your whiteboards',
+      title: 'Whiteboard REST API: automate boards and cards | Freero',
       description: 'Read boards, add items, comments and docs, and search from scripts with Freero’s versioned REST API, a personal token or an OAuth app.',
     },
   },
@@ -1053,7 +1053,7 @@ const AUTOMATION: Integration[] = [
     operatorSetup: 'On unless the server’s operator set WEBHOOKS=false.',
     keywords: ['events', 'hmac', 'callbacks', 'push', 'automation', 'integration'],
     seo: {
-      title: 'Freero webhooks: signed events from your boards',
+      title: 'Whiteboard webhooks: signed board events | Freero',
       description: 'Get signed, retried events when your team’s Freero boards change: items, comments, members and board lifecycle, scoped to a board if you like.',
     },
   },

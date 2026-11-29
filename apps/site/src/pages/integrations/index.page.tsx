@@ -15,10 +15,10 @@ import { APP } from '../../lib/site';
 export default definePage({
   path: '/integrations',
   name: 'Integrations',
-  title: 'Freero integrations: AI agents, Jira, Slack, Figma and more',
+  title: 'Whiteboard integrations: MCP, Jira, Slack, Figma | Freero',
   ogTitle: 'Everything that connects to Freero',
   description: `${INTEGRATIONS.length} integrations for Freero whiteboards: AI agents over MCP, Jira, Linear and GitHub sync, Slack and Teams, live embeds, SSO, SCIM and the API.`,
-  updated: '2026-10-29',
+  updated: '2026-11-29',
   sitemap: 'integrations',
   jsonLd: [integrationsItemList()],
   faq: [
@@ -43,7 +43,7 @@ export default definePage({
         lead="AI agents, issue trackers, chat, live embeds, calls, sign-in and automation. Each one is part of every Freero server, with one step to connect it. Any MCP client works with every board."
         actions={
           <>
-            <ButtonLink href={APP.apps}>Open Apps &amp; agents</ButtonLink>
+            <ButtonLink href={APP.apps} rel="nofollow">Open Apps &amp; agents</ButtonLink>
             <ButtonLink href={`#${categoryAnchor('agents')}`} variant="secondary">
               AI agents
             </ButtonLink>
@@ -67,7 +67,7 @@ export default definePage({
       ))}
       <Section id="community" title="Built by the community" lead="Integrations people built on Freero’s MCP server, REST API and webhooks." narrow>
         <p>
-          Community listings are in the app, under <a href={APP.apps}>Apps &amp; agents</a>: each one is reviewed by your Freero server’s operator before
+          Community listings are in the app, under <a href={APP.apps} rel="nofollow">Apps &amp; agents</a>: each one is reviewed by your Freero server’s operator before
           anyone sees it, carries a Community label, and can be reported. Built something? Submit it there.
         </p>
       </Section>

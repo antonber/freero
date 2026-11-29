@@ -38,7 +38,7 @@ export default definePage({
         lead="No plans, no seats, no trial that runs out. SSO, SCIM, the audit log, tracker sync and the MCP server are part of Freero, not a tier of it."
         actions={
           <>
-            <ButtonLink href={APP.signup}>Start free</ButtonLink>
+            <ButtonLink href={APP.signup} rel="nofollow">Start free</ButtonLink>
             <ButtonLink href="/open-source" variant="secondary">
               Host it yourself
             </ButtonLink>
@@ -87,7 +87,8 @@ export default definePage({
           ]}
         />
         <p>
-          Every limit, with its setting name: <a href={docsUrl('docs/configuration.md')}>configuration reference</a>.
+          Every limit, with its setting name: <a href={docsUrl('docs/configuration.md')}>configuration reference</a>. Self-hosted deployments can also point uploads to{' '}
+          <a href="/integrations/s3">S3-compatible storage for Freero</a>.
         </p>
       </Section>
     </>

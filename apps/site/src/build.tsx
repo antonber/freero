@@ -109,7 +109,7 @@ export async function buildSite(outDir = DEFAULT_OUT): Promise<BuildResult> {
     const og = await ogOf(page);
     const crumbs = crumbsOf(page, byPath);
     const html = `<!doctype html>${renderToStaticMarkup(
-      <Document page={page} pages={pages} crumbs={crumbs} jsonLd={jsonLdFor(page, crumbs, og)} assets={{ css, ogImage: og, favicon, appleIcon, preloadFonts: [fonts[700]] }} />,
+      <Document page={page} pages={pages} crumbs={crumbs} jsonLd={jsonLdFor(page, crumbs, og)} assets={{ css, ogImage: og, favicon, appleIcon, preloadFonts: [fonts[400], fonts[700]] }} />,
     )}`;
     const file = page.path === '/' ? 'index.html' : page.path === '/404' ? '404.html' : `${page.path.slice(1)}/index.html`;
     write(file, html);
@@ -135,7 +135,7 @@ export async function buildSite(outDir = DEFAULT_OUT): Promise<BuildResult> {
     };
     const crumbs = [{ name: 'Home', path: '/' }, { name: hub.name, path: hub.path }, { name: shell.name, path: shell.path }];
     const og = await ogOf(shell);
-    write('shells/gallery-template.html', `<!doctype html>${renderToStaticMarkup(<Document page={shell} pages={pages} crumbs={crumbs} jsonLd={jsonLdFor(shell, crumbs, og)} assets={{ css, ogImage: og, favicon, appleIcon, preloadFonts: [fonts[700]] }} />)}`);
+    write('shells/gallery-template.html', `<!doctype html>${renderToStaticMarkup(<Document page={shell} pages={pages} crumbs={crumbs} jsonLd={jsonLdFor(shell, crumbs, og)} assets={{ css, ogImage: og, favicon, appleIcon, preloadFonts: [fonts[400], fonts[700]] }} />)}`);
     shells['gallery-template'] = 'shells/gallery-template.html';
   }
 

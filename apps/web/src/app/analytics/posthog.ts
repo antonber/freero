@@ -34,6 +34,7 @@ export function startPagePostHog(key: string, host: string, uiHost?: string): vo
       autocapture: true,
       capture_exceptions: true,
       disable_session_recording: true,
+      disable_surveys: true,
       person_profiles: 'identified_only',
       respect_dnt: true,
       before_send: (event) => (NEVER.test(location.pathname) ? null : event),

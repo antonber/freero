@@ -2,6 +2,7 @@
 // moderation decides what is public through these, the uploads sweep keeps the files templates
 // use, and the data export carries a person's submissions.
 export {
+  hasPublicGalleryTemplates,
   reportableGalleryTemplate,
   galleryForModeration,
   moderatedGalleryTemplates,

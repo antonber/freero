@@ -10,9 +10,9 @@ export function Container({ children, narrow }: { children: ReactNode; narrow?: 
   return <div className={narrow ? 'wrap wrap--narrow' : 'wrap'}>{children}</div>;
 }
 
-export function ButtonLink({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' | 'ghost' }) {
+export function ButtonLink({ href, children, variant = 'primary', rel }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' | 'ghost'; rel?: string }) {
   return (
-    <a className={`btn btn--${variant}`} href={href}>
+    <a className={`btn btn--${variant}`} href={href} rel={rel}>
       {children}
     </a>
   );
@@ -150,10 +150,10 @@ export function ClosingCta() {
   return (
     <section className="section section--ink cta" aria-labelledby="cta-title">
       <Container narrow>
-        <h2 id="cta-title">Bring your team and your agents to one board</h2>
+        <p id="cta-title" className="cta__title">Bring your team and your agents to one board</p>
         <p className="section__lead">Free to use, open source, and yours to host. No credit card, no seat count.</p>
         <div className="actions actions--center">
-          <ButtonLink href={APP.signup}>Start free</ButtonLink>
+          <ButtonLink href={APP.signup} rel="nofollow">Start free</ButtonLink>
           <ButtonLink href="/claude" variant="secondary">
             Connect Claude
           </ButtonLink>
@@ -206,7 +206,7 @@ export function Table({ caption, head, rows, stack }: { caption: string; head: s
   );
 }
 
-const SHOT_WIDTHS = [800, 1600];
+const SHOT_WIDTHS = [480, 800, 1600];
 
 /**
  * A real product screenshot from src/assets/shots/<name>-<width>.webp (captured from the running
@@ -226,6 +226,7 @@ export function Shot({ name, alt, caption, eager, sizes = '(min-width: 1120px) 1
       height={height}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
+      {...(eager ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
       decoding="async"
     />
   );

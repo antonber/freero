@@ -47,6 +47,9 @@ export function softwareApplication(): Record<string, unknown> {
 
 export function jsonLdFor(page: PageDef, crumbs: Crumb[], ogImage: string): Record<string, unknown> {
   const url = abs(page.path);
+  const datePublished = page.published ?? page.updated;
+  const isUseCase = page.path.startsWith('/use-cases/');
+  const isEditorial = page.path.startsWith('/answers/') || (page.path.startsWith('/vs/') && page.index !== false);
   const graph: Array<Record<string, unknown>> = [
     {
       '@type': 'Organization',
@@ -54,6 +57,7 @@ export function jsonLdFor(page: PageDef, crumbs: Crumb[], ogImage: string): Reco
       name: 'Freero',
       url: abs('/'),
       logo: { '@type': 'ImageObject', url: abs(LOGO_PNG_PATH.value), width: 512, height: 512 },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: abs('/support') },
       sameAs: [SOURCE_REPO],
     },
     { '@type': 'WebSite', '@id': SITE_ID, url: abs('/'), name: 'Freero', inLanguage: 'en', publisher: { '@id': ORG_ID } },
@@ -65,11 +69,29 @@ export function jsonLdFor(page: PageDef, crumbs: Crumb[], ogImage: string): Reco
       description: page.description,
       inLanguage: 'en',
       isPartOf: { '@id': SITE_ID },
+      datePublished,
       dateModified: page.updated,
       primaryImageOfPage: { '@type': 'ImageObject', url: abs(ogImage), width: 1200, height: 630 },
+      ...(isUseCase ? { mainEntity: { '@id': APP_ID } } : {}),
       ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     },
   ];
+  if (isUseCase) graph.push(softwareApplication());
+  if (isEditorial)
+    graph.push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: page.ogTitle ?? page.name,
+      description: page.description,
+      url,
+      image: abs(ogImage),
+      inLanguage: 'en',
+      datePublished,
+      dateModified: page.updated,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+    });
   if (crumbs.length > 1)
     graph.push({
       '@type': 'BreadcrumbList',
@@ -161,6 +183,5 @@ ${DISALLOWED.map((d) => `Disallow: ${d}`).join('\n')}
 Allow: /
 
 Sitemap: ${abs('/sitemap.xml')}
-Sitemap: ${abs('/sitemap-community.xml')}
 `;
 }

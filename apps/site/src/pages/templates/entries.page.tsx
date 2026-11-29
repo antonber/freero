@@ -106,7 +106,7 @@ const page = (t: SiteTemplate): PageDef => {
           lead={t.description}
           actions={
             <>
-              <ButtonLink href={useTemplateHref(t.id)}>Use this template</ButtonLink>
+              <ButtonLink href={useTemplateHref(t.id)} rel="nofollow">Use this template</ButtonLink>
               <ButtonLink href={categoryPath(category)} variant="secondary">
                 More {category.noun} templates
               </ButtonLink>
@@ -157,7 +157,7 @@ const page = (t: SiteTemplate): PageDef => {
             )}
           </Steps>
           <p>
-            <ButtonLink href={useTemplateHref(t.id)}>Use this template</ButtonLink>
+            <ButtonLink href={useTemplateHref(t.id)} rel="nofollow">Use this template</ButtonLink>
           </p>
         </Section>
 

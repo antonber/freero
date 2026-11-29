@@ -17,7 +17,7 @@ export default defineList({
   title: 'Best Miro alternatives in 2026, compared | Freero',
   description:
     'Seven Miro alternatives and who each one suits: Freero, Mural, FigJam, Confluence whiteboards, Microsoft Whiteboard, Excalidraw and tldraw. Sourced, dated.',
-  updated: '2026-11-19',
+  updated: '2026-11-29',
   answer:
     'The right one depends on what you need from Miro. Mural suits facilitated workshops, FigJam teams that design in Figma, Confluence whiteboards teams on Atlassian, and Microsoft Whiteboard organizations on Microsoft 365. Excalidraw and tldraw are for quick sketching. Freero, which we make, is for teams that want it free, open source and ready for AI agents.',
   criteria: [
@@ -37,7 +37,7 @@ export default defineList({
     lookElsewhereIf: [
       'You need native desktop or mobile apps today: Freero runs in the browser and installs as a web app.',
       'Your security review asks for certifications such as SOC 2 or ISO 27001: Freero has none.',
-      `You rely on a large ecosystem: Freero has ${SITE_TEMPLATES.length} templates of its own but no community gallery and no in-board apps.`,
+      `You rely on a large ecosystem: Freero has ${SITE_TEMPLATES.length} built-in templates and a small, newly launched community gallery, with no in-board apps.`,
       'You want AI that works with nothing to set up: Freero’s built-in assistant stays off until a workspace admin connects a model.',
     ],
   },

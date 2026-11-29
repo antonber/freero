@@ -26,7 +26,8 @@ export function hubBody(list: GalleryTemplate[], q: string, category: string | n
   const cats = [{ id: '', label: 'All' }, ...GALLERY_CATEGORIES]
     .map((c) => {
       const href = c.id ? `/gallery?category=${c.id}` : '/gallery';
-      return `<li><a href="${href}"${(category ?? '') === c.id ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`;
+      const nofollow = c.id ? ' rel="nofollow"' : '';
+      return `<li><a href="${href}"${nofollow}${(category ?? '') === c.id ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`;
     })
     .join('');
   const form = `<form class="gal-search" action="/gallery" method="get" role="search"><label class="visually-hidden" for="gal-q">Search community templates</label><input id="gal-q" type="search" name="q" value="${esc(q)}" maxlength="100" placeholder="Search community templates"/>${category ? `<input type="hidden" name="category" value="${esc(category)}"/>` : ''}<button class="btn btn--primary btn--sm" type="submit">Search</button></form>`;

@@ -48,7 +48,7 @@ export default definePage({
         lead="An infinite canvas where everyone works live: sticky notes, shapes and diagrams, kanban boards and mind maps, with the workshop tools built in. No plan to upgrade to, no seat to buy, no cap of three boards."
         actions={
           <>
-            <ButtonLink href={APP.signup}>Start a board free</ButtonLink>
+            <ButtonLink href={APP.signup} rel="nofollow">Start a board free</ButtonLink>
             <ButtonLink href="/templates" variant="secondary">
               Browse {SITE_TEMPLATES.length} templates
             </ButtonLink>
@@ -147,7 +147,7 @@ export default definePage({
       <Section id="templates" title="Start from a template">
         <FeatureTemplates slug={f.slug} />
         <p>
-          <a href="/templates">All {SITE_TEMPLATES.length} templates by category</a>
+          <a href="/templates">All {SITE_TEMPLATES.length} templates by category</a> · <a href="/gallery">Community whiteboard templates</a>
         </p>
       </Section>
 

@@ -40,9 +40,12 @@ export default definePage({
         lead={`${SITE_TEMPLATES.length} original templates for running a retro, planning a sprint, mapping a strategy or briefing an AI agent. Each one lands on your board as editable notes, shapes and tables, with a line that says how to use it.`}
         actions={
           <>
-            <ButtonLink href={APP.signup}>Start free</ButtonLink>
+            <ButtonLink href={APP.signup} rel="nofollow">Start free</ButtonLink>
             <ButtonLink href="#use-cases" variant="secondary">
               Browse by use case
+            </ButtonLink>
+            <ButtonLink href="/gallery" variant="secondary">
+              Community templates
             </ButtonLink>
           </>
         }

@@ -370,7 +370,7 @@ describe('template pages', () => {
     expect(fs.readFileSync(path.resolve(__dirname, '../../web/src/features/templates/commands.ts'), 'utf8')).toContain("urlParam: 'template'");
     for (const t of SITE_TEMPLATES) {
       const doc = html.get(`/templates/${t.id}`)!;
-      const use = attr(doc, /<a class="btn btn--primary" href="([^"]+)">Use this template<\/a>/g);
+      const use = attr(doc, /<a class="btn btn--primary" href="([^"]+)"[^>]*>Use this template<\/a>/g);
       expect(use.length, `/templates/${t.id} has no Use this template button`).toBeGreaterThan(0);
       const url = new URL(use[0], HOST);
       expect(url.pathname).toBe(APP.signup);

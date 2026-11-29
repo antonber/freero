@@ -1,4 +1,4 @@
-import { ButtonLink, Card, Cards, Checks, Code, Hero, Prompts, Section, Step, Steps, Table } from '../components/ui';
+import { ButtonLink, Card, Cards, Checks, Code, Hero, Prompts, Section, Shot, Step, Steps, Table } from '../components/ui';
 import { definePage } from '../lib/define';
 import { softwareApplication } from '../lib/seo';
 import { APP, docsUrl, MCP_URL } from '../lib/site';
@@ -6,11 +6,11 @@ import { APP, docsUrl, MCP_URL } from '../lib/site';
 export default definePage({
   path: '/claude',
   name: 'Freero for Claude',
-  title: 'Freero for Claude: a whiteboard Claude can read and build on',
+  title: 'Claude whiteboard (MCP): connect Claude to Freero',
   ogTitle: 'Claude reads, builds and proposes on your boards',
   description:
     'Connect Claude to Freero with one MCP URL. Claude reads your boards, draws diagrams, groups notes and proposes changes your team approves. Open source.',
-  updated: '2026-10-29',
+  updated: '2026-11-29',
   jsonLd: [softwareApplication()],
   faq: [
     {
@@ -50,11 +50,19 @@ export default definePage({
         lead="Connect Claude to Freero with one URL. Claude reads your boards, turns notes into diagrams and themes, and proposes changes that your team reviews and accepts. It works as you, with only the permissions you give it."
         actions={
           <>
-            <ButtonLink href={`${APP.connect}#claude`}>Connect Claude from Freero</ButtonLink>
+            <ButtonLink href={`${APP.connect}#claude`} rel="nofollow">Connect Claude from Freero</ButtonLink>
             <ButtonLink href="#setup" variant="secondary">
               See the steps
             </ButtonLink>
           </>
+        }
+        aside={
+          <Shot
+            name="proposal"
+            eager
+            alt="Claude’s proposal on a Freero whiteboard: grouped retro notes shown as ghosts, labelled with Claude and the person’s name."
+            sizes="(min-width: 960px) 520px, 100vw"
+          />
         }
       >
         <p className="works-with">
@@ -97,8 +105,8 @@ export default definePage({
       <Section id="setup" tone="tint" title="Set up Freero in Claude" lead="You need a Freero account and about two minutes. The connector URL is the same everywhere:">
         <Code label="Freero MCP server URL">{MCP_URL}</Code>
         <p className="note">
-          Already signed in? <a href={`${APP.connect}#claude`}>Connect an agent</a> in Freero has these steps with your server’s address filled in, copy
-          buttons, and a list of what is connected. No account yet? <a href={APP.signup}>Create one for free</a>; it takes a minute.
+          Already signed in? <a href={`${APP.connect}#claude`} rel="nofollow">Connect an agent</a> in Freero has these steps with your server’s address filled in, copy
+          buttons, and a list of what is connected. No account yet? <a href={APP.signup} rel="nofollow">Create one for free</a>; it takes a minute.
         </p>
 
         <div className="columns-2">
@@ -284,9 +292,15 @@ export default definePage({
           </li>
           <li>The server is reachable over HTTPS: Claude only connects to https URLs. Claude Code can reach a server on your own network.</li>
         </ul>
+        <Shot
+          name="review"
+          alt="Freero’s suggestions review panel showing Accept and Reject actions for each change Claude proposed."
+          caption="Every change Claude proposes waits in the review list until an editor accepts or rejects it."
+        />
         <p>
           <code>PUBLIC_API=false</code> turns the MCP server and the REST API off together. Rate limits per connection are{' '}
-          <code>RATE_LIMIT_API_CREDENTIAL</code> and <code>RATE_LIMIT_AGENT_WRITE</code>. Details: <a href={docsUrl('docs/mcp.md')}>the MCP server guide</a>.
+          <code>RATE_LIMIT_API_CREDENTIAL</code> and <code>RATE_LIMIT_AGENT_WRITE</code>. Details in the <a href="/docs">Freero documentation</a> and{' '}
+          <a href={docsUrl('docs/mcp.md')}>the MCP server guide</a>.
         </p>
       </Section>
     </>

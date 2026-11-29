@@ -16,11 +16,20 @@ export default definePage({
       actions={
         <>
           <ButtonLink href="/">Freero overview</ButtonLink>
+          <ButtonLink href="/features" variant="secondary">
+            Features
+          </ButtonLink>
+          <ButtonLink href="/templates" variant="secondary">
+            Templates
+          </ButtonLink>
           <ButtonLink href="/claude" variant="secondary">
             Freero for Claude
           </ButtonLink>
-          <ButtonLink href="/chatgpt" variant="secondary">
-            Freero for ChatGPT
+          <ButtonLink href="/vs/miro" variant="secondary">
+            Freero vs Miro
+          </ButtonLink>
+          <ButtonLink href="/open-source" variant="secondary">
+            Open source
           </ButtonLink>
         </>
       }

@@ -66,10 +66,10 @@ function SiteHeader({ current }: { current: string }) {
             <NavLinks current={current} />
           </nav>
           <div className="topbar__actions">
-            <a className="topbar__login" href={APP.login}>
+            <a className="topbar__login" href={APP.login} rel="nofollow">
               Log in
             </a>
-            <a className="btn btn--primary btn--sm" href={APP.signup}>
+            <a className="btn btn--primary btn--sm" href={APP.signup} rel="nofollow">
               Start free
             </a>
           </div>
@@ -79,7 +79,7 @@ function SiteHeader({ current }: { current: string }) {
             </summary>
             <nav className="nav nav--menu" aria-label="Main">
               <NavLinks current={current} />
-              <a className="menu__login" href={APP.login}>
+              <a className="menu__login" href={APP.login} rel="nofollow">
                 Log in
               </a>
             </nav>
@@ -106,6 +106,7 @@ function SiteFooter() {
         ['/vs', 'Compare'],
         ['/answers', 'Answers'],
         ['/facts', 'Key facts'],
+        ['/about', 'About'],
       ],
     },
     {
@@ -154,11 +155,11 @@ function SiteFooter() {
           </div>
           {cols.map((c) => (
             <nav key={c.title} className="footer__col" aria-label={c.title}>
-              <h2 className="footer__title">{c.title}</h2>
+              <p className="footer__title">{c.title}</p>
               <ul>
                 {c.links.map(([href, label]) => (
                   <li key={href}>
-                    <a href={href}>{label}</a>
+                    <a href={href} rel={href === APP.signup || href === APP.login ? 'nofollow' : undefined}>{label}</a>
                   </li>
                 ))}
                 {/* Shown by the analytics runtime only where Google Analytics is on (GA_MEASUREMENT_ID): this browser's opt-out, labelled with its state. */}

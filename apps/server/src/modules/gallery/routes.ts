@@ -93,6 +93,11 @@ export default function galleryRoutes({ config }: ServerContext): Router {
   );
 
   // ---- public pages (only with a site build; without one the app answers these paths) ----
+  // One canonical URL per gallery page: /gallery/ → /gallery, /gallery/<id>/ → /gallery/<id>.
+  r.get(/^\/gallery(?:\/[^/]+)?\/+$/, (req, res) => {
+    const q = req.originalUrl.indexOf('?');
+    res.redirect(301, req.path.replace(/\/+$/, '') + (q >= 0 ? req.originalUrl.slice(q) : ''));
+  });
   r.get(
     '/gallery',
     handle(async (req, res, next) => {

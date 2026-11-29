@@ -4,7 +4,19 @@ import { INTEGRATION_CATEGORIES, INTEGRATION_STATUS_LABEL, INTEGRATIONS, type In
 import { Card, Cards } from '../components/ui';
 import { abs, APP } from './site';
 
-export const integrationPath = (id: string) => `/integrations/${id}`;
+/**
+ * Entries that already have a dedicated Tier-1 guide on the site: their catalog cards and lists
+ * link straight there instead of generating a shorter duplicate `/integrations/<id>` page.
+ * The server keeps 301 redirects from `/integrations/<id>` to these canonical URLs.
+ */
+export const CANONICAL_INTEGRATION_PAGE: Partial<Record<string, string>> = {
+  claude: '/claude',
+  chatgpt: '/chatgpt',
+  'mcp-client': '/agents',
+};
+
+export const hasOwnIntegrationPage = (i: Integration): boolean => !(i.id in CANONICAL_INTEGRATION_PAGE);
+export const integrationPath = (id: string) => CANONICAL_INTEGRATION_PAGE[id] ?? `/integrations/${id}`;
 export const categoryAnchor = (c: IntegrationCategory) => `category-${c}`;
 export const categoryOf = (c: IntegrationCategory) => INTEGRATION_CATEGORIES.find((x) => x.id === c)!;
 export const entriesIn = (c: IntegrationCategory) => INTEGRATIONS.filter((i) => i.category === c);

@@ -4,6 +4,7 @@
 // Freero facts: docs/parity.md and the docs each row links (guests are view-and-comment, not editors,
 // although the sheet says otherwise). Import from Miro: features/import/lib/miro.ts and server
 // modules/importers (#62; terms reasoning in docs/design/importers.md: Miro is named only as the source).
+import { Shot } from '../../components/ui';
 import { defineComparison, type ComparisonDef } from '../../lib/compare';
 import { SITE_TEMPLATES } from '../../lib/templates';
 
@@ -11,7 +12,7 @@ export const comparison: ComparisonDef = {
   slug: 'miro',
   competitor: 'Miro',
   checked: '2026-10-28',
-  updated: '2026-11-06',
+  updated: '2026-11-29',
   published: true,
   title: 'Free, open-source Miro alternative: Freero vs Miro',
   description:
@@ -117,7 +118,7 @@ export const comparison: ComparisonDef = {
     {
       capability: 'Templates',
       competitor: { verdict: 'yes', note: '7,000+ in its community library', sources: ['S22'] },
-      freero: { verdict: 'partial', note: `${SITE_TEMPLATES.length} originals, no community gallery`, ref: 'README.md' },
+      freero: { verdict: 'partial', note: `${SITE_TEMPLATES.length} built-in originals plus a small, growing community gallery`, ref: 'README.md' },
     },
     {
       capability: 'App marketplace',
@@ -167,10 +168,15 @@ export const comparison: ComparisonDef = {
             CSV rows as sticky notes or cards, and images and PDFs placed on a board. Once you’re in, every board can be exported as an image, PDF, SVG or
             CSV, or downloaded as a full backup file that restores on any Freero server.
           </p>
+          <Shot
+            name="proposal"
+            alt="An AI agent proposal on a Freero board: grouped retro themes shown as ghosts, labelled with the agent’s and person’s names for human approval."
+            caption="Freero’s human-in-the-loop MCP workflow: agents propose changes as ghosts that your team accepts or rejects."
+          />
           <p>
             If agents are part of why you are looking, start with <a href="/agents">how agents work on Freero boards</a>, or connect{' '}
             <a href="/claude">Claude</a> or <a href="/chatgpt">ChatGPT</a>. If running it yourself is the reason, read <a href="/open-source">self-hosting
-            Freero</a>.
+            Freero</a>, or browse <a href="/gallery">community whiteboard templates</a>.
           </p>
         </>
       ),

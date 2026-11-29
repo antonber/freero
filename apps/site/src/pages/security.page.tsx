@@ -96,8 +96,8 @@ export default definePage({
       <h2 id="architecture">2. Architecture and data flows</h2>
       <p>
         Freero is one server application, shipped as one container image, that serves the web app, the API, the MCP server and the live board connections.
-        It keeps everything durable in PostgreSQL (accounts, boards and their version history, comments, the audit log) and files in S3-compatible object
-        storage. Several instances can run side by side with Redis for shared rate limits and live updates between them.
+        It keeps everything durable in PostgreSQL (accounts, boards and their version history, comments, the audit log) and files in{' '}
+        <a href="/integrations/s3">S3-compatible storage for Freero</a>. Several instances can run side by side with Redis for shared rate limits and live updates between them.
       </p>
       <p>
         The hosted service runs one instance in one region: {L('hosting')}, with the provider’s managed PostgreSQL, reached over its private network, and

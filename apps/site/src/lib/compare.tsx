@@ -127,7 +127,7 @@ export const freeroCell = (f: FreeroCell) =>
   cell(
     VERDICT_TEXT[f.verdict],
     f.note,
-    <a className="cite" href={docsUrl(f.ref)} aria-label={`Freero documentation: ${f.ref}`}>
+    <a className="cite" href={docsUrl(f.ref)} aria-label={`docs: Freero documentation (${f.ref})`}>
       [docs]
     </a>,
   );
@@ -185,6 +185,15 @@ export function defineComparison(c: ComparisonDef): PageDef {
             </p>
           </Hero>
           {sections('intro')}
+          <Section id="how-we-compared" tone="tint" title="How we compared" narrow>
+            <p>
+              <strong>Disclosure:</strong> We make Freero (<a href="/about">about us</a>). There are no affiliate links and nobody paid to be listed.
+            </p>
+            <p>
+              <strong>Criteria and sources:</strong> Every row compares publicly documented capabilities—pricing, self-hosting, MCP and AI agents, tracker sync, and security controls. Every {c.competitor} cell links to a numbered public vendor source checked on{' '}
+              <time dateTime={c.checked}>{c.checked}</time> (listed under <a href="#sources">Sources and dates</a>); every Freero cell links directly to our public code and documentation, and unverified claims are left out.
+            </p>
+          </Section>
           <Section id="at-a-glance" title="At a glance" lead="Each cell links to where the fact comes from: a numbered public source for the other product, Freero’s documentation for Freero.">
             <Table
               stack
