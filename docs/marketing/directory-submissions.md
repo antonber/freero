@@ -37,7 +37,7 @@ Checked 2026-11-29. PRs below were opened from the antonber account by an agent,
 | PulseMCP | Not accepting submissions (paused since 2026-09-03); says it will pick up registry entries when back | — |
 | Smithery | No self-serve listings: proxy and accounts shut down 2026-10-31; now a curated set of verified servers (run by Arcade) | — |
 | mcp.so | Skipped (checked 2026-11-29: Remote Server submission is paid-only, $39 one-time fee) | — |
-| OpenSourceAlternatives.to | **Submitted 2026-11-29** (free $0 tier) | Free review (72h) requests an "as seen on opensourcealternatives.to" badge on README and website |
+| OpenSourceAlternatives.to | **Submitted 2026-11-29** (free $0 tier); badge added to `README.md` 2026-11-30, review within 72h | Badge kept off freero.app on purpose: a third-party image there would send every visitor's IP to them (GitHub proxies README images) |
 | AlternativeTo | **Submitted 2026-11-29** (free normal queue, `alternativeto.net/software/freero/`) | Waiting for review; tagged as alternative to Miro, FigJam, Mural, Lucidspark, Excalidraw, tldraw |
 | SaaSHub | **Live 2026-11-29** (`saashub.com/freero`) | Tagged under Online Whiteboard / Diagrams / Collaboration with Miro, Mural, FigJam, Lucidspark, Excalidraw, tldraw |
 | OpenAlternative | Blocked 2026-11-29 (`openalternative.co/submit` requires ≥ 50 GitHub stars, or ≥ 250 if repo < 6 months old; currently 15) | Re-submit after community launches (Show HN / Reddit / Product Hunt) pass the star threshold |

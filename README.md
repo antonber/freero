@@ -9,6 +9,7 @@ Use it free at **[freero.app](https://freero.app)**, or self-host it from one Do
 
 [![Freero MCP connector](https://glama.ai/mcp/connectors/io.github.antonber/freero/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.antonber/freero)
 [![Freero MCP server](https://glama.ai/mcp/servers/antonber/freero/badges/score.svg)](https://glama.ai/mcp/servers/antonber/freero)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 ## What's in it
 
