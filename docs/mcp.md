@@ -326,6 +326,11 @@ board, one lane each (`agent` names it; default the app's name).
 
 ## How sign-in works (for client developers)
 
+Before connecting, a client can read the server card (SEP-2127) at `GET /mcp/server-card`
+(`application/mcp-server-card+json`, open to any origin, cached an hour with an ETag): the registry
+name `io.github.antonber/freero`, the server version, and this instance's endpoint. It holds no
+auth details; those come from the steps below.
+
 1. `POST /mcp` without a token → `401` with
    `WWW-Authenticate: Bearer realm="freero", resource_metadata="https://<host>/.well-known/oauth-protected-resource/mcp"`.
 2. Protected-resource metadata (RFC 9728) at that URL, also at the bare

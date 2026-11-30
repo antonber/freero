@@ -22,7 +22,7 @@ import { allowCrossSiteApi } from '../../platform/security';
 import { authenticate, registerProtectedResource, sendAuthError, type ApiCredential } from '../apiauth/index';
 import { mcpAnalyticsFor } from '../analytics/index';
 import { requireUser } from '../auth/index';
-import { buildServer } from './server';
+import { buildServer, SERVER_VERSION } from './server';
 
 export const mountPath = '/';
 
@@ -67,6 +67,35 @@ function refuseOrigin(req: Request, publicUrl: string | null): string | null {
   if (!u || u.origin !== origin.replace(/\/+$/, '') || !(u.protocol === 'https:' || (u.protocol === 'http:' && LOOPBACK.has(u.hostname))))
     return 'Requests from this page’s origin are refused: call the MCP server from an https page or from a client without a browser Origin';
   return null;
+}
+
+export const SERVER_CARD_PATH = `${RESOURCE}/server-card`;
+const SERVER_CARD_TYPE = 'application/mcp-server-card+json';
+
+function setCardCors(res: Response): void {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, If-None-Match');
+  res.setHeader('Access-Control-Expose-Headers', 'ETag');
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+}
+
+/**
+ * This instance's MCP server card (SEP-2127, schema `modelcontextprotocol/ext-server-card` v1):
+ * the registry name and the serverInfo version (server.json), and this instance's own endpoint.
+ */
+export function serverCard(req: Request) {
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: 'io.github.antonber/freero',
+    version: SERVER_VERSION,
+    title: 'Freero',
+    description: 'A collaborative whiteboard your AI assistant can read, fill and show live, with changes you review.',
+    websiteUrl: appUrl(req, '/'),
+    repository: { url: 'https://github.com/antonber/freero', source: 'github' },
+    icons: [{ src: appUrl(req, '/icons/icon-512.png'), mimeType: 'image/png', sizes: ['512x512'] }],
+    remotes: [{ type: 'streamable-http', url: appUrl(req, RESOURCE) }],
+  };
 }
 
 export default function mcpRoutes({ config }: ServerContext): Router {
@@ -143,6 +172,20 @@ export default function mcpRoutes({ config }: ServerContext): Router {
     if (!token) return res.status(404).type('text/plain').send('Not found');
     res.setHeader('Cache-Control', 'no-store');
     res.type('text/plain').send(token);
+  });
+
+  // The server card (SEP-2127): what a client may learn before connecting, at the place the spec
+  // reserves for it next to the endpoint. Public and the same for everyone; no credentials in it.
+  r.options(SERVER_CARD_PATH, (_req, res) => {
+    setCardCors(res);
+    res.setHeader('Access-Control-Max-Age', '600');
+    res.status(204).end();
+  });
+  r.get(SERVER_CARD_PATH, (req, res) => {
+    setCardCors(res);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    // Express adds the ETag and answers a matching If-None-Match with 304.
+    res.type(SERVER_CARD_TYPE).send(JSON.stringify(serverCard(req)));
   });
 
   // Stateless: no server-sent event stream to open (GET) and no session to end (DELETE).

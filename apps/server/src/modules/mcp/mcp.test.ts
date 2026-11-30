@@ -430,3 +430,24 @@ it('a page that rebinds its own name to this server, or an opaque (null) origin,
   expect(await post({ ...auth, host: 'freero.test', origin: 'https://inspector.example' })).not.toBe(403);
   expect(await post({ ...auth, host: local })).not.toBe(403);
 });
+
+it('a client discovering Freero from another origin reads its server card: it names this instance’s own endpoint (PUBLIC_URL), keeps within the card schema’s limits, and a repeat fetch with its ETag is a 304', async () => {
+  const card = await fetch(new URL('/mcp/server-card', url), { headers: { origin: 'https://client.example', accept: 'application/mcp-server-card+json' } });
+  expect(card.status).toBe(200);
+  expect(card.headers.get('content-type')).toContain('application/mcp-server-card+json');
+  expect(card.headers.get('access-control-allow-origin')).toBe('*');
+  const body = (await card.json()) as { name: string; description: string; title: string; remotes: Array<{ type: string; url: string }> };
+  expect(body.remotes).toEqual([{ type: 'streamable-http', url: 'http://freero.test/mcp' }]);
+  expect(body.name).toMatch(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
+  expect(body.description.length).toBeLessThanOrEqual(100);
+  const etag = card.headers.get('etag');
+  expect(etag).toBeTruthy();
+  // Over plain http: fetch() adds Cache-Control: no-cache to a conditional request, which rightly defeats it.
+  const again = await new Promise<number>((resolve, reject) =>
+    http.get({ host: '127.0.0.1', port: url.port, path: '/mcp/server-card', headers: { 'if-none-match': etag! } }, (res) => {
+      res.resume();
+      resolve(res.statusCode ?? 0);
+    }).on('error', reject),
+  );
+  expect(again).toBe(304);
+});
