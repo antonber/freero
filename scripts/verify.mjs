@@ -9294,8 +9294,11 @@ async function siteChecks() {
       assert(robots.includes('Sitemap: https://whiteboard.example.com/sitemap.xml') && robots.includes('Disallow: /board/'), `robots: ${robots}`);
       assert((await get(on.port, '/vs/no-such-competitor')).status === 404, 'a missing comparison is not the site’s 404');
       // Integrations (#87): one page per catalog entry, and the site's 404 for one that isn't.
+      const slack = await get(on.port, '/integrations/slack');
+      assert(slack.status === 200 && (await slack.text()).includes('href="/apps/slack"'), `/integrations/slack -> ${slack.status}`);
+      // The AI assistants' entries moved to their own guides (/claude, /chatgpt, /agents) for good.
       const claude = await get(on.port, '/integrations/claude');
-      assert(claude.status === 200 && (await claude.text()).includes('href="/apps/claude"'), `/integrations/claude -> ${claude.status}`);
+      assert(claude.status === 301 && claude.headers.get('location') === '/claude', `/integrations/claude -> ${claude.status} ${claude.headers.get('location')}`);
       assert((await get(on.port, '/integrations/no-such-integration')).status === 404, 'a missing integration is not the site’s 404');
       // For agents (#80): llms.txt names this instance's own MCP endpoint, as text.
       const llms = await get(on.port, '/llms.txt');
