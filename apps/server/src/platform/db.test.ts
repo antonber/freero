@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { closeDb, discoverMigrations, exec, migrate, one, openDb, query, tx } from './db';
+import { closeDb, ConnectionHolders, discoverMigrations, exec, migrate, one, openDb, query, tx } from './db';
 
 let dir: string;
 const write = (mod: string, file: string, sql: string) => {
@@ -75,5 +75,21 @@ describe('tx', () => {
     });
     await later;
     expect((await query<{ id: number }>('SELECT id FROM t ORDER BY id')).map((r) => r.id)).toEqual([1, 2]);
+  });
+});
+
+describe('pool starvation', () => {
+  it('a checkout that times out names the longest-held connections and the statement each is running, never the parameters', () => {
+    const h = new ConnectionHolders();
+    const t = h.start('transaction', 'BEGIN', 1_000);
+    h.ran(t, `UPDATE notes\n   SET body = $2 WHERE id = $1`);
+    const q = h.start('query', 'SELECT * FROM sessions WHERE key = $1', 30_000);
+    h.end(h.start('query', 'SELECT 1', 2_000)); // finished: no longer holds a connection
+    expect(h.describe(42_200)).toBe(
+      'transaction 41.2s at "UPDATE notes SET body = $2 WHERE id = $1"; query 12.2s at "SELECT * FROM sessions WHERE key = $1"',
+    );
+    h.end(t);
+    h.end(q);
+    expect(h.describe(50_000)).toBe('');
   });
 });

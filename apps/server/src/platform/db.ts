@@ -87,12 +87,51 @@ export function redactUrl(url: string): string {
 let livePool: pg.Pool | null = null;
 
 /**
- * A pool checkout that timed out says what the pool held at that moment, so a log tells "all
- * connections busy" from "Postgres unreachable".
+ * What each checked-out connection is doing, so a checkout that times out names the work holding
+ * the pool (the statement text only: parameters, which carry the data, are never kept).
  */
-function withPoolState(e: unknown, pool: pg.Pool, max: number): unknown {
-  if (e instanceof Error && /timeout exceeded when trying to connect/.test(e.message))
-    e.message += ` (pool: ${pool.totalCount}/${max} open, ${pool.idleCount} idle, ${pool.waitingCount} waiting)`;
+export class ConnectionHolders {
+  private seq = 0;
+  private readonly held = new Map<number, { kind: 'query' | 'transaction'; since: number; sql: string }>();
+
+  start(kind: 'query' | 'transaction', sql: string, now = Date.now()): number {
+    const id = ++this.seq;
+    this.held.set(id, { kind, since: now, sql });
+    return id;
+  }
+
+  /** The statement a transaction is running now. */
+  ran(id: number, sql: string): void {
+    const h = this.held.get(id);
+    if (h) h.sql = sql;
+  }
+
+  end(id: number): void {
+    this.held.delete(id);
+  }
+
+  /** The longest-held connections, oldest first: `transaction 41.2s at "UPDATE notes SET …"`. */
+  describe(now = Date.now(), limit = 3): string {
+    return [...this.held.values()]
+      .sort((a, b) => a.since - b.since)
+      .slice(0, limit)
+      .map((h) => {
+        const sql = h.sql.replace(/\s+/g, ' ').trim();
+        return `${h.kind} ${((now - h.since) / 1000).toFixed(1)}s at "${sql.length > 100 ? `${sql.slice(0, 100)}…` : sql}"`;
+      })
+      .join('; ');
+  }
+}
+
+/**
+ * A pool checkout that timed out says what the pool held at that moment, so a log tells "all
+ * connections busy" (and by what) from "Postgres unreachable".
+ */
+function withPoolState(e: unknown, pool: pg.Pool, max: number, holders: ConnectionHolders): unknown {
+  if (e instanceof Error && /timeout exceeded when trying to connect/.test(e.message) && !e.message.includes('(pool:')) {
+    const busy = holders.describe();
+    e.message += ` (pool: ${pool.totalCount}/${max} open, ${pool.idleCount} idle, ${pool.waitingCount} waiting${busy ? `; held longest: ${busy}` : ''})`;
+  }
   return e;
 }
 
@@ -116,27 +155,46 @@ async function openPg(url: string, poolSize: number): Promise<Driver> {
         'Check DATABASE_URL (and that the database is running), or unset it to use the built-in PGlite database.',
     );
   }
-  const q = (client: pg.Pool | pg.PoolClient) => ({
+  const holders = new ConnectionHolders();
+  const q = (client: pg.PoolClient, onSql?: (sql: string) => void) => ({
     async query(sql: string, params: unknown[] = []) {
+      onSql?.(sql);
       return (await client.query(sql, params)).rows as Row[];
     },
     async exec(sql: string) {
+      onSql?.(sql);
       await client.query(sql);
     },
   });
-  const poolQ = q(pool);
   const locks = new LockSession(url);
-  const checkout = () => pool.connect().catch((e: unknown) => Promise.reject(withPoolState(e, pool, poolSize)));
+  const checkout = () => pool.connect().catch((e: unknown) => Promise.reject(withPoolState(e, pool, poolSize, holders)));
+  // One statement on a connection of its own, as pool.query does (a connection whose statement
+  // failed is destroyed, not reused), but recorded among the holders while it runs.
+  const pooled = async <T>(sql: string, run: (client: pg.PoolClient) => Promise<T>): Promise<T> => {
+    const client = await checkout();
+    const id = holders.start('query', sql);
+    let failed: Error | undefined;
+    try {
+      return await run(client);
+    } catch (e) {
+      failed = e instanceof Error ? e : new Error(String(e));
+      throw e;
+    } finally {
+      holders.end(id);
+      client.release(failed);
+    }
+  };
   return {
     kind: 'pg',
-    query: (sql, params) => poolQ.query(sql, params).catch((e: unknown) => Promise.reject(withPoolState(e, pool, poolSize))),
-    exec: (sql) => poolQ.exec(sql).catch((e: unknown) => Promise.reject(withPoolState(e, pool, poolSize))),
+    query: (sql, params) => pooled(sql, async (c) => (await c.query(sql, params)).rows as Row[]),
+    exec: (sql) => pooled(sql, async (c) => void (await c.query(sql))),
     async transaction(fn) {
       const client = await checkout();
+      const id = holders.start('transaction', 'BEGIN');
       let broken: Error | undefined;
       try {
         await client.query('BEGIN');
-        const out = await fn(withOne(q(client) as Queryable));
+        const out = await fn(withOne(q(client, (sql) => holders.ran(id, sql)) as Queryable));
         await client.query('COMMIT');
         return out;
       } catch (e) {
@@ -147,6 +205,7 @@ async function openPg(url: string, poolSize: number): Promise<Driver> {
         }
         throw e;
       } finally {
+        holders.end(id);
         client.release(broken);
       }
     },
