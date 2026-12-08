@@ -6,6 +6,9 @@ import { loadTemplates } from './lib/catalog/load';
 import { SAVE_DIALOG_ID } from './lib/saved';
 
 import { t as tr } from './messages';
+/** Boards a ?template= link is filling right now. */
+const fillingFromLink = new Set<string>();
+
 export default defineCommands([
   {
     id: 'templates.open',
@@ -39,6 +42,12 @@ export default defineCommands([
     label: tr('startFromATemplate'),
     urlParam: 'template',
     run(editor, args) {
+      // Once per board at a time: a second run while the first still loads the template (React
+      // runs effects twice in development; a double navigation) would pass the same empty-board
+      // check and add the template twice.
+      const board = editor.host.board.id;
+      if (fillingFromLink.has(board)) return;
+      fillingFromLink.add(board);
       loadTemplates()
         .then(async (all) => {
           const def = all.find((t) => t.id === args?.template);
@@ -47,7 +56,8 @@ export default defineCommands([
           const title = editor.host.board.title.trim();
           if (added.length && (!title || title === DEFAULT_BOARD_TITLE)) await editor.host.renameBoard(def.name).catch(() => undefined);
         })
-        .catch(() => editor.host.notify(tr('couldNotLoadTheTemplate'), 'error'));
+        .catch(() => editor.host.notify(tr('couldNotLoadTheTemplate'), 'error'))
+        .finally(() => fillingFromLink.delete(board));
     },
   },
   // Saving copies content into the user's own template library (never writes the board), so
