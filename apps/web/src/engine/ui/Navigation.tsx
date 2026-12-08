@@ -5,7 +5,7 @@ import { Map as MapIcon, Maximize, Minus, Plus } from 'lucide-react';
 import { IconButton, Menu } from '@ui';
 import { STICKY_COLORS, type BoardElement } from '@freero/shared';
 import { useCore } from '../context';
-import { nextZoomStep, viewportRect } from '../camera/camera';
+import { MAX_ZOOM, MIN_ZOOM, nextZoomStep, viewportRect } from '../camera/camera';
 import { boundsOf, expandRect, rectUnion } from '../geometry/geometry';
 import type { Rect } from '../api';
 import { PanelSlotView } from './PanelSlot';
@@ -29,11 +29,11 @@ function ZoomControls() {
         onClick={() => core.ui.setState({ minimapOpen: !minimapOpen })}
       />
       <div className="fr-zoom__sep" />
-      <IconButton icon={Minus} label={t('zoomOut')} shortcut="Mod+-" size={32} tooltipSide="top" onClick={() => editor.runCommand('engine.zoomOut')} />
+      <IconButton icon={Minus} label={t('zoomOut')} shortcut="Mod+-" size={32} tooltipSide="top" disabled={zoom <= MIN_ZOOM + 1e-3} onClick={() => editor.runCommand('engine.zoomOut')} />
       <button ref={pctRef} type="button" className="fr-zoom__pct" aria-label={t('zoomPercentPresets', { pct: Math.round(zoom * 100) })} aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
         {Math.round(zoom * 100)}%
       </button>
-      <IconButton icon={Plus} label={t('zoomIn')} shortcut="Mod++" size={32} tooltipSide="top" onClick={() => editor.runCommand('engine.zoomIn')} />
+      <IconButton icon={Plus} label={t('zoomIn')} shortcut="Mod++" size={32} tooltipSide="top" disabled={zoom >= MAX_ZOOM - 1e-3} onClick={() => editor.runCommand('engine.zoomIn')} />
       <IconButton icon={Maximize} label={t('fitToScreen')} shortcut="Shift+1" size={32} tooltipSide="top" onClick={() => editor.runCommand('engine.zoomToFit')} />
       <Menu
         open={menuOpen}
