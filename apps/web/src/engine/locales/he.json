@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "נקודות",
   "lines": "קווים",
@@ -404,5 +405,6 @@
   "guestLimitRate": "אתם משנים דברים מהר יותר ממה שאורח יכול. האטו מעט.",
   "guestChangeUndone": "השינוי הזה אינו מותר לאורחים ובוטל.",
   "guestCanEditOwn": "אפשר להוסיף ולערוך משלך",
-  "openLinkInNewTab": "פתיחת הקישור בכרטיסייה חדשה"
+  "openLinkInNewTab": "פתיחת הקישור בכרטיסייה חדשה",
+  "turnInto": "הפוך ל"
 }

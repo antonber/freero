@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "ドット",
   "lines": "線",
@@ -404,5 +405,6 @@
   "guestLimitRate": "ゲストが変更できる速さを超えています。少しゆっくり操作してください。",
   "guestChangeUndone": "この変更はゲストには許可されていないため、元に戻されました。",
   "guestCanEditOwn": "自分のものを追加・編集可",
-  "openLinkInNewTab": "リンクを新しいタブで開く"
+  "openLinkInNewTab": "リンクを新しいタブで開く",
+  "turnInto": "変換"
 }

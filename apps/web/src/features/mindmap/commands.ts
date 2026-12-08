@@ -27,6 +27,7 @@ export default defineCommands([
     label: t('addChildIdea'),
     shortcut: 'tab',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!selectedNode(editor),
     run(editor) {
       const n = selectedNode(editor);
@@ -56,6 +57,7 @@ export default defineCommands([
     label: t('addSiblingIdea'),
     shortcut: 'enter',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!selectedNode(editor)?.parentId,
     run(editor) {
       const n = selectedNode(editor);
@@ -67,6 +69,7 @@ export default defineCommands([
     label: t('expandWithAi'),
     icon: Sparkles,
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => !!selectedNode(editor) && (!!editor.host.ai || !!editor.host.aiUnavailable),
     run(editor) {
@@ -80,6 +83,7 @@ export default defineCommands([
     label: t('makeAMindMap'),
     icon: Network,
     menus: ['context'],
+    menuSection: 'transform',
     when: (editor) => stickiesOf(editor, editor.getSelection()).length >= 2,
     disabledReason: t('selectTwoOrMoreSticky'),
     run(editor) {
@@ -90,6 +94,7 @@ export default defineCommands([
     id: 'mindmap.toggleCollapse',
     label: t('collapseExpandBranch'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => {
       const n = selectedNode(editor);
       return !!n && !!currentIndex(editor).kids.get(n.id)?.length;

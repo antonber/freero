@@ -40,6 +40,7 @@ export default defineCommands(
     group: t('reactWith'),
     icon: stampIcon(stamp),
     menus: ['context'],
+    menuSection: 'collaborate',
     when: (editor) => reactable(editor).length > 0,
     run: (editor) => react(editor, `${STAMP_PREFIX}${stamp.id}`),
   })),

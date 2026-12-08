@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "点",
   "lines": "线",
@@ -404,5 +405,6 @@
   "guestLimitRate": "你的更改速度超过了访客允许的速度，请放慢一点。",
   "guestChangeUndone": "访客不能进行此更改，已撤销。",
   "guestCanEditOwn": "可添加和编辑自己的内容",
-  "openLinkInNewTab": "在新标签页中打开链接"
+  "openLinkInNewTab": "在新标签页中打开链接",
+  "turnInto": "转换为"
 }

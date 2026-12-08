@@ -19,6 +19,7 @@ export default defineCommands([
     label: tr('addComment'),
     icon: MessageSquarePlus,
     menus: ['context'],
+    menuSection: 'collaborate',
     minRole: 'commenter',
     when: (editor) => editor.getSelection().length === 1,
     run(editor) {

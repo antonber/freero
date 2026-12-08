@@ -32,6 +32,7 @@ export default defineCommands([
     icon: RefreshCw,
     label: t('refreshFromFigma'),
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'editor',
     when: (editor) => !!editor.host.figma && selectedFigmaImages(editor).length > 0,
     run(editor) {

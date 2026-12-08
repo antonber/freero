@@ -54,6 +54,7 @@ export default defineCommands([
     icon: ClipboardCopy,
     label: t('copySelectionAsImage'),
     menus: ['board', 'context'],
+    menuSection: 'edit',
     minRole: 'viewer',
     when: (editor) => allowed(editor) && editor.getSelection().length > 0,
     run(editor) {

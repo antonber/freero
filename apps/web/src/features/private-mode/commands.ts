@@ -18,6 +18,7 @@ export default defineCommands([
     icon: EyeOff,
     label: t('startPrivateModeInThis'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !getSession(editor) && !!selectedFrame(editor),
     run: (editor) => start(editor, selectedFrame(editor)?.id ?? null),
   },

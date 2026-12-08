@@ -25,6 +25,7 @@ export default defineCommands([
     label: t('freezeThisFrameForA'),
     icon: Stamp,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'editor',
     when: (editor) => !!editor.host.decisions && selectedFrame(editor) !== null,
     disabledReason: t('selectOneFrame'),

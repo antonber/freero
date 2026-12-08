@@ -1,5 +1,8 @@
-// Right-click menu: engine items + feature commands with menus: ['context'].
+// Right-click menu: engine items + feature commands with menus: ['context'], laid out by section
+// (CommandDefinition.menuSection) so the most-used actions stay one click away and the rest fold
+// into a few named submenus — a feature without a section lands in "More ▸".
 import { useStore } from 'zustand';
+import { Ellipsis, Layers, Lock, Shuffle } from 'lucide-react';
 import { Menu, type MenuItem } from '@ui';
 import { useCore } from '../context';
 import type { CommandDefinition } from '../api';
@@ -9,12 +12,9 @@ import type { Registered } from '../runtime/registry';
 import { formatShortcut } from '../runtime/shortcuts';
 
 import { t } from '../messages';
-const WITH_SELECTION = [
-  ['engine.cut', 'engine.copy', 'engine.paste', 'engine.duplicate'],
-  ['engine.bringToFront', 'engine.bringForward', 'engine.sendBackward', 'engine.sendToBack'],
-  ['engine.group', 'engine.ungroup', 'engine.lock', 'engine.protectLock', 'engine.copyLink'],
-];
+const Z_ORDER = ['engine.bringToFront', 'engine.bringForward', 'engine.sendBackward', 'engine.sendToBack'];
 const WITHOUT_SELECTION = [['engine.paste', 'engine.selectAll', 'engine.zoomToFit']];
+type Section = NonNullable<CommandDefinition['menuSection']>;
 
 /** A command as a menu item (label with its live detail, icon, shortcut). */
 export function commandItem({ def, feature }: Registered<CommandDefinition>, onSelect: () => void, core?: EngineCore): MenuItem {
@@ -73,26 +73,47 @@ export function contextCommandItems(core: EngineCore, opts: { withZOrder?: boole
     if (!reg) return null;
     return commandItem(reg, () => editor.runCommand(id), core);
   };
-  const groups = (hasSel ? WITH_SELECTION : WITHOUT_SELECTION).filter(
-    (g) => opts.withZOrder !== false || !g.includes('engine.bringToFront'),
+  const featureRegs = [...core.registry.commands.values()].filter(
+    ({ def, feature }) => feature !== 'engine' && def.menus?.includes('context') && !!available(def.id),
   );
-  const out: MenuItem[] = [];
-  const push = (items: Array<MenuItem | null>) => {
-    const real = items.filter((i): i is MenuItem => !!i);
-    if (!real.length) return;
-    if (out.length) out.push({ divider: true });
-    out.push(...real);
-  };
-  for (const g of groups) push(g.map(item));
-  push(
+  /** Feature commands of one section (no section = "More"), "<group> ▸" folded. */
+  const features = (section: Section | null): MenuItem[] =>
     groupCommands(
-      [...core.registry.commands.values()].filter(
-        ({ def, feature }) => feature !== 'engine' && def.menus?.includes('context') && !!available(def.id),
-      ),
+      featureRegs.filter((r) => (r.def.menuSection ?? null) === section),
       (reg) => item(reg.def.id)!,
-    ),
-  );
-  if (hasSel) push([item('engine.delete')]);
+    );
+  const present = (items: Array<MenuItem | null>) => items.filter((i): i is MenuItem => !!i);
+  /** "<label> ▸" around `items` — or the item itself when it is the only one, nothing when none. */
+  const submenu = (id: string, label: string, icon: CommandDefinition['icon'], items: MenuItem[]): MenuItem[] =>
+    items.length > 1 ? [{ id, label, icon, submenu: items, onSelect: () => undefined }] : items;
+
+  const out: MenuItem[] = [];
+  const push = (items: MenuItem[]) => {
+    if (!items.length) return;
+    if (out.length) out.push({ divider: true });
+    out.push(...items);
+  };
+  if (!hasSel) {
+    // A few items only: nothing to fold.
+    for (const g of WITHOUT_SELECTION) push(present(g.map(item)));
+    push(featureRegs.length ? groupCommands(featureRegs, (reg) => item(reg.def.id)!) : []);
+    return out;
+  }
+  push(features('item'));
+  push(present([item('engine.cut'), item('engine.copy'), ...features('edit'), item('engine.paste'), item('engine.duplicate')]));
+  push([...features('collaborate'), ...present([item('engine.copyLink')])]);
+  push([
+    ...(opts.withZOrder === false ? [] : submenu('menu:arrange', t('arrange'), Layers, present(Z_ORDER.map(item)))),
+    ...present([item('engine.group'), item('engine.ungroup')]),
+    ...submenu('menu:lock', t('lock'), Lock, present([item('engine.lock'), item('engine.protectLock')])),
+    ...features('arrange'),
+  ]);
+  push([
+    ...submenu('menu:turnInto', t('turnInto'), Shuffle, features('transform')),
+    ...features('ai'),
+    ...submenu('menu:more', t('more'), Ellipsis, features(null)),
+  ]);
+  push(present([item('engine.delete')]));
   return out;
 }
 

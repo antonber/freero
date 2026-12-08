@@ -19,6 +19,7 @@ export default defineCommands([
     icon: NotebookText,
     label: t('presenterNotes'),
     menus: ['board', 'context'],
+    menuSection: 'item',
     minRole: 'viewer',
     // In the context menu only for a frame (its notes); always in the board menu.
     when: (editor) => {

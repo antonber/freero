@@ -19,6 +19,7 @@ export default defineCommands([
     label: t('makeADiagram'),
     icon: Workflow,
     menus: ['context'],
+    menuSection: 'transform',
     when: (editor) => !diagramOfSelection(editor) && wrappable(editor).length > 0,
     disabledReason: t('selectShapesAndLinesThat'),
     run: (editor) => void wrapSelection(editor),
@@ -28,6 +29,7 @@ export default defineCommands([
     label: t('focusOnDiagram'),
     icon: Focus,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!diagramOfSelection(editor) && editor.getFocus() !== diagramOfSelection(editor)?.id,
     disabledReason: t('selectADiagramOrSomething'),
@@ -52,6 +54,7 @@ export default defineCommands([
     label: t('layOutAgain'),
     icon: Wand2,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => {
       const d = diagramOfSelection(editor);
       return !!d && d.layout !== 'manual';
@@ -67,6 +70,7 @@ export default defineCommands([
     label: t('letTheLayoutPlaceIt'),
     icon: PinOff,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => {
       const d = diagramOfSelection(editor);
       return !!d && d.layout !== 'manual' && selectedMembers(editor, d).some((el) => el.diagramPinned);
@@ -82,6 +86,7 @@ export default defineCommands([
     label: t('diagramLayers'),
     icon: Layers,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!diagramOfSelection(editor),
     disabledReason: t('selectADiagramOrSomething'),

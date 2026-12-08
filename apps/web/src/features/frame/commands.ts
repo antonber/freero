@@ -14,6 +14,7 @@ export default defineCommands([
     label: t('frameSelection'),
     shortcut: 'mod+alt+f',
     menus: ['context'],
+    menuSection: 'arrange',
     when: (editor) => editor.getSelection().some((id) => editor.getElement(id)?.type !== 'frame'),
     run(editor) {
       frameSelection(editor);
@@ -24,6 +25,7 @@ export default defineCommands([
     icon: Maximize2,
     label: t('zoomToFrame'),
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => selectedFrames(editor).length === 1,
     run(editor) {
@@ -37,6 +39,7 @@ export default defineCommands([
     icon: SquarePen,
     label: t('editSlide'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedFrames(editor).length === 1,
     run(editor) {
       const [f] = selectedFrames(editor);
@@ -70,6 +73,7 @@ export default defineCommands([
     icon: EyeOff,
     label: t('skipInPresentation'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedFrames(editor).length > 0,
     detail: (editor) => (selectedFrames(editor).every((f) => f.skip) ? '(on)' : ''),
     run(editor) {

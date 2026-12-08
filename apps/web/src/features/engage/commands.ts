@@ -28,6 +28,7 @@ export default defineCommands([
     icon: MessageSquareText,
     minRole: 'viewer',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedActivity(editor) !== null,
     run(editor) {
       const id = selectedActivity(editor);
@@ -41,6 +42,7 @@ export default defineCommands([
     icon: QrCode,
     minRole: 'viewer',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedActivity(editor) !== null,
     run(editor) {
       const id = selectedActivity(editor);
@@ -54,6 +56,7 @@ export default defineCommands([
     icon: Maximize2,
     minRole: 'viewer',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedActivity(editor) !== null,
     run(editor, args) {
       const id = typeof args?.id === 'string' ? args.id : selectedActivity(editor);

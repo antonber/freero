@@ -1537,6 +1537,14 @@ export interface CommandDefinition {
    * submenu lists them (in definition order), e.g. 'React with' → one command per stamp.
    */
   group?: string;
+  /**
+   * [additive] Where it sits in the right-click menu (menus: ['context']); without one it goes in
+   * "More ▸", so the menu doesn't grow with every feature. 'item': an action on this kind of item
+   * (Crop, Open doc, Add child idea), listed first. 'edit': next to Copy / Paste. 'collaborate':
+   * comments, reactions, links. 'arrange': layout of the selection (Align, Frame selection).
+   * 'transform': in "Turn into ▸" (Convert to card, Make a mind map). 'ai': its own entry.
+   */
+  menuSection?: 'item' | 'edit' | 'collaborate' | 'arrange' | 'transform' | 'ai';
   minRole?: Role;
   when?(editor: Editor): boolean;
   /**

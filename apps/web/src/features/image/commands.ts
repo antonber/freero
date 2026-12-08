@@ -18,6 +18,7 @@ export default defineCommands([
     icon: Crop,
     label: t('cropImage'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => {
       const [img, ...rest] = selectedImages(editor);
       return !!img && !rest.length && editor.getSelection().length === 1 && !!img.src && img.naturalW > 0;
@@ -41,6 +42,7 @@ export default defineCommands([
     icon: Undo2,
     label: t('resetCrop'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => selectedImages(editor).some((el) => !!el.crop),
     run(editor) {
       editor.updateMany(selectedImages(editor).filter((el) => el.crop).map((el) => ({ id: el.id, patch: resetCrop(el) })));

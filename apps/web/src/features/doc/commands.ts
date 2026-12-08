@@ -18,6 +18,7 @@ export default defineCommands([
     label: t('openDoc'),
     icon: ExternalLink,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!selectedDoc(editor),
     run(editor) {

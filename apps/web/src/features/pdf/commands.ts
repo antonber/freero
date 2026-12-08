@@ -16,6 +16,7 @@ export default defineCommands([
     label: t('placeAllPages'),
     icon: LayoutGrid,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!selectedPdf(editor),
     run(editor) {
       const el = selectedPdf(editor);

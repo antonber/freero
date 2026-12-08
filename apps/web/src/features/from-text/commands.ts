@@ -23,6 +23,7 @@ export default defineCommands([
     label: t('editDiagramSource'),
     icon: Code2,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!selectedDiagram(editor),
     disabledReason: t('selectADiagramInsertedFrom'),
     run(editor) {
@@ -37,6 +38,7 @@ export default defineCommands([
     label: t('reLayOutDiagram'),
     icon: Workflow,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => {
       const d = selectedDiagram(editor);
       return !!d && !containerOf(editor, d.record);

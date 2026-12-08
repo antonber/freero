@@ -9,6 +9,7 @@ export default defineCommands([
     icon: Copy,
     label: t('copyCode'),
     menus: ['context'],
+    menuSection: 'item',
     // Reading the code is fine for anyone who can see the board.
     minRole: 'viewer',
     when: (editor) => selectedCode(editor).length === 1,

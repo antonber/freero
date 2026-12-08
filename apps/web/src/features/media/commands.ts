@@ -15,6 +15,7 @@ export default defineCommands([
     label: t('download'),
     icon: Download,
     menus: ['context'],
+    menuSection: 'item',
     // Viewers too: the server decides by the workspace's downloads policy.
     minRole: 'viewer',
     when: (editor) => !!selectedItem(editor) && !downloadBlockedReason(editor),

@@ -22,6 +22,7 @@ export default defineCommands([
     label: t('sendToTracker'),
     icon: TicketPlus,
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => trackersAvailable(editor) && sendable(editor).length > 0,
     run: (editor) =>
@@ -44,6 +45,7 @@ export default defineCommands([
     label: t('importIssuesOntoThisTimeline'),
     icon: ChartGantt,
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => trackersAvailable(editor) && !!selectedTimeline(editor),
     run: (editor) => editor.openPanel(IMPORT_DIALOG, { timelineId: selectedTimeline(editor)?.id }),
@@ -54,6 +56,7 @@ export default defineCommands([
     label: t('importIssuesIntoThisKanban'),
     icon: KanbanSquare,
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => trackersAvailable(editor) && !!selectedKanban(editor),
     run: (editor) => editor.openPanel(IMPORT_DIALOG, { kanbanId: selectedKanban(editor)?.id }),
@@ -64,6 +67,7 @@ export default defineCommands([
     icon: ExternalLink,
     group: 'Issue',
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     minRole: 'viewer',
     when: (editor) => linkedIssues(editor).length === 1,
@@ -78,6 +82,7 @@ export default defineCommands([
     icon: RefreshCw,
     group: 'Issue',
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => trackersAvailable(editor) && linkedIssues(editor).length > 0,
     run: (editor) =>
@@ -93,6 +98,7 @@ export default defineCommands([
     icon: Unlink,
     group: 'Issue',
     menus: ['context'],
+    menuSection: 'item',
     palette: false,
     when: (editor) => trackersAvailable(editor) && linkedIssues(editor).length > 0,
     run: (editor) =>

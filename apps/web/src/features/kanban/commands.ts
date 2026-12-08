@@ -33,6 +33,7 @@ const addLinked = (layout: ProjectionLayout): CommandDefinition => ({
   icon: LAYOUT_ICONS[layout],
   group: t('addLinkedView'),
   menus: ['context'],
+  menuSection: 'item',
   when: (editor) => !!oneKanban(editor) && editor.mayAdd('kanbanview'),
   run(editor) {
     const k = oneKanban(editor);
@@ -51,6 +52,7 @@ const move = (dir: MoveDir, label: string, icon: CommandDefinition['icon'], shor
   icon,
   shortcut,
   menus: ['context'],
+  menuSection: 'item',
   when: (editor) => canMove(editor, dir),
   run: (editor) => void moveSelection(editor, dir),
 });
@@ -61,6 +63,7 @@ export default defineCommands([
     label: t('addColumn'),
     icon: Columns3,
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!selectedKanban(editor),
     run(editor) {
       const k = selectedKanban(editor);
@@ -92,6 +95,7 @@ export default defineCommands([
     label: t('editFields'),
     icon: ListChecks,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!fieldsTarget(editor),
     run: (editor) => editor.openDock(FIELDS_PANEL),
@@ -170,6 +174,7 @@ export default defineCommands([
     label: t('viewSettings'),
     icon: SlidersHorizontal,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!fieldsTarget(editor),
     run: (editor) => editor.openDock(VIEW_PANEL),
@@ -181,6 +186,7 @@ export default defineCommands([
     label: t('openInFocusMode'),
     icon: Maximize2,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!fieldsTarget(editor),
     run(editor, args) {
@@ -320,6 +326,7 @@ export default defineCommands([
     label: t('showItsKanban'),
     icon: Columns3,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => {
       const lv = selectedLinkedView(editor);

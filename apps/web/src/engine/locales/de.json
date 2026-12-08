@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "Punkte",
   "lines": "Linien",
@@ -404,5 +405,6 @@
   "guestLimitRate": "Sie ändern Dinge schneller, als ein Gast es kann. Etwas langsamer, bitte.",
   "guestChangeUndone": "Diese Änderung ist für Gäste nicht erlaubt und wurde rückgängig gemacht.",
   "guestCanEditOwn": "Kann Eigenes hinzufügen und bearbeiten",
-  "openLinkInNewTab": "Link in neuem Tab öffnen"
+  "openLinkInNewTab": "Link in neuem Tab öffnen",
+  "turnInto": "Umwandeln in"
 }

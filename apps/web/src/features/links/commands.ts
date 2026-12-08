@@ -19,6 +19,7 @@ export default defineCommands([
     label: t('linkTo'),
     shortcut: 'mod+k',
     menus: ['context'],
+    menuSection: 'collaborate',
     when: (editor) => !!single(editor) && !single(editor)!.locked,
     run(editor) {
       editor.openPanel(LINK_DIALOG, { id: single(editor)!.id });
@@ -30,6 +31,7 @@ export default defineCommands([
     label: t('openLink'),
     minRole: 'viewer',
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => !!single(editor)?.link,
     run(editor) {
       followLink(editor, single(editor)!.link);
@@ -40,6 +42,7 @@ export default defineCommands([
     icon: Link2Off,
     label: t('removeLink'),
     menus: ['context'],
+    menuSection: 'item',
     when: (editor) => editor.getSelection().some((id) => !!editor.getElement(id)?.link && !editor.getElement(id)?.locked),
     run(editor) {
       const ids = editor.getSelection().filter((id) => editor.getElement(id)?.link && !editor.getElement(id)?.locked);

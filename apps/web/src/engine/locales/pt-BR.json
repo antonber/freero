@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "Pontos",
   "lines": "Linhas",
@@ -404,5 +405,6 @@
   "guestLimitRate": "Você está alterando as coisas mais rápido do que um convidado pode. Vá um pouco mais devagar.",
   "guestChangeUndone": "Essa alteração não é permitida para convidados e foi desfeita.",
   "guestCanEditOwn": "Pode adicionar e editar o seu",
-  "openLinkInNewTab": "Abrir o link em uma nova guia"
+  "openLinkInNewTab": "Abrir o link em uma nova guia",
+  "turnInto": "Converter em"
 }

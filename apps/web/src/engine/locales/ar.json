@@ -201,7 +201,8 @@
     "guestLimitRate",
     "guestChangeUndone",
     "guestCanEditOwn",
-    "openLinkInNewTab"
+    "openLinkInNewTab",
+    "turnInto"
   ],
   "dots": "نقاط",
   "lines": "خطوط",
@@ -404,5 +405,6 @@
   "guestLimitRate": "أنت تغيّر الأشياء أسرع مما يُسمح للضيف. تمهّل قليلًا.",
   "guestChangeUndone": "هذا التغيير غير مسموح به للضيوف وتم التراجع عنه.",
   "guestCanEditOwn": "يمكنه إضافة ما يخصه وتعديله",
-  "openLinkInNewTab": "فتح الرابط في علامة تبويب جديدة"
+  "openLinkInNewTab": "فتح الرابط في علامة تبويب جديدة",
+  "turnInto": "تحويل إلى"
 }

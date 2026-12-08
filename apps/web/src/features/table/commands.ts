@@ -10,6 +10,7 @@ export default defineCommands([
     label: tr('insertRowBelow'),
     icon: BetweenHorizontalEnd,
     menus: ['context'],
+    menuSection: 'item',
     group: 'Table',
     when: (editor) => !!selectedTable(editor),
     run(editor) {
@@ -22,6 +23,7 @@ export default defineCommands([
     label: tr('insertColumnRight'),
     icon: BetweenVerticalEnd,
     menus: ['context'],
+    menuSection: 'item',
     group: 'Table',
     when: (editor) => !!selectedTable(editor),
     run(editor) {
@@ -35,6 +37,7 @@ export default defineCommands([
     label: tr('exportTableAsCsv'),
     icon: FileDown,
     menus: ['context'],
+    menuSection: 'item',
     minRole: 'viewer',
     when: (editor) => !!selectedTable(editor),
     run(editor) {
@@ -50,6 +53,7 @@ export default defineCommands([
     label: tr('convertToKanban'),
     icon: SquareKanban,
     menus: ['context'],
+    menuSection: 'transform',
     when: (editor) => {
       const t = selectedTable(editor);
       return !!t && !t.locked && t.cols.length > 1;
