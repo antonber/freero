@@ -147,7 +147,7 @@ const COPY: Partial<Record<string, CategoryCopy>> = {
     noun: 'classroom',
     title: 'Free classroom templates for teachers and students',
     summary: 'lesson plans, KWL charts, concept maps, exit tickets and group work',
-    intro: 'For teachers and students: plan lessons and units, start from what the class already knows, map concepts, run discussions and group work, and check understanding with exit tickets and rubrics.',
+    intro: 'For teachers and students: plan lessons and units, start from what the class already knows, map concepts, run discussions and group work, and check understanding with exit tickets and rubrics. For university students: group projects, dissertations, Cornell notes and exam revision.',
   },
 };
 

@@ -2,6 +2,7 @@
 import { ButtonLink, Card, Cards, Hero, Section } from '../../components/ui';
 import { definePage } from '../../lib/define';
 import { APP } from '../../lib/site';
+import { SITE_TEMPLATES } from '../../lib/templates';
 import { USE_CASES, useCasePath } from '../../lib/useCases';
 
 export default definePage({
@@ -11,7 +12,7 @@ export default definePage({
   ogTitle: 'What teams do on Freero',
   description:
     'How teams use Freero, the free whiteboard for people and AI agents: retros, planning poker, workshops, Jira planning, roadmaps and agent control rooms.',
-  updated: '2026-11-29',
+  updated: '2026-12-07',
   sitemap: 'use-cases',
   body: () => (
     <>
@@ -38,7 +39,7 @@ export default definePage({
           Every workflow works with human teams and connected AI assistants alike: connect <a href="/claude">Claude</a> or <a href="/chatgpt">ChatGPT</a> over MCP so an agent can cluster notes, draft diagrams and propose next steps while people review and approve each change.
         </p>
         <p>
-          Explore core capabilities on <a href="/features">Features</a>, start from one of <a href="/templates">586 whiteboard templates</a>, or compare Freero against other tools on <a href="/vs">Compare</a>.
+          Explore core capabilities on <a href="/features">Features</a>, start from one of <a href="/templates">{SITE_TEMPLATES.length} whiteboard templates</a>, or compare Freero against other tools on <a href="/vs">Compare</a>.
         </p>
       </Section>
     </>

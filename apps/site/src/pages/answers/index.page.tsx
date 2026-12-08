@@ -10,7 +10,7 @@ export default definePage({
   ogTitle: 'Straight answers about Freero',
   description:
     'Short, sourced answers to what people ask about Freero: free SSO, AI assistants over MCP, board limits. Each with the facts, a dated comparison and steps.',
-  updated: '2026-11-06',
+  updated: '2026-12-07',
   sitemap: 'answers',
   body: ({ pages }) => (
     <>

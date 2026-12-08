@@ -30,7 +30,7 @@ export const comparison: ComparisonDef = {
     {
       capability: 'Personal accounts',
       competitor: { verdict: 'no', note: 'creating and editing boards ended 2026-09-25', sources: ['W3'] },
-      freero: { verdict: 'yes', note: 'sign up with an email address, or sign in with Google or Microsoft', ref: 'docs/parity.md' },
+      freero: { verdict: 'yes', note: 'sign up with an email address, or sign in with Google', ref: 'docs/parity.md' },
     },
     {
       capability: 'Without a paid subscription',

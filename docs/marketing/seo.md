@@ -79,7 +79,7 @@ sliplane.io/blog/5-awesome-excalidraw-alternatives, toolradar.com/alternatives/t
    "jamboard alternative", "microsoft whiteboard alternative") — realistic; pages exist.
 4. **Job long tail** (user story mapping tool, planning poker with Jira, guided retro, kanban with WIP
    limits, Mermaid to whiteboard) — realistic; pages exist.
-5. **Template long tail** — some of 584 pages will rank; expect a slow build-up.
+5. **Template long tail** — some of 594 pages will rank; expect a slow build-up.
 6. **Head terms** (online whiteboard, free online whiteboard, mind map maker, flowchart maker) —
    not realistic soon; they need links and brand. Keep the pages good and let listings and links build.
 
