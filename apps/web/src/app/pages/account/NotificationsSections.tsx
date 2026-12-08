@@ -35,6 +35,7 @@ const CATEGORY: Record<NotificationType, Category> = {
   'walkthrough.comment': 'walkthroughs',
   'walkthrough.reaction': 'walkthroughs',
   'problem.fixed': 'other',
+  'idea.status': 'other',
   'sensitive_data.found': 'other',
   'moderation.action': 'other',
 };

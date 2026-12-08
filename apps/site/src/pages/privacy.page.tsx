@@ -112,6 +112,11 @@ export default definePage({
         below), and you can see the status of your own in Account settings.
       </p>
       <p>
+        If you post on the <strong>ideas page</strong> (suggestions for improving Freero), we keep your idea (its title and description) and the votes you
+        give. Anyone can read ideas and see how many votes each has, but not who posted or voted for them; Freero’s operators see the poster’s name and email
+        address. When an idea you voted for is planned or done, we tell you in your notifications.
+      </p>
+      <p>
         <strong>What we don’t do:</strong> we don’t sell personal information, show advertising, track you across other sites, or use your boards, docs or
         files to train AI models. {L('analytics')}
       </p>
@@ -271,6 +276,7 @@ export default definePage({
             'Problems you report (note, screenshot, diagnostics)',
             <>Until we close the report (fixed, won’t fix or a duplicate), then {L('problemRetentionDays')} days, after which the report and its screenshot are deleted; and always with your account</>,
           ],
+          ['Ideas you post and your votes on the ideas page', 'Until you delete your account, which deletes your ideas and takes your votes off others’'],
         ]}
       />
       <p>

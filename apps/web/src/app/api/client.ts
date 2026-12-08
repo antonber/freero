@@ -25,6 +25,13 @@ import type {
   ProblemReportDetail,
   ProblemStatus,
   UpdateProblemRequest,
+  CreateIdeaRequest,
+  Idea,
+  IdeaForOperator,
+  IdeaListResponse,
+  IdeaSort,
+  IdeaStatus,
+  UpdateIdeaRequest,
   SearchResponse,
   WebhookCreateRequest,
   WebhookDeliveriesResponse,
@@ -859,6 +866,16 @@ export const api = {
   updateProblem: (id: string, body: UpdateProblemRequest) => request<{ problem: ProblemReportDetail }>('PATCH', `/api/operator/problems/${encodeURIComponent(id)}`, body),
   /** The report's screenshot, for operators (an <img> src: same origin, the session cookie). */
   problemScreenshotUrl: (id: string) => `/api/operator/problems/${encodeURIComponent(id)}/screenshot`,
+  // The ideas page: anyone reads; signed-in people with a confirmed address post and vote; operators triage (404 for anyone else)
+  ideas: (q: { sort: IdeaSort; status: IdeaStatus | 'all'; q?: string }) => {
+    const p = new URLSearchParams({ sort: q.sort, status: q.status });
+    if (q.q) p.set('q', q.q);
+    return request<IdeaListResponse>('GET', `/api/ideas?${p}`);
+  },
+  postIdea: (body: CreateIdeaRequest) => request<{ idea: Idea }>('POST', '/api/ideas', body),
+  voteIdea: (id: string, on: boolean) => request<{ idea: Idea }>(on ? 'PUT' : 'DELETE', `/api/ideas/${encodeURIComponent(id)}/vote`),
+  operatorIdeas: (status: IdeaStatus | 'all' | 'hidden') => request<{ ideas: IdeaForOperator[] }>('GET', `/api/operator/ideas?status=${status}`),
+  updateIdea: (id: string, body: UpdateIdeaRequest) => request<{ idea: IdeaForOperator }>('PATCH', `/api/operator/ideas/${encodeURIComponent(id)}`, body),
 
   // object addresses (KAI-149): permission-checked summaries, and what links here
   resolveObjects: (uris: string[]) => request<ResolveObjectsResponse>('POST', '/api/objects/resolve', { uris }),

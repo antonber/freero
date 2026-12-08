@@ -2197,6 +2197,8 @@ export type NotificationType =
   | 'walkthrough.reaction'
   | 'agent.blocked'
   | 'problem.fixed'
+  // modules/ideas: an idea you posted or voted for is planned, being built, done or won't be built.
+  | 'idea.status'
   // #158: the sensitive-data scan found something on a board of a workspace you administer.
   | 'sensitive_data.found';
 
@@ -3248,6 +3250,7 @@ export const AUDIT_ACTIONS = {
   'moderation.public_links.viewed': 'A Freero operator listed the boards shared by link (moderation)',
   'problems.screenshot_viewed': 'A Freero operator looked at the screenshot of a problem you reported',
   'problems.updated': 'A Freero operator updated a problem you reported',
+  'ideas.updated': 'A Freero operator updated an idea you posted (status, merged or hidden)',
   'moderation.user.suspend': 'Freero suspended an account (moderation)',
   'moderation.user.restore': 'Freero lifted an account suspension (moderation)',
   'moderation.listing.approve': 'Freero approved a community listing (moderation)',

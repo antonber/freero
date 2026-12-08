@@ -102,5 +102,12 @@
   "sensitiveData.kind.nationalId": "national ID numbers",
   "sensitiveData.kind.secret": "secrets or API keys",
   "sensitiveData.kind.email": "email addresses",
-  "sensitiveData.kind.phone": "phone numbers"
+  "sensitiveData.kind.phone": "phone numbers",
+  "idea.status.label": "Ideas you posted or voted for",
+  "idea.status.description": "An idea you posted or voted for on the ideas page is planned, being built, done or won’t be built.",
+  "idea.status.link": "See the idea",
+  "idea.status.planned": "An idea you voted for is planned: “{idea}”",
+  "idea.status.in_progress": "An idea you voted for is being built: “{idea}”",
+  "idea.status.done": "An idea you voted for is done: “{idea}”",
+  "idea.status.declined": "An idea you voted for won’t be built: “{idea}”"
 }

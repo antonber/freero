@@ -592,5 +592,7 @@
   "errors.guest_editing_needs_edit_link": "Set the link to “Can edit” first: guests edit only through an edit link.",
   "errors.guest_removed": "The board’s owner removed you from this board.",
   "verifyEmail.sent": "Sent to {email}. It can take a few minutes to arrive. Not in your inbox? Check spam or junk. Work addresses may hold mail from new senders in quarantine: look there for a message from Freero, or ask IT to let it through.",
-  "verifyEmail.limited": "We’ve already sent you several links, and only the newest one works. Check spam or quarantine for a message from Freero, or try again {unit, select, minutes {in {count, plural, one {# minute} other {# minutes}}} seconds {in {count, plural, one {# second} other {# seconds}}} other {later}}."
+  "verifyEmail.limited": "We’ve already sent you several links, and only the newest one works. Check spam or quarantine for a message from Freero, or try again {unit, select, minutes {in {count, plural, one {# minute} other {# minutes}}} seconds {in {count, plural, one {# second} other {# seconds}}} other {later}}.",
+  "loadingIdeas": "Loading ideas",
+  "suggestAnIdea": "Suggest an idea"
 }

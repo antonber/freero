@@ -23,6 +23,7 @@ import { slackExportOf } from '../slack/index';
 import { figmaExportOf } from '../figma/index';
 import { personalViewsExportOf } from '../personalviews/index';
 import { problemsExportOf } from '../problems/index';
+import { ideasExportOf } from '../ideas/index';
 import { commentsWrittenBy, exportBoardContent } from '../realtime/index';
 import { scimExportOf, scimRecordsOf } from '../scim/index';
 import { shapePacksExportOf } from '../shapepacks/index';
@@ -195,6 +196,8 @@ export async function buildUserArchive(userId: string, appOrigin: string): Promi
   a.addJson('trackers.json', await trackersExportOf(userId));
   // Answers and questions in live activities (KAI-132), anonymous ones included: they are theirs.
   a.addJson('activities.json', await engageExportOf(userId));
+  // The ideas page: what they posted and what they voted for.
+  a.addJson('ideas.json', await ideasExportOf(userId));
   // "Report a problem": what they sent (note, diagnostics) and its screenshot.
   const problems = await problemsExportOf(userId);
   a.addJson('problems/index.json', problems.map((p) => p.report));

@@ -14,6 +14,10 @@ export interface NotificationData {
   messageId?: string;
   /** Comment text, mentions shown as names, shortened. */
   excerpt?: string;
+  /** modules/ideas: the idea (its title then) and the status it moved to. */
+  ideaId?: string;
+  ideaTitle?: string;
+  ideaStatus?: 'planned' | 'in_progress' | 'done' | 'declined';
   role?: string;
   /** Workspace notifications: the workspace it is about. */
   workspaceId?: string;
@@ -257,6 +261,20 @@ export const NOTIFICATION_TYPES: Record<NotificationType, NotificationTypeDef> =
     linkLabel: (l) => t(l, 'problem.fixed.link'),
     title: (l) => t(l, 'problem.fixed.title'),
     link: () => '/settings#problems',
+  },
+  // modules/ideas: an idea the person posted or voted for moved along (never back to open).
+  'idea.status': {
+    label: (l) => t(l, 'idea.status.label'),
+    description: (l) => t(l, 'idea.status.description'),
+    linkLabel: (l) => t(l, 'idea.status.link'),
+    title: (l, _actor, d) => {
+      const idea = d.ideaTitle ?? '';
+      if (d.ideaStatus === 'in_progress') return t(l, 'idea.status.in_progress', { idea });
+      if (d.ideaStatus === 'done') return t(l, 'idea.status.done', { idea });
+      if (d.ideaStatus === 'declined') return t(l, 'idea.status.declined', { idea });
+      return t(l, 'idea.status.planned', { idea });
+    },
+    link: (_id, d) => (d.ideaId ? `/ideas?idea=${encodeURIComponent(d.ideaId)}` : '/ideas'),
   },
   'moderation.action': {
     label: (l) => t(l, 'moderation.action.label'),

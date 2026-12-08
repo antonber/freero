@@ -57,6 +57,7 @@ const MeetStagePage = lazy(() => import('./hosts/meet/MeetStagePage'));
 // Docs (KAI-162): the page and its editor load on demand.
 const DocPage = lazy(() => import('./pages/doc/DocPage'));
 // The phone answer page of a live activity (#40): no board engine, just the activity's REST.
+const IdeasPage = lazy(() => import('./pages/ideas/IdeasPage').then((m) => ({ default: m.IdeasPage })));
 const RespondPage = lazy(() => import('./pages/respond/RespondPage').then((m) => ({ default: m.RespondPage })));
 
 export function App() {
@@ -219,6 +220,15 @@ export function App() {
               }
             />
             <Route path="/board/:id" element={<BoardRoute />} />
+            {/* Suggestions for improving Freero: anyone reads, people signed in post and vote. */}
+            <Route
+              path="/ideas"
+              element={
+                <Suspense fallback={<FullPageSpinner label={t('loadingIdeas')} />}>
+                  <IdeasPage />
+                </Suspense>
+              }
+            />
             {/* Answering a live activity on a phone, without the board (#40). */}
             <Route
               path="/respond/:boardId/:activityId"

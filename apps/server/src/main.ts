@@ -75,7 +75,7 @@ async function main(): Promise<void> {
     // the SPA with HTTP 200; unknown top-level paths return a real HTTP 404 (not a Soft 404).
     // /.well-known/* is never the app: an unserved discovery document must be a 404.
     const APP_SPA_ROUTES =
-      /^\/(app|login|signup|forgot-password|reset-password|revert-email|undo-two-factor|recover-two-factor|cancel-recovery|verify-email|confirm-email|invite|workspace-invite|unsubscribe|appeal|operator|oauth|settings|apps|share|admin|org|decision|board|respond|embed|doc|teams|atlassian|zoom|meet)(\/|$)/;
+      /^\/(app|login|signup|forgot-password|reset-password|revert-email|undo-two-factor|recover-two-factor|cancel-recovery|verify-email|confirm-email|invite|workspace-invite|unsubscribe|appeal|operator|oauth|settings|apps|share|admin|org|decision|board|respond|embed|doc|teams|atlassian|zoom|meet|ideas)(\/|$)/;
     app.get(APP_SPA_ROUTES, (_req, res) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.sendFile(indexHtml);

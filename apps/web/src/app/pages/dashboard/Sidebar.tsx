@@ -11,6 +11,7 @@ import {
   FolderPlus,
   House,
   LayoutTemplate,
+  Lightbulb,
   LogOut,
   MessageSquareWarning,
   Monitor,
@@ -286,6 +287,16 @@ export function Sidebar(props: SidebarProps) {
 
       <div className="fr-sidebar__spacer" />
 
+      {/* Always in sight, never in the way: where to tell us what would make Freero better (/ideas). */}
+      <nav className="fr-sidebar__nav" aria-label={tr('feedback')}>
+        <Tooltip content={tr('suggestAnIdea')} side="right" disabled={!compact}>
+          <Link to="/ideas" className="fr-nav fr-nav--ideas">
+            <Lightbulb size={18} aria-hidden />
+            <span className="fr-nav__label">{tr('suggestAnIdea')}</span>
+          </Link>
+        </Tooltip>
+      </nav>
+
       <button
         ref={accountRef}
         type="button"
@@ -327,6 +338,7 @@ export function Sidebar(props: SidebarProps) {
             })),
           },
           { id: 'problem', label: tr('reportAProblem'), icon: MessageSquareWarning, shortcut: PROBLEM_SHORTCUT, onSelect: () => problems.open() },
+          { id: 'ideas', label: tr('suggestAnIdea'), icon: Lightbulb, onSelect: () => navigate('/ideas') },
           ...(operator ? [{ id: 'moderation', label: tr('moderationQueue'), icon: ShieldAlert, onSelect: () => navigate('/operator') }] : []),
           { divider: true },
           {

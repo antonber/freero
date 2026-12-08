@@ -55,6 +55,8 @@ export type RateLimitName =
   | 'listingSubmit'
   | 'gallerySubmit'
   | 'problemReport'
+  | 'ideaPost'
+  | 'ideaVote'
   | 'boardRender'
   | 'gifSearch'
   | 'figma'
@@ -627,6 +629,8 @@ const RATE_LIMIT_DEFAULTS: Record<RateLimitName, string> = {
   listingSubmit: '5/1d', // per person: community listings submitted for review (each mails the operators, #87)
   gallerySubmit: '10/1d', // per person: boards submitted to the community template gallery (each copies a board and mails the operators, #162)
   problemReport: '10/1h', // per person: problem reports sent with "Report a problem" (each may carry a screenshot)
+  ideaPost: '5/1h', // per person: ideas posted on the ideas page
+  ideaVote: '120/1h', // per person: votes given or taken back on the ideas page
   boardRender: '30/10m', // per person: boards drawn as PNG / SVG / PDF on the server (the API, MCP export_board; #33)
   gifSearch: '60/1m', // per person: GIF searches (each one calls the operator's GIF provider, #139)
   figma: '60/10m', // per person: Figma files read and frames rendered through the operator's Figma app (#171; Figma limits each app per person too)
@@ -681,6 +685,8 @@ const ENV_NAME: Record<RateLimitName, string> = {
   listingSubmit: 'RATE_LIMIT_LISTING_SUBMIT',
   gallerySubmit: 'RATE_LIMIT_GALLERY_SUBMIT',
   problemReport: 'RATE_LIMIT_PROBLEM_REPORT',
+  ideaPost: 'RATE_LIMIT_IDEA_POST',
+  ideaVote: 'RATE_LIMIT_IDEA_VOTE',
   boardRender: 'RATE_LIMIT_BOARD_RENDER',
   gifSearch: 'RATE_LIMIT_GIF_SEARCH',
   figma: 'RATE_LIMIT_FIGMA',

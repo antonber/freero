@@ -390,5 +390,7 @@
   "sourceSocial": "Social media",
   "sourceOpenSource": "GitHub or open-source community",
   "sourceDirectory": "A directory or review site",
-  "sourceOther": "Other"
+  "sourceOther": "Other",
+  "suggestAnIdea": "Suggest an idea",
+  "feedback": "Feedback"
 }

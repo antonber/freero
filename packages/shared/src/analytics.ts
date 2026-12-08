@@ -209,7 +209,11 @@ export type ProductEvent =
   /** A board's "invite people" nudge was shown (once per board), or the person chose Invite from it. */
   | { name: 'share_nudge'; action: 'shown' | 'clicked' }
   /** A step of the dashboard's get-started card: what was chosen there, never anything typed. */
-  | { name: 'get_started'; step: GetStartedStep };
+  | { name: 'get_started'; step: GetStartedStep }
+  /** An idea posted on the ideas page (/ideas). Never what it says. */
+  | { name: 'idea_posted' }
+  /** A vote given (`up`) or taken back (`down`) on the ideas page. Never which idea. */
+  | { name: 'idea_voted'; direction: 'up' | 'down' };
 
 /** Where the share dialog was opened from. */
 export const SHARE_SOURCES = ['board', 'nudge', 'dashboard'] as const;
@@ -322,6 +326,10 @@ export function productEventProperties(e: ProductEvent): Record<string, string |
       return oneOf(e.action, ['shown', 'clicked'] as const) ? { action: e.action } : null;
     case 'get_started':
       return oneOf(e.step, GET_STARTED_STEPS) ? { step: e.step } : null;
+    case 'idea_posted':
+      return {};
+    case 'idea_voted':
+      return oneOf(e.direction, ['up', 'down'] as const) ? { direction: e.direction } : null;
     default:
       return null;
   }

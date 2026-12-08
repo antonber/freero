@@ -1,4 +1,4 @@
-import { MessageSquareWarning } from 'lucide-react';
+import { Lightbulb, MessageSquareWarning } from 'lucide-react';
 import { defineCommands } from '@engine';
 
 import { t } from './messages';
@@ -16,6 +16,18 @@ export default defineCommands([
     when: (editor) => !!editor.host.reportProblem,
     run(editor) {
       editor.host.reportProblem?.({ role: editor.getRole() });
+    },
+  },
+  // Ideas for improving Freero (/ideas): its own page, in a new tab so the board stays open.
+  {
+    id: 'problem-report.suggestIdea',
+    icon: Lightbulb,
+    label: t('suggestAnIdea'),
+    menus: ['board'],
+    minRole: 'viewer',
+    when: (editor) => !!editor.host.reportProblem,
+    run() {
+      window.open('/ideas', '_blank', 'noopener');
     },
   },
 ]);
