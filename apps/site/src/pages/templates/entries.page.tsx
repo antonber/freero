@@ -7,6 +7,7 @@ import { ButtonLink, Hero, Prompts, Section, Step, Steps } from '../../component
 import { definePage, type PageDef } from '../../lib/define';
 import { abs } from '../../lib/site';
 import { categoryPath, siteCategory } from '../../lib/templateCategories';
+import { templateUpdated } from '../../lib/templateDates';
 import {
   clip,
   previewOf,
@@ -20,8 +21,11 @@ import {
 } from '../../lib/templates';
 import { useCasePath, useCasesFor } from '../../lib/useCases';
 
-/** When the content of these pages last changed meaningfully (their sitemap lastmod). */
-const UPDATED = '2026-11-09';
+/**
+ * When the layout every template page shares last changed meaningfully. Each page's own date is the
+ * later of this and the day its template last changed (lib/templateDates.ts).
+ */
+const LAYOUT_UPDATED = '2026-11-09';
 
 const baseName = (t: SiteTemplate) => (/template$/i.test(t.name) ? t.name : `${t.name} template`);
 
@@ -94,7 +98,7 @@ const page = (t: SiteTemplate): PageDef => {
     parent: categoryPath(category),
     title: pageTitles.get(t.id)!,
     description: descriptionOf(t),
-    updated: UPDATED,
+    updated: templateUpdated(t, LAYOUT_UPDATED),
     sitemap: 'templates',
     sharedOg: { key: `templates-${category.id}`, kicker: 'Free templates', title: category.heading },
     jsonLd: [howTo(t, steps)],

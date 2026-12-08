@@ -14,6 +14,7 @@ import { MCP_PROMPTS, MCP_TOOLS } from './lib/mcp';
 import { DISALLOWED } from './lib/seo';
 import { APP, docsUrl, ORIGIN } from './lib/site';
 import { CATEGORY_PAGE_SIZE, categoryPath, SITE_CATEGORIES, type SiteCategory } from './lib/templateCategories';
+import { readTemplateDates, stampTemplateDates, unstampedTemplates } from './lib/templateDates';
 import { SITE_TEMPLATES } from './lib/templates';
 
 const HOST = 'https://whiteboard.example.com';
@@ -360,6 +361,33 @@ describe('template pages', () => {
     expect(SITE_CATEGORIES.some((c) => listingOf(c).length > 1), 'no category is long enough to have a second page').toBe(true);
     for (const c of SITE_CATEGORIES)
       for (const doc of listingOf(c)) expect(doc.match(/<li class="tpl-card">/g)?.length ?? 0, categoryPath(c)).toBeLessThanOrEqual(CATEGORY_PAGE_SIZE);
+  });
+
+  it('a template whose page changed has a new date (npm run templates:dates), and the sitemap gives each template page its own date and a listing page its newest template’s, so a new template isn’t dated with the rest', () => {
+    const dates = readTemplateDates();
+    expect(unstampedTemplates(SITE_TEMPLATES, dates), 'templates new or changed since templateDates.json was stamped: run npm run templates:dates').toEqual([]);
+    const lastmod = new Map([...served('sitemap-templates.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+    const newest = SITE_TEMPLATES.reduce((n, t) => (dates[t.id].updated > n ? dates[t.id].updated : n), '');
+    const fresh = SITE_TEMPLATES.find((t) => dates[t.id].updated === newest)!;
+    const stale = SITE_TEMPLATES.find((t) => dates[t.id].updated < newest)!;
+    const at = (p: string) => lastmod.get(`${HOST}${p}`);
+    expect(at(`/templates/${fresh.id}`)).toBe(newest);
+    expect(at(`/templates/${stale.id}`)! < newest, `/templates/${stale.id} took the newest template’s date`).toBe(true);
+    const home = SITE_CATEGORIES.find((c) => c.id === fresh.category.id)!;
+    const page = Math.floor(home.templates.findIndex((t) => t.id === fresh.id) / CATEGORY_PAGE_SIZE) + 1;
+    expect(at(categoryPath(home, page))).toBe(newest);
+    expect(at('/templates')).toBe(newest);
+  });
+
+  it('stamping dates only the templates whose page content changed (or that are new) and drops removed ones', () => {
+    const [a, b, gone] = SITE_TEMPLATES;
+    const before = stampTemplateDates([a, b, gone], {}, '2026-01-01');
+    const edited = { ...b, hint: `${b.hint} Then share it.` };
+    const after = stampTemplateDates([a, edited, SITE_TEMPLATES[3]], before, '2026-02-02');
+    expect(after[a.id]).toEqual(before[a.id]);
+    expect(after[b.id].updated).toBe('2026-02-02');
+    expect(after[SITE_TEMPLATES[3].id].updated).toBe('2026-02-02');
+    expect(gone.id in after).toBe(false);
   });
 
   it('“Use this template” signs up and then opens a new board with that template (the app’s /app?template=<id>)', () => {

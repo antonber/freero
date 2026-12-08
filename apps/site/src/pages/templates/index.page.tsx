@@ -6,6 +6,7 @@ import { ButtonLink, Hero, Section } from '../../components/ui';
 import { definePage } from '../../lib/define';
 import { APP } from '../../lib/site';
 import { SITE_TEMPLATES, TemplateCards } from '../../lib/templates';
+import { newestTemplateDate } from '../../lib/templateDates';
 import { categoriesItemList, CategoryLinks, categoryPath, SITE_CATEGORIES } from '../../lib/templateCategories';
 import { USE_CASES, useCasePath } from '../../lib/useCases';
 
@@ -15,7 +16,8 @@ export default definePage({
   title: 'Free whiteboard templates: retros, kanban, roadmaps and more',
   ogTitle: `${SITE_TEMPLATES.length} free whiteboard templates`,
   description: `${SITE_TEMPLATES.length} free, editable whiteboard templates for retrospectives, planning, strategy, research, diagrams and AI agents. Start a board from any of them.`,
-  updated: '2026-11-02',
+  // Its copy, or the newest template (the count in its title and description grows with each).
+  updated: newestTemplateDate(SITE_TEMPLATES, '2026-11-02'),
   sitemap: 'templates',
   jsonLd: [categoriesItemList()],
   faq: [

@@ -6,10 +6,14 @@ import { ButtonLink, Hero, Section } from '../../components/ui';
 import { definePage, type PageDef } from '../../lib/define';
 import { abs, APP } from '../../lib/site';
 import { clip, TemplateCards } from '../../lib/templates';
+import { newestTemplateDate } from '../../lib/templateDates';
 import { CATEGORY_PAGE_SIZE, CategoryLinks, categoryPath, pageCount, SITE_CATEGORIES, templateItemList, templatesOnPage, type SiteCategory } from '../../lib/templateCategories';
 
-/** When the copy of these pages last changed meaningfully (their sitemap lastmod). */
-const UPDATED = '2026-11-02';
+/**
+ * When the copy of these pages last changed meaningfully. Each page's date is the later of this and
+ * the newest date of the templates it lists (lib/templateDates.ts).
+ */
+const COPY_UPDATED = '2026-11-02';
 
 function Pager({ c, page }: { c: SiteCategory; page: number }) {
   const pages = pageCount(c);
@@ -57,7 +61,7 @@ const page = (c: SiteCategory, n: number): PageDef => {
     name: n > 1 ? `Page ${n}` : c.heading,
     title: n > 1 ? `${c.heading}, page ${n} | Freero` : c.title,
     description,
-    updated: UPDATED,
+    updated: newestTemplateDate(shown, COPY_UPDATED),
     sitemap: 'templates',
     sharedOg: { key: `templates-${c.id}`, kicker: 'Free templates', title: c.heading },
     jsonLd: [templateItemList(abs(path), c.heading, shown, (n - 1) * CATEGORY_PAGE_SIZE)],

@@ -1,0 +1,2378 @@
+{
+  "ab-test-readout": {
+    "updated": "2026-11-02",
+    "fingerprint": "0dc7752416507524"
+  },
+  "academic-essay-outline": {
+    "updated": "2026-12-07",
+    "fingerprint": "6bf58d7cd0b6684c"
+  },
+  "access-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "bbceb62ae4e87051"
+  },
+  "accessibility-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "7046f770f292c319"
+  },
+  "account-adoption-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "b06fc4e4a5a74464"
+  },
+  "account-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "b72ff9e144fd79b4"
+  },
+  "account-recovery-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "204cb7066cf11e5b"
+  },
+  "advocacy-campaign-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "0e01899eb3863084"
+  },
+  "affinity-map": {
+    "updated": "2026-10-28",
+    "fingerprint": "c1877ee72d3fd1e9"
+  },
+  "agent-control-room": {
+    "updated": "2026-10-28",
+    "fingerprint": "6ae0f8678846944c"
+  },
+  "agent-handoff": {
+    "updated": "2026-10-29",
+    "fingerprint": "90f8d403eec91318"
+  },
+  "agent-incident-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "8b7f7b1572cb3029"
+  },
+  "agent-permissions-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "98f703bc312fad31"
+  },
+  "agent-run-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "cb2903459888ef74"
+  },
+  "agent-task-brief": {
+    "updated": "2026-10-29",
+    "fingerprint": "74e560dbc74fe483"
+  },
+  "agent-workflow-design": {
+    "updated": "2026-10-30",
+    "fingerprint": "6f55c1b8e3236373"
+  },
+  "ai-adoption-roadmap": {
+    "updated": "2026-10-30",
+    "fingerprint": "1d5da8900be298a8"
+  },
+  "ai-feature-spec": {
+    "updated": "2026-10-30",
+    "fingerprint": "8dc9af3d4724be86"
+  },
+  "ai-pilot-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "5c19296616101cd9"
+  },
+  "ai-risk-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "f643a26bcc3fdfca"
+  },
+  "ai-use-case-canvas": {
+    "updated": "2026-10-29",
+    "fingerprint": "a2cd4d1672a247cb"
+  },
+  "ai-use-policy": {
+    "updated": "2026-10-30",
+    "fingerprint": "82bf4b47c1908cb9"
+  },
+  "alert-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "c8f0deb31d47cf72"
+  },
+  "all-hands-agenda": {
+    "updated": "2026-10-29",
+    "fingerprint": "1b02184d1ec9d2b9"
+  },
+  "analogy-brainstorm": {
+    "updated": "2026-11-02",
+    "fingerprint": "508a281a2ef4fd5f"
+  },
+  "analysis-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "7900d43122f0a08a"
+  },
+  "analytics-tracking-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "a7300fb8785db356"
+  },
+  "annual-budget-cycle": {
+    "updated": "2026-11-02",
+    "fingerprint": "76326dfdbd8cc086"
+  },
+  "annual-impact-report-outline": {
+    "updated": "2026-11-02",
+    "fingerprint": "3d78aae33c2ff8dd"
+  },
+  "annual-plan-page": {
+    "updated": "2026-10-30",
+    "fingerprint": "7b199083982ee96c"
+  },
+  "api-design-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "ad84c5eb80d5c3b4"
+  },
+  "architecture-decision-record": {
+    "updated": "2026-10-28",
+    "fingerprint": "bc63a13fc9c00a2d"
+  },
+  "assistant-knowledge-sources": {
+    "updated": "2026-10-30",
+    "fingerprint": "1454240b7e060a9e"
+  },
+  "assumption-busting": {
+    "updated": "2026-10-30",
+    "fingerprint": "469700eeb6a717d3"
+  },
+  "assumption-map": {
+    "updated": "2026-10-29",
+    "fingerprint": "4d7a358a282a9b51"
+  },
+  "assumption-test-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "2453a3f5316902dc"
+  },
+  "attribute-listing": {
+    "updated": "2026-11-02",
+    "fingerprint": "f2e9e6d92b34bab0"
+  },
+  "audience-segments": {
+    "updated": "2026-10-30",
+    "fingerprint": "a2f92471b02c8945"
+  },
+  "audit-readiness": {
+    "updated": "2026-11-02",
+    "fingerprint": "6e1992b0c4d0bd53"
+  },
+  "automation-candidates": {
+    "updated": "2026-10-30",
+    "fingerprint": "4bbf0078a6ee7f11"
+  },
+  "backlog-refinement": {
+    "updated": "2026-10-30",
+    "fingerprint": "238a8cacb08d4e5b"
+  },
+  "battlecard": {
+    "updated": "2026-10-29",
+    "fingerprint": "48edeb7b84061355"
+  },
+  "behavioural-segments": {
+    "updated": "2026-10-30",
+    "fingerprint": "0a7a5910863c0f75"
+  },
+  "beneficiary-feedback-loop": {
+    "updated": "2026-11-02",
+    "fingerprint": "64c127a4130f07df"
+  },
+  "beta-programme-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "8df18c7d4ec22e1a"
+  },
+  "bets-portfolio": {
+    "updated": "2026-10-30",
+    "fingerprint": "f1870208798a6ef1"
+  },
+  "board-pack-outline": {
+    "updated": "2026-11-02",
+    "fingerprint": "ec7c311d2530430c"
+  },
+  "book-discussion": {
+    "updated": "2026-10-29",
+    "fingerprint": "c67e474407b77d83"
+  },
+  "borrowed-ideas": {
+    "updated": "2026-10-30",
+    "fingerprint": "d362253144454c42"
+  },
+  "brain-dump-and-sort": {
+    "updated": "2026-11-02",
+    "fingerprint": "91bc01efe7458b3e"
+  },
+  "brainstorm": {
+    "updated": "2026-10-27",
+    "fingerprint": "c687d10036bcfc40"
+  },
+  "brainwriting-rounds": {
+    "updated": "2026-10-30",
+    "fingerprint": "8b502df73b7ac5f9"
+  },
+  "brand-pillars": {
+    "updated": "2026-10-30",
+    "fingerprint": "3b418a715eec7924"
+  },
+  "brand-voice": {
+    "updated": "2026-10-29",
+    "fingerprint": "635b0d52f9513479"
+  },
+  "budget-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "ecd36fb59a483993"
+  },
+  "budget-variance-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "851b031863b50009"
+  },
+  "bug-bash-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "3df9aadfe7fc232c"
+  },
+  "bug-triage": {
+    "updated": "2026-10-28",
+    "fingerprint": "ac1d956f31aaec76"
+  },
+  "build-buy-partner": {
+    "updated": "2026-10-30",
+    "fingerprint": "c5095683dc79cd43"
+  },
+  "business-case-page": {
+    "updated": "2026-10-30",
+    "fingerprint": "1598ea1fdff045d8"
+  },
+  "business-continuity-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "69ce3b3329b1771f"
+  },
+  "business-model": {
+    "updated": "2026-10-28",
+    "fingerprint": "a4fdc78017ea4c43"
+  },
+  "buyer-persona": {
+    "updated": "2026-10-29",
+    "fingerprint": "8162375d88d47ee2"
+  },
+  "campaign-brief": {
+    "updated": "2026-10-29",
+    "fingerprint": "c35eca0459484db2"
+  },
+  "campaign-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "275413d33d0cfbbf"
+  },
+  "capacity-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "428c12fad4478f9b"
+  },
+  "card-sort": {
+    "updated": "2026-10-29",
+    "fingerprint": "497bc1705f3f4671"
+  },
+  "care-plan-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "1a8e465b3fceec45"
+  },
+  "career-ladder": {
+    "updated": "2026-10-29",
+    "fingerprint": "04f0da1f158d60cc"
+  },
+  "cash-flow-forecast": {
+    "updated": "2026-11-02",
+    "fingerprint": "cde8e35c2891eaf6"
+  },
+  "cause-and-effect": {
+    "updated": "2026-10-29",
+    "fingerprint": "a9777f928afeb338"
+  },
+  "causes-and-consequences": {
+    "updated": "2026-11-02",
+    "fingerprint": "a6182a9364859792"
+  },
+  "change-freeze-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "b6592bdbe0d76020"
+  },
+  "change-impact": {
+    "updated": "2026-10-29",
+    "fingerprint": "46b3801dfff56cf1"
+  },
+  "change-request-log": {
+    "updated": "2026-11-02",
+    "fingerprint": "19fedeba2db782c4"
+  },
+  "changeover-reduction": {
+    "updated": "2026-11-02",
+    "fingerprint": "b5901395792aa8cc"
+  },
+  "character-analysis": {
+    "updated": "2026-11-02",
+    "fingerprint": "0a0169fe4d4c53da"
+  },
+  "check-in-round": {
+    "updated": "2026-10-30",
+    "fingerprint": "2ad83d7ce2564a7f"
+  },
+  "check-out-round": {
+    "updated": "2026-10-30",
+    "fingerprint": "9d6232e2487fff50"
+  },
+  "chore-chart": {
+    "updated": "2026-11-02",
+    "fingerprint": "736a027245b86766"
+  },
+  "churn-risk-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "1e18ecad9a98ed5f"
+  },
+  "cicd-pipeline": {
+    "updated": "2026-10-28",
+    "fingerprint": "93e3e50c4130d0f0"
+  },
+  "class-agreements": {
+    "updated": "2026-10-29",
+    "fingerprint": "7cdcba8eaf2e8f3e"
+  },
+  "class-brainstorm": {
+    "updated": "2026-10-28",
+    "fingerprint": "f3937932ecbc1658"
+  },
+  "class-morning-meeting": {
+    "updated": "2026-11-02",
+    "fingerprint": "e09a190d015b16b7"
+  },
+  "classroom-jobs": {
+    "updated": "2026-11-02",
+    "fingerprint": "b319cadcfd1fa4a2"
+  },
+  "clinic-flow-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "d1fbd0961657befb"
+  },
+  "clinical-audit-cycle": {
+    "updated": "2026-11-02",
+    "fingerprint": "736d4e345f2f48d4"
+  },
+  "cloud-cost-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "8a43ec5aa12ffa0e"
+  },
+  "code-review-checklist": {
+    "updated": "2026-10-30",
+    "fingerprint": "97598620ea562465"
+  },
+  "cohort-retention-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "310a5148d0da7b85"
+  },
+  "community-needs-assessment": {
+    "updated": "2026-11-02",
+    "fingerprint": "23286ba5c6d6907e"
+  },
+  "company-values-workshop": {
+    "updated": "2026-11-02",
+    "fingerprint": "aed05cd4c9f49aa0"
+  },
+  "compare-and-contrast": {
+    "updated": "2026-10-30",
+    "fingerprint": "e54605a0a37c3529"
+  },
+  "compensation-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "5dd9dc73a3bb624c"
+  },
+  "competitive-landscape": {
+    "updated": "2026-10-30",
+    "fingerprint": "e5de8b36b973d3b6"
+  },
+  "competitive-ux-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "a132856b131292a3"
+  },
+  "competitor-comparison": {
+    "updated": "2026-10-28",
+    "fingerprint": "72ad170c63a2aa17"
+  },
+  "compliance-obligations-register": {
+    "updated": "2026-11-02",
+    "fingerprint": "7bc47f0189681066"
+  },
+  "component-proposal": {
+    "updated": "2026-10-30",
+    "fingerprint": "9425e33bbe88364e"
+  },
+  "concept-map": {
+    "updated": "2026-10-28",
+    "fingerprint": "240cb4d992844db1"
+  },
+  "consent-decision-round": {
+    "updated": "2026-10-30",
+    "fingerprint": "a1b68d316ab1d290"
+  },
+  "constraint-brainstorm": {
+    "updated": "2026-11-02",
+    "fingerprint": "a0bc7fdedc6756de"
+  },
+  "content-calendar": {
+    "updated": "2026-10-29",
+    "fingerprint": "098a5b2963fe7378"
+  },
+  "content-inventory": {
+    "updated": "2026-10-30",
+    "fingerprint": "6cf44a948db4d555"
+  },
+  "contract-renewal-tracker": {
+    "updated": "2026-11-02",
+    "fingerprint": "89a6d4e2320b9092"
+  },
+  "contract-review-checklist": {
+    "updated": "2026-11-02",
+    "fingerprint": "51de818f69609191"
+  },
+  "control-influence-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "8fa79d6e37adbc9b"
+  },
+  "controls-testing-tracker": {
+    "updated": "2026-11-02",
+    "fingerprint": "34a6d51e81ef15ea"
+  },
+  "cornell-notes": {
+    "updated": "2026-12-07",
+    "fingerprint": "25ec70418e4c5369"
+  },
+  "corrective-action-report": {
+    "updated": "2026-11-02",
+    "fingerprint": "334d1f6b9c9dd0b6"
+  },
+  "cost-saving-ideas": {
+    "updated": "2026-11-02",
+    "fingerprint": "e5dfa85065fa6fdb"
+  },
+  "course-design-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "e0c513152c991540"
+  },
+  "critical-path": {
+    "updated": "2026-11-02",
+    "fingerprint": "48fb6fe32eab759b"
+  },
+  "customer-advisory-board": {
+    "updated": "2026-11-02",
+    "fingerprint": "a6d4337bd1359873"
+  },
+  "customer-complaint-log": {
+    "updated": "2026-11-02",
+    "fingerprint": "645d6268c53bd966"
+  },
+  "customer-coverage-model": {
+    "updated": "2026-11-02",
+    "fingerprint": "b2f5b86865c1bf8d"
+  },
+  "customer-health-score": {
+    "updated": "2026-10-30",
+    "fingerprint": "0efc3ffd17482f49"
+  },
+  "customer-journey": {
+    "updated": "2026-10-27",
+    "fingerprint": "0fb89571efef26c7"
+  },
+  "customer-onboarding-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "909abefb0249ae58"
+  },
+  "customer-problem-ranking": {
+    "updated": "2026-10-30",
+    "fingerprint": "5a5231d2e8d2274f"
+  },
+  "customer-story-outline": {
+    "updated": "2026-10-30",
+    "fingerprint": "1d4848f4e2fbe6bc"
+  },
+  "customer-success-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "b8978e8414d88061"
+  },
+  "cycle-time-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "dc78c90de6c65ca9"
+  },
+  "daily-standup": {
+    "updated": "2026-10-28",
+    "fingerprint": "f038c8bdf75e6fba"
+  },
+  "daily-tier-meeting": {
+    "updated": "2026-11-02",
+    "fingerprint": "4d0333aabb226898"
+  },
+  "dashboard-requirements": {
+    "updated": "2026-11-02",
+    "fingerprint": "b9fe1a04044922ab"
+  },
+  "data-dictionary": {
+    "updated": "2026-11-02",
+    "fingerprint": "506528fae0573101"
+  },
+  "data-flow-diagram": {
+    "updated": "2026-11-03",
+    "fingerprint": "262de7ab0db6a555"
+  },
+  "data-model-erd": {
+    "updated": "2026-10-28",
+    "fingerprint": "adb1807d78200fc9"
+  },
+  "data-ownership-access": {
+    "updated": "2026-11-02",
+    "fingerprint": "cc2e77336afe9935"
+  },
+  "data-pipeline-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "69bd0b473263848d"
+  },
+  "data-quality-issues": {
+    "updated": "2026-11-02",
+    "fingerprint": "bee5474a2c1547bd"
+  },
+  "data-request-board": {
+    "updated": "2026-11-02",
+    "fingerprint": "030aac18f52d35b8"
+  },
+  "data-retention-schedule": {
+    "updated": "2026-11-02",
+    "fingerprint": "2dfe5ffbe3c87d41"
+  },
+  "data-source-inventory": {
+    "updated": "2026-11-02",
+    "fingerprint": "084f7bce622d62dd"
+  },
+  "day-in-the-life": {
+    "updated": "2026-10-30",
+    "fingerprint": "3cbf2fdb4b1d1b45"
+  },
+  "deal-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "0e2443b5192f3e5f"
+  },
+  "debate-prep": {
+    "updated": "2026-10-29",
+    "fingerprint": "200417af94b63d01"
+  },
+  "decision-journal": {
+    "updated": "2026-10-29",
+    "fingerprint": "ef252daacae4c7c5"
+  },
+  "decision-log": {
+    "updated": "2026-10-28",
+    "fingerprint": "77036736beffe0b0"
+  },
+  "decision-matrix": {
+    "updated": "2026-10-28",
+    "fingerprint": "426eb7e1f5b7398d"
+  },
+  "defect-pareto": {
+    "updated": "2026-11-02",
+    "fingerprint": "bb40087bbfb2f0bf"
+  },
+  "demo-script": {
+    "updated": "2026-10-30",
+    "fingerprint": "bf9bb61500b716f5"
+  },
+  "dependency-failure-map": {
+    "updated": "2026-11-02",
+    "fingerprint": "1fbabd5abfecf872"
+  },
+  "dependency-upgrade-board": {
+    "updated": "2026-10-30",
+    "fingerprint": "7fa23960ace4e0db"
+  },
+  "design-brief": {
+    "updated": "2026-10-29",
+    "fingerprint": "7cf9ccadd7d3bcdb"
+  },
+  "design-critique": {
+    "updated": "2026-10-29",
+    "fingerprint": "f1521ad7d8be002c"
+  },
+  "design-principles-workshop": {
+    "updated": "2026-10-30",
+    "fingerprint": "8c2b10a56507a3ac"
+  },
+  "design-qa-checklist": {
+    "updated": "2026-10-30",
+    "fingerprint": "5debad2529ca1a08"
+  },
+  "design-sprint": {
+    "updated": "2026-10-29",
+    "fingerprint": "7e73b1fa069324de"
+  },
+  "design-system-audit": {
+    "updated": "2026-10-29",
+    "fingerprint": "05f3e86e4bc6d988"
+  },
+  "diary-study-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "0568328da07d3bf5"
+  },
+  "disaster-recovery-test": {
+    "updated": "2026-11-02",
+    "fingerprint": "85de8e5863564945"
+  },
+  "discharge-planning": {
+    "updated": "2026-11-02",
+    "fingerprint": "4edb730e4a4e4120"
+  },
+  "discovery-call-guide": {
+    "updated": "2026-10-30",
+    "fingerprint": "d31a8ba2e96d231f"
+  },
+  "discovery-sprint-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "3815396c261ee834"
+  },
+  "dissertation-planner": {
+    "updated": "2026-12-07",
+    "fingerprint": "87a139b641b8f12d"
+  },
+  "domain-events-workshop": {
+    "updated": "2026-10-30",
+    "fingerprint": "665d4488d9cde81c"
+  },
+  "donor-journey": {
+    "updated": "2026-11-02",
+    "fingerprint": "7cc74c7d87e7ffd4"
+  },
+  "dot-voting": {
+    "updated": "2026-10-28",
+    "fingerprint": "059daa49e0dda580"
+  },
+  "eight-sketches": {
+    "updated": "2026-10-28",
+    "fingerprint": "dab466bebea37c37"
+  },
+  "eisenhower-matrix": {
+    "updated": "2026-10-29",
+    "fingerprint": "6bfe999f3f20d34b"
+  },
+  "email-nurture": {
+    "updated": "2026-10-29",
+    "fingerprint": "69d9910fc8c0a9ea"
+  },
+  "empathy-map": {
+    "updated": "2026-10-28",
+    "fingerprint": "fbe92f525e963f74"
+  },
+  "employee-journey-map": {
+    "updated": "2026-11-02",
+    "fingerprint": "da350678f39d223c"
+  },
+  "energy-curve-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "c9bece7366fed207"
+  },
+  "engagement-survey-actions": {
+    "updated": "2026-11-02",
+    "fingerprint": "b2e0d42217c15e0e"
+  },
+  "equipment-loss-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "b02313281811d58e"
+  },
+  "error-budget-policy": {
+    "updated": "2026-11-02",
+    "fingerprint": "6d8bd623422fabf6"
+  },
+  "escalation-matrix": {
+    "updated": "2026-10-30",
+    "fingerprint": "0a496003eea763d7"
+  },
+  "eval-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "2a67f40922424755"
+  },
+  "event-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "c916e652b3d295d9"
+  },
+  "event-run-of-show": {
+    "updated": "2026-10-30",
+    "fingerprint": "0d0bf7bd500085db"
+  },
+  "exam-revision-tracker": {
+    "updated": "2026-12-07",
+    "fingerprint": "229f956eee34491e"
+  },
+  "exit-interview": {
+    "updated": "2026-10-30",
+    "fingerprint": "d05a8ac81b5e2bcf"
+  },
+  "exit-ticket": {
+    "updated": "2026-10-28",
+    "fingerprint": "743a4307572527ba"
+  },
+  "expansion-opportunity-map": {
+    "updated": "2026-11-02",
+    "fingerprint": "20844af5ee3dc04a"
+  },
+  "expense-claim-process": {
+    "updated": "2026-11-02",
+    "fingerprint": "c750832b7baa6446"
+  },
+  "experiment-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "df6213a469daf2c3"
+  },
+  "facilitator-run-sheet": {
+    "updated": "2026-10-30",
+    "fingerprint": "ed706517383dcadb"
+  },
+  "facilities-request-board": {
+    "updated": "2026-11-02",
+    "fingerprint": "d9f38d25ed46bf15"
+  },
+  "failure-modes-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "d02c5ebcfda99716"
+  },
+  "family-meeting": {
+    "updated": "2026-11-02",
+    "fingerprint": "839108c9e755b800"
+  },
+  "family-week-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "243569eadcad39c4"
+  },
+  "feature-adoption-funnel": {
+    "updated": "2026-10-30",
+    "fingerprint": "8b5a4237378d6d21"
+  },
+  "feature-flag-rollout": {
+    "updated": "2026-10-30",
+    "fingerprint": "7a484e12d4f8be7b"
+  },
+  "feature-request-triage": {
+    "updated": "2026-10-30",
+    "fingerprint": "829bd7433019e871"
+  },
+  "feature-sunset-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "d9f092c4e8e5c3a1"
+  },
+  "feedback-board": {
+    "updated": "2026-10-28",
+    "fingerprint": "f04e6bc064b84204"
+  },
+  "feedback-conversation-prep": {
+    "updated": "2026-10-30",
+    "fingerprint": "05b13fa72f7f7513"
+  },
+  "feedback-grid": {
+    "updated": "2026-10-30",
+    "fingerprint": "15ead6183d7d4601"
+  },
+  "field-trip-planner": {
+    "updated": "2026-10-30",
+    "fingerprint": "3c6965c026176744"
+  },
+  "field-visit-notes": {
+    "updated": "2026-10-30",
+    "fingerprint": "fb90b7edc426dbc1"
+  },
+  "financial-health-check": {
+    "updated": "2026-11-02",
+    "fingerprint": "5c77d086a0d979e5"
+  },
+  "financial-scenarios": {
+    "updated": "2026-11-02",
+    "fingerprint": "21a162170ebd6cde"
+  },
+  "first-article-inspection": {
+    "updated": "2026-11-02",
+    "fingerprint": "97efd8cf37e8b7e3"
+  },
+  "first-week-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "8d3771d6421b48a6"
+  },
+  "fist-to-five-vote": {
+    "updated": "2026-10-30",
+    "fingerprint": "7cef33a0eb0bc100"
+  },
+  "five-forces": {
+    "updated": "2026-10-29",
+    "fingerprint": "1ac5aa472e06bc07"
+  },
+  "five-whys": {
+    "updated": "2026-10-29",
+    "fingerprint": "4cd487022e75f866"
+  },
+  "floor-walk-notes": {
+    "updated": "2026-10-30",
+    "fingerprint": "625ed3a4fa0321aa"
+  },
+  "flowchart": {
+    "updated": "2026-10-27",
+    "fingerprint": "0c9b79db9d1dc7dd"
+  },
+  "four-box-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "4f46dac0327f381b"
+  },
+  "frayer-model": {
+    "updated": "2026-10-28",
+    "fingerprint": "ef45405977f2d787"
+  },
+  "fundraising-campaign-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "405e19e1df223a2a"
+  },
+  "fundraising-round-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "5ca6904c62fff709"
+  },
+  "futurespective": {
+    "updated": "2026-10-30",
+    "fingerprint": "8e1b63f980eaeab8"
+  },
+  "gallery-walk": {
+    "updated": "2026-11-02",
+    "fingerprint": "dca01a381d04756d"
+  },
+  "game-day-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "97e356d05eb8f602"
+  },
+  "gantt-chart": {
+    "updated": "2026-10-28",
+    "fingerprint": "516b3238e8231f06"
+  },
+  "gap-analysis": {
+    "updated": "2026-10-29",
+    "fingerprint": "a7e85785d8a1b5cb"
+  },
+  "go-live-cutover-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "a966eb2f6763bd3b"
+  },
+  "goal-map": {
+    "updated": "2026-10-29",
+    "fingerprint": "bddf9ee38dfa563a"
+  },
+  "golden-test-set": {
+    "updated": "2026-10-30",
+    "fingerprint": "6f40493ff51c69cc"
+  },
+  "grant-pipeline": {
+    "updated": "2026-11-02",
+    "fingerprint": "f1cfe657911623cd"
+  },
+  "grant-proposal-outline": {
+    "updated": "2026-11-02",
+    "fingerprint": "90e93ab9a3123e6f"
+  },
+  "gratitude-round": {
+    "updated": "2026-10-30",
+    "fingerprint": "7cac50805bff5448"
+  },
+  "group-project-planner": {
+    "updated": "2026-12-07",
+    "fingerprint": "c22c1f6415934ed3"
+  },
+  "group-project-roles": {
+    "updated": "2026-10-30",
+    "fingerprint": "847a803a3a6af3f7"
+  },
+  "growth-experiments": {
+    "updated": "2026-10-30",
+    "fingerprint": "0f9c2dcdbe627c67"
+  },
+  "growth-options": {
+    "updated": "2026-10-29",
+    "fingerprint": "ed73a7965fbfd743"
+  },
+  "habit-tracker": {
+    "updated": "2026-10-29",
+    "fingerprint": "2304c4e580020677"
+  },
+  "hackathon-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "ee8dd5803cf7d7d8"
+  },
+  "hackathon-project-pitch": {
+    "updated": "2026-11-02",
+    "fingerprint": "529de2c5b27a7ef6"
+  },
+  "handover-to-operations": {
+    "updated": "2026-11-02",
+    "fingerprint": "9da5a47bef852322"
+  },
+  "help-centre-gaps": {
+    "updated": "2026-11-02",
+    "fingerprint": "c692b16c7ccab8d4"
+  },
+  "heuristic-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "eeaa9f9a12e73381"
+  },
+  "hiring-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "e1614a3d93918c91"
+  },
+  "hiring-scorecard": {
+    "updated": "2026-10-29",
+    "fingerprint": "09ebd339ae3e32d7"
+  },
+  "history-timeline": {
+    "updated": "2026-11-02",
+    "fingerprint": "e99bec5fbe52c457"
+  },
+  "holiday-cover-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "fb6596ae02fdd669"
+  },
+  "home-renovation-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "bac6318d872fda16"
+  },
+  "hopes-and-concerns": {
+    "updated": "2026-10-29",
+    "fingerprint": "61d6a5b0492e3eb8"
+  },
+  "hot-air-balloon-retro": {
+    "updated": "2026-10-29",
+    "fingerprint": "45c1172b03931003"
+  },
+  "household-budget": {
+    "updated": "2026-11-02",
+    "fingerprint": "6a00a3675d783744"
+  },
+  "how-might-we": {
+    "updated": "2026-10-28",
+    "fingerprint": "47840004bdb67f2a"
+  },
+  "human-agent-workshop": {
+    "updated": "2026-10-29",
+    "fingerprint": "9fe05c631e851587"
+  },
+  "human-review-queue": {
+    "updated": "2026-10-30",
+    "fingerprint": "c0ff5c279497fc9b"
+  },
+  "hybrid-working-agreement": {
+    "updated": "2026-11-02",
+    "fingerprint": "6f94f6910574f0fc"
+  },
+  "hypothesis-tracker": {
+    "updated": "2026-10-29",
+    "fingerprint": "e21ed436d9daae92"
+  },
+  "icebreaker": {
+    "updated": "2026-10-27",
+    "fingerprint": "283db8fa5a4f3460"
+  },
+  "idea-scorecard": {
+    "updated": "2026-11-02",
+    "fingerprint": "a2aefe61c0ef13d8"
+  },
+  "idea-sorting-wall": {
+    "updated": "2026-10-30",
+    "fingerprint": "553b59a948504ad5"
+  },
+  "idea-to-experiment": {
+    "updated": "2026-10-30",
+    "fingerprint": "be5011894a14c199"
+  },
+  "ideal-customer-profile": {
+    "updated": "2026-10-30",
+    "fingerprint": "7bc93ef72f22fae0"
+  },
+  "impact-measurement-framework": {
+    "updated": "2026-11-02",
+    "fingerprint": "52f324b402599117"
+  },
+  "improvement-cycle": {
+    "updated": "2026-10-30",
+    "fingerprint": "1f918e5448678866"
+  },
+  "improvement-event-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "043aab56b573940f"
+  },
+  "incident-postmortem": {
+    "updated": "2026-10-28",
+    "fingerprint": "51d6f7b238c838b4"
+  },
+  "incident-roles": {
+    "updated": "2026-10-30",
+    "fingerprint": "67dd78ad7771773e"
+  },
+  "incident-tabletop-exercise": {
+    "updated": "2026-11-02",
+    "fingerprint": "34cab2901ff5975e"
+  },
+  "incident-timeline": {
+    "updated": "2026-10-28",
+    "fingerprint": "1b265012dd5fecaa"
+  },
+  "individual-development-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "737610ebd85dfacc"
+  },
+  "infection-control-audit": {
+    "updated": "2026-11-02",
+    "fingerprint": "3f7ef3107844c221"
+  },
+  "infrastructure-capacity-forecast": {
+    "updated": "2026-11-02",
+    "fingerprint": "7cbc329d84f8fa3c"
+  },
+  "innovation-challenge-brief": {
+    "updated": "2026-11-02",
+    "fingerprint": "ea1c6e21221e3bc9"
+  },
+  "insight-synthesis": {
+    "updated": "2026-10-30",
+    "fingerprint": "e40b9bbae59a75d9"
+  },
+  "insight-to-action": {
+    "updated": "2026-11-02",
+    "fingerprint": "b5c19e4dd9cff979"
+  },
+  "inspiration-share-out": {
+    "updated": "2026-10-30",
+    "fingerprint": "1c4cacbb7e1a6ae8"
+  },
+  "internal-move-conversation": {
+    "updated": "2026-11-02",
+    "fingerprint": "4a1413b231dc95a2"
+  },
+  "interview-debrief": {
+    "updated": "2026-10-30",
+    "fingerprint": "519f6744c76fb23e"
+  },
+  "interview-guide": {
+    "updated": "2026-10-30",
+    "fingerprint": "fcd1b2a7eaad73d2"
+  },
+  "interview-loop": {
+    "updated": "2026-10-29",
+    "fingerprint": "e3cf33454f7d5a0f"
+  },
+  "interview-notes": {
+    "updated": "2026-10-28",
+    "fingerprint": "be370b25ea6187e1"
+  },
+  "interview-question-bank": {
+    "updated": "2026-11-02",
+    "fingerprint": "981fac2c3d1517e2"
+  },
+  "inventory-abc-classification": {
+    "updated": "2026-11-02",
+    "fingerprint": "7f8a089546f004fc"
+  },
+  "investment-appraisal": {
+    "updated": "2026-11-02",
+    "fingerprint": "91ffcbb75ed058f1"
+  },
+  "invoice-chasing": {
+    "updated": "2026-11-02",
+    "fingerprint": "291d44e420402715"
+  },
+  "issue-log": {
+    "updated": "2026-11-02",
+    "fingerprint": "fc6bd6afb83fbf23"
+  },
+  "issue-tree": {
+    "updated": "2026-10-29",
+    "fingerprint": "2c8361a19dc18207"
+  },
+  "jigsaw-groups": {
+    "updated": "2026-10-30",
+    "fingerprint": "0e068ad5ab95cdad"
+  },
+  "job-ad-builder": {
+    "updated": "2026-10-30",
+    "fingerprint": "4bed0b93ca5905c9"
+  },
+  "job-search-tracker": {
+    "updated": "2026-11-02",
+    "fingerprint": "61519029c3607d80"
+  },
+  "jobs-to-be-done": {
+    "updated": "2026-10-29",
+    "fingerprint": "e0d4f491c9cc66ae"
+  },
+  "kanban": {
+    "updated": "2026-10-27",
+    "fingerprint": "4c88716c07828aae"
+  },
+  "kano-feature-sort": {
+    "updated": "2026-10-30",
+    "fingerprint": "5acc607c0e3517a4"
+  },
+  "kudos-wall": {
+    "updated": "2026-10-29",
+    "fingerprint": "4f1e51edde419a8a"
+  },
+  "kwl-chart": {
+    "updated": "2026-10-28",
+    "fingerprint": "576fcbfe695067b8"
+  },
+  "lab-safety-briefing": {
+    "updated": "2026-11-02",
+    "fingerprint": "ffc034ddd5575208"
+  },
+  "landing-page-brief": {
+    "updated": "2026-10-30",
+    "fingerprint": "01c7c0b187d9864d"
+  },
+  "launch-announcement-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "b3ae895fbd805873"
+  },
+  "launch-plan": {
+    "updated": "2026-10-28",
+    "fingerprint": "9b7383479f5fba03"
+  },
+  "lean-canvas": {
+    "updated": "2026-10-28",
+    "fingerprint": "00c62e37dd575bb9"
+  },
+  "lean-coffee": {
+    "updated": "2026-10-28",
+    "fingerprint": "276493568018e4a6"
+  },
+  "learning-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "dfeaa8619aa7a7cd"
+  },
+  "learning-support-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "9b8242978675f06a"
+  },
+  "legal-request-intake": {
+    "updated": "2026-11-02",
+    "fingerprint": "b18b837c16217d48"
+  },
+  "lesson-plan": {
+    "updated": "2026-10-28",
+    "fingerprint": "fee95c14a35e58c5"
+  },
+  "lessons-learned-register": {
+    "updated": "2026-11-02",
+    "fingerprint": "c014db285cd3a12b"
+  },
+  "life-balance": {
+    "updated": "2026-10-29",
+    "fingerprint": "895d0cd4a5486e69"
+  },
+  "lifecycle-messages": {
+    "updated": "2026-10-30",
+    "fingerprint": "f3a317253ee9cb40"
+  },
+  "line-balancing": {
+    "updated": "2026-11-02",
+    "fingerprint": "31aa88bd2e4455d4"
+  },
+  "literature-review-map": {
+    "updated": "2026-12-07",
+    "fingerprint": "4fb436920f14337e"
+  },
+  "load-test-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "9ff653d03cfc2e33"
+  },
+  "logic-model": {
+    "updated": "2026-11-02",
+    "fingerprint": "30f73573fe385ed3"
+  },
+  "lotus-blossom": {
+    "updated": "2026-11-02",
+    "fingerprint": "7f9716d385da1244"
+  },
+  "loyalty-programme-design": {
+    "updated": "2026-11-02",
+    "fingerprint": "045b8b9409023d7f"
+  },
+  "mad-sad-glad-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "828f19e76dd8a2fc"
+  },
+  "manager-onboarding-checklist": {
+    "updated": "2026-10-30",
+    "fingerprint": "1aa2dbc7e75f3519"
+  },
+  "market-sizing": {
+    "updated": "2026-10-30",
+    "fingerprint": "d4b007465ea77be8"
+  },
+  "marketing-budget-split": {
+    "updated": "2026-10-30",
+    "fingerprint": "793bc5649a305da3"
+  },
+  "marketing-funnel": {
+    "updated": "2026-10-29",
+    "fingerprint": "bb1892cdf136ff89"
+  },
+  "maths-problem-solving": {
+    "updated": "2026-11-02",
+    "fingerprint": "c97e9844c98d16a8"
+  },
+  "mdt-case-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "008625b71ffe221a"
+  },
+  "meal-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "6e136d1f5af13916"
+  },
+  "meeting-agreements": {
+    "updated": "2026-10-30",
+    "fingerprint": "75a852ce4cf5b6ae"
+  },
+  "meeting-notes": {
+    "updated": "2026-10-27",
+    "fingerprint": "edc34d01e5800fb1"
+  },
+  "menu-profitability-matrix": {
+    "updated": "2026-11-02",
+    "fingerprint": "d926c3a75c335341"
+  },
+  "message-house": {
+    "updated": "2026-10-29",
+    "fingerprint": "a3db85e0edd7367c"
+  },
+  "metric-anomaly-investigation": {
+    "updated": "2026-11-02",
+    "fingerprint": "c4cb6455a11f2c44"
+  },
+  "metric-definitions": {
+    "updated": "2026-10-30",
+    "fingerprint": "368f047186f2db7e"
+  },
+  "metric-tree": {
+    "updated": "2026-10-29",
+    "fingerprint": "41d54c127cddcb30"
+  },
+  "migration-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "be8ed3c69110b1b1"
+  },
+  "milestone-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "1666131b3d0e8f76"
+  },
+  "mindmap": {
+    "updated": "2026-10-27",
+    "fingerprint": "007e625671d3d7c4"
+  },
+  "mission-vision-workshop": {
+    "updated": "2026-10-30",
+    "fingerprint": "1b5a19eb538f9326"
+  },
+  "moat-check": {
+    "updated": "2026-10-30",
+    "fingerprint": "be4b1de411c52265"
+  },
+  "model-card": {
+    "updated": "2026-11-02",
+    "fingerprint": "9e05398d5e9e9555"
+  },
+  "model-option-comparison": {
+    "updated": "2026-10-30",
+    "fingerprint": "beb7b1025adef308"
+  },
+  "month-end-close": {
+    "updated": "2026-11-02",
+    "fingerprint": "02a167278150e038"
+  },
+  "monthly-reset": {
+    "updated": "2026-10-30",
+    "fingerprint": "d507d299335939d5"
+  },
+  "moodboard": {
+    "updated": "2026-10-29",
+    "fingerprint": "8fea2f3e028f8732"
+  },
+  "morphological-box": {
+    "updated": "2026-11-02",
+    "fingerprint": "c1cf91eed036330c"
+  },
+  "moscow-prioritisation": {
+    "updated": "2026-10-30",
+    "fingerprint": "4e29b5e373878eec"
+  },
+  "mountain-climb-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "f43fd5ced61ef2c9"
+  },
+  "moving-house-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "a5d710bdc82ae524"
+  },
+  "multi-team-sync": {
+    "updated": "2026-10-30",
+    "fingerprint": "42450a766764d97d"
+  },
+  "mutual-action-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "b2fc9b5c5f236025"
+  },
+  "mystery-shop-findings": {
+    "updated": "2026-11-02",
+    "fingerprint": "1deb3890c8b53538"
+  },
+  "naming-workshop": {
+    "updated": "2026-10-30",
+    "fingerprint": "da63bb091555adf2"
+  },
+  "near-miss-log": {
+    "updated": "2026-11-02",
+    "fingerprint": "e5781cd4a07572c0"
+  },
+  "negotiation-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "fa7788c6df92808c"
+  },
+  "new-product-introduction": {
+    "updated": "2026-11-02",
+    "fingerprint": "47b20ea8fc4bf462"
+  },
+  "newsletter-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "00aa34c4e5316573"
+  },
+  "north-star-inputs": {
+    "updated": "2026-10-30",
+    "fingerprint": "8761c24dd3121a79"
+  },
+  "now-next-later": {
+    "updated": "2026-10-28",
+    "fingerprint": "6abbf85da796cfbf"
+  },
+  "objection-handling": {
+    "updated": "2026-10-29",
+    "fingerprint": "29fdf728ce9d050b"
+  },
+  "observability-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "709732529fa84f13"
+  },
+  "offboarding-checklist": {
+    "updated": "2026-11-02",
+    "fingerprint": "e58f4552bd755e14"
+  },
+  "office-move-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "c091c790b11c1fd6"
+  },
+  "office-space-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "6eb7ec578cbba73f"
+  },
+  "offsite-planner": {
+    "updated": "2026-10-29",
+    "fingerprint": "62b7e878b30109aa"
+  },
+  "okr-tracker": {
+    "updated": "2026-10-28",
+    "fingerprint": "e538a7ea459c8a0e"
+  },
+  "okr-tree": {
+    "updated": "2026-10-28",
+    "fingerprint": "f39707ec9e889799"
+  },
+  "okrs": {
+    "updated": "2026-10-28",
+    "fingerprint": "6f0c6c0c6e28d8c0"
+  },
+  "on-call-handover": {
+    "updated": "2026-10-30",
+    "fingerprint": "0123c90254cce456"
+  },
+  "on-call-health-check": {
+    "updated": "2026-11-02",
+    "fingerprint": "ef3460efd92d22b9"
+  },
+  "onboarding-30-60-90": {
+    "updated": "2026-10-29",
+    "fingerprint": "bb9fc2d0b7318c8c"
+  },
+  "onboarding-buddy-guide": {
+    "updated": "2026-10-30",
+    "fingerprint": "df031482388c576c"
+  },
+  "onboarding-kickoff-call": {
+    "updated": "2026-11-02",
+    "fingerprint": "cd95113f6e1de71b"
+  },
+  "onboarding-plan": {
+    "updated": "2026-10-28",
+    "fingerprint": "c8a3793c36a156af"
+  },
+  "one-on-one": {
+    "updated": "2026-10-28",
+    "fingerprint": "83f6c6b6ae911a09"
+  },
+  "opportunity-scoring": {
+    "updated": "2026-10-30",
+    "fingerprint": "b684362054c16be7"
+  },
+  "opportunity-solution-tree": {
+    "updated": "2026-10-28",
+    "fingerprint": "45b4c51799bf2f6c"
+  },
+  "option-tree": {
+    "updated": "2026-10-30",
+    "fingerprint": "7f52d0163ad65061"
+  },
+  "org-chart": {
+    "updated": "2026-10-28",
+    "fingerprint": "4902fd7236cc7087"
+  },
+  "org-design-options": {
+    "updated": "2026-10-30",
+    "fingerprint": "8ed49e8a45c8329e"
+  },
+  "parent-teacher-meeting": {
+    "updated": "2026-10-30",
+    "fingerprint": "00c3634a34119073"
+  },
+  "parking-lot": {
+    "updated": "2026-10-30",
+    "fingerprint": "5615be6cd6f88f85"
+  },
+  "partner-fit-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "82e887a9bd7c38e8"
+  },
+  "party-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "12ab89b229bd7034"
+  },
+  "patient-feedback-themes": {
+    "updated": "2026-11-02",
+    "fingerprint": "8c822f1521df79db"
+  },
+  "patient-pathway-map": {
+    "updated": "2026-11-02",
+    "fingerprint": "919fdbddeb65837a"
+  },
+  "patient-safety-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "d952d24f20aeb26d"
+  },
+  "peak-trading-staffing": {
+    "updated": "2026-11-02",
+    "fingerprint": "9b1da943f62ed185"
+  },
+  "peer-feedback-protocol": {
+    "updated": "2026-10-30",
+    "fingerprint": "39db24aa1f9e2838"
+  },
+  "performance-calibration": {
+    "updated": "2026-11-02",
+    "fingerprint": "c144a01b5b00f6b1"
+  },
+  "performance-check-in": {
+    "updated": "2026-10-29",
+    "fingerprint": "e527ad6902bef8b1"
+  },
+  "performance-investigation": {
+    "updated": "2026-10-30",
+    "fingerprint": "1eba769555716cf7"
+  },
+  "persona": {
+    "updated": "2026-10-28",
+    "fingerprint": "65ae37b9e1489e43"
+  },
+  "personal-task-board": {
+    "updated": "2026-10-29",
+    "fingerprint": "76517e161b2d51ab"
+  },
+  "perspective-shift": {
+    "updated": "2026-11-02",
+    "fingerprint": "f22be5bd15b39368"
+  },
+  "persuasive-essay-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "26021ed1dd57bc9f"
+  },
+  "pestle": {
+    "updated": "2026-10-29",
+    "fingerprint": "48b145dbdcc9bc85"
+  },
+  "pipeline-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "458fce4533c0f3bf"
+  },
+  "policy-drafting-canvas": {
+    "updated": "2026-11-02",
+    "fingerprint": "e9b0be21bca0a85e"
+  },
+  "policy-rollout": {
+    "updated": "2026-11-02",
+    "fingerprint": "6d4882904375720e"
+  },
+  "portfolio-prioritisation": {
+    "updated": "2026-11-02",
+    "fingerprint": "acc9ea3cfbb1d6b6"
+  },
+  "portfolio-reflection": {
+    "updated": "2026-11-02",
+    "fingerprint": "59765d61c6058484"
+  },
+  "positioning-builder": {
+    "updated": "2026-10-29",
+    "fingerprint": "a23eb38dc52876a8"
+  },
+  "postmortem-action-tracker": {
+    "updated": "2026-11-02",
+    "fingerprint": "6db0684eb9068438"
+  },
+  "prd-one-pager": {
+    "updated": "2026-10-28",
+    "fingerprint": "3e39d4366b04a838"
+  },
+  "pre-mortem": {
+    "updated": "2026-10-29",
+    "fingerprint": "6bffbc7522f7f944"
+  },
+  "preventive-maintenance-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "dd94cc9b5562d00a"
+  },
+  "pricing-and-packaging": {
+    "updated": "2026-10-30",
+    "fingerprint": "961ea74473ef7d6f"
+  },
+  "prioritization": {
+    "updated": "2026-10-27",
+    "fingerprint": "87e7ed2074522dc7"
+  },
+  "privacy-impact-assessment": {
+    "updated": "2026-11-02",
+    "fingerprint": "6a40037b61240051"
+  },
+  "problem-reframing": {
+    "updated": "2026-11-02",
+    "fingerprint": "3bee0a7d7a623068"
+  },
+  "problem-statement": {
+    "updated": "2026-10-30",
+    "fingerprint": "63c9b257dd075c68"
+  },
+  "process-map": {
+    "updated": "2026-10-29",
+    "fingerprint": "b9735ff28e15a41f"
+  },
+  "procurement-request": {
+    "updated": "2026-10-30",
+    "fingerprint": "883add39f528b5a1"
+  },
+  "product-principles": {
+    "updated": "2026-10-30",
+    "fingerprint": "233633a55dd387b4"
+  },
+  "product-range-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "fd1dd6768758fb8b"
+  },
+  "product-teardown": {
+    "updated": "2026-10-30",
+    "fingerprint": "53d2c1e61b8593c0"
+  },
+  "product-vision-page": {
+    "updated": "2026-10-30",
+    "fingerprint": "c3537fb11241a899"
+  },
+  "project-based-learning": {
+    "updated": "2026-10-29",
+    "fingerprint": "8b99a5a538b21146"
+  },
+  "project-charter": {
+    "updated": "2026-10-29",
+    "fingerprint": "cc761c917e08fdbe"
+  },
+  "project-closure": {
+    "updated": "2026-10-30",
+    "fingerprint": "96166672c928028a"
+  },
+  "project-end-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "437cc22b5e9a95f5"
+  },
+  "project-intake-request": {
+    "updated": "2026-11-02",
+    "fingerprint": "1e4729de0ef9ba64"
+  },
+  "project-kickoff": {
+    "updated": "2026-10-28",
+    "fingerprint": "d2fe3046bd7ca61f"
+  },
+  "project-status-report": {
+    "updated": "2026-10-30",
+    "fingerprint": "a0e2fffc6de4e2e5"
+  },
+  "promotion-case": {
+    "updated": "2026-10-30",
+    "fingerprint": "5bcb4ba503f80da9"
+  },
+  "prompt-iteration-log": {
+    "updated": "2026-10-30",
+    "fingerprint": "c6a44ba1afbe0a9c"
+  },
+  "prompt-library": {
+    "updated": "2026-10-29",
+    "fingerprint": "766ce310a2b8a424"
+  },
+  "proposal-outline": {
+    "updated": "2026-10-30",
+    "fingerprint": "4b7f5651d52d6c64"
+  },
+  "pros-cons-fixes": {
+    "updated": "2026-10-30",
+    "fingerprint": "705f8219eb2fd3a0"
+  },
+  "punch-list": {
+    "updated": "2026-11-02",
+    "fingerprint": "c407d4a3908e0879"
+  },
+  "qi-project-charter": {
+    "updated": "2026-11-02",
+    "fingerprint": "1c2f97a3bfe45e30"
+  },
+  "quarter-planning": {
+    "updated": "2026-10-28",
+    "fingerprint": "a87beb1b9d3f3bd8"
+  },
+  "quarter-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "165fc3abad47ae15"
+  },
+  "quarterly-business-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "4ffadd6f71af33f5"
+  },
+  "raci-matrix": {
+    "updated": "2026-10-28",
+    "fingerprint": "d04a8c695fe26803"
+  },
+  "random-word-stimulus": {
+    "updated": "2026-11-02",
+    "fingerprint": "80fa7074ca9c3d11"
+  },
+  "reading-list-board": {
+    "updated": "2026-10-30",
+    "fingerprint": "56f0c49c3c80df5b"
+  },
+  "reading-log": {
+    "updated": "2026-11-02",
+    "fingerprint": "87c13ed88ce3a931"
+  },
+  "ready-and-done": {
+    "updated": "2026-10-30",
+    "fingerprint": "3f6898f3ea54f116"
+  },
+  "recognition-programme": {
+    "updated": "2026-11-02",
+    "fingerprint": "141a3a259ec1903c"
+  },
+  "records-of-processing": {
+    "updated": "2026-11-02",
+    "fingerprint": "40f248a02da0e0e8"
+  },
+  "recruitment-screener": {
+    "updated": "2026-10-30",
+    "fingerprint": "ac295e8e7329ba53"
+  },
+  "red-team-session": {
+    "updated": "2026-10-30",
+    "fingerprint": "3d0ddbbdeea1a271"
+  },
+  "reference-check": {
+    "updated": "2026-11-02",
+    "fingerprint": "3bde542de7b67c7f"
+  },
+  "referral-programme": {
+    "updated": "2026-10-30",
+    "fingerprint": "810249549e03e07b"
+  },
+  "regulatory-change-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "d77609d90ddc6ba7"
+  },
+  "relative-sizing": {
+    "updated": "2026-10-28",
+    "fingerprint": "f9c27935ec479b86"
+  },
+  "release-notes-draft": {
+    "updated": "2026-10-30",
+    "fingerprint": "0acb90c3fba4f49f"
+  },
+  "release-plan": {
+    "updated": "2026-10-28",
+    "fingerprint": "6bf136175ff68871"
+  },
+  "release-readiness": {
+    "updated": "2026-10-29",
+    "fingerprint": "a9385e8c04b8508b"
+  },
+  "release-retrospective": {
+    "updated": "2026-10-30",
+    "fingerprint": "311cfe4cefa8ffac"
+  },
+  "remote-team-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "a4c5debcbf84bdaa"
+  },
+  "renewal-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "f2d9f0a472f22c23"
+  },
+  "requirements-traceability": {
+    "updated": "2026-11-02",
+    "fingerprint": "95fef5618e97a8fa"
+  },
+  "research-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "4ddc0c715a5b7961"
+  },
+  "research-question-canvas": {
+    "updated": "2026-12-07",
+    "fingerprint": "1ae4e8a9cdb4c23b"
+  },
+  "research-repository": {
+    "updated": "2026-10-30",
+    "fingerprint": "f265e5f64524d72a"
+  },
+  "restaurant-opening-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "d7a3d46ce7dc19de"
+  },
+  "restorative-reflection": {
+    "updated": "2026-11-02",
+    "fingerprint": "2550b9fe8a331a18"
+  },
+  "retrieval-practice-grid": {
+    "updated": "2026-10-30",
+    "fingerprint": "bc0311e0f7e56f05"
+  },
+  "retro-4ls": {
+    "updated": "2026-10-28",
+    "fingerprint": "0c476dfbe37bb0bf"
+  },
+  "retro-action-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "e7e36994190d33dd"
+  },
+  "retro-health-check": {
+    "updated": "2026-10-30",
+    "fingerprint": "43b311a29e1b49f5"
+  },
+  "retro-start-stop-continue": {
+    "updated": "2026-10-28",
+    "fingerprint": "57f169e15c94001e"
+  },
+  "retrospective": {
+    "updated": "2026-10-27",
+    "fingerprint": "3482aa812d7bf10e"
+  },
+  "returns-reasons-analysis": {
+    "updated": "2026-11-02",
+    "fingerprint": "862dff73fbd126f9"
+  },
+  "revenue-forecast": {
+    "updated": "2026-11-02",
+    "fingerprint": "b558508ead9a6041"
+  },
+  "reverse-brainstorm": {
+    "updated": "2026-10-28",
+    "fingerprint": "03c2dace3d46d36d"
+  },
+  "revision-timetable": {
+    "updated": "2026-10-28",
+    "fingerprint": "5e10228ea69d19e0"
+  },
+  "rice-scoring": {
+    "updated": "2026-10-28",
+    "fingerprint": "eeb447ca15eaa818"
+  },
+  "risk-register": {
+    "updated": "2026-10-29",
+    "fingerprint": "ed95eeded1c60490"
+  },
+  "roadmap": {
+    "updated": "2026-10-27",
+    "fingerprint": "7ce06ed9c0c15f99"
+  },
+  "role-definition": {
+    "updated": "2026-10-29",
+    "fingerprint": "650c83a2299b82a7"
+  },
+  "role-handover": {
+    "updated": "2026-10-30",
+    "fingerprint": "946fb665bcb0ef39"
+  },
+  "rose-thorn-bud": {
+    "updated": "2026-10-29",
+    "fingerprint": "0eca0dd6db25c336"
+  },
+  "round-robin-ideas": {
+    "updated": "2026-11-02",
+    "fingerprint": "b683176d11106fb2"
+  },
+  "rubric-builder": {
+    "updated": "2026-10-30",
+    "fingerprint": "e0f04986d48f73fe"
+  },
+  "rules-and-examples": {
+    "updated": "2026-10-30",
+    "fingerprint": "3467c628f23e217d"
+  },
+  "runbook": {
+    "updated": "2026-10-29",
+    "fingerprint": "86861661f7426288"
+  },
+  "safety-huddle": {
+    "updated": "2026-11-02",
+    "fingerprint": "0358a248cf691137"
+  },
+  "sales-process-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "2b295f406b15b9a8"
+  },
+  "sales-to-success-handoff": {
+    "updated": "2026-11-02",
+    "fingerprint": "be04d7a5c10b7f8e"
+  },
+  "savings-goals": {
+    "updated": "2026-11-02",
+    "fingerprint": "caf7138a1abd6384"
+  },
+  "sbar-handover": {
+    "updated": "2026-11-02",
+    "fingerprint": "399a0336ff745a85"
+  },
+  "scamper": {
+    "updated": "2026-10-29",
+    "fingerprint": "5dc9fcd1b69d5bee"
+  },
+  "scenario-planning": {
+    "updated": "2026-10-29",
+    "fingerprint": "435f4d6476992b6c"
+  },
+  "school-event-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "a1983e9c724c295a"
+  },
+  "school-holidays-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "12d35ca4653409b1"
+  },
+  "science-experiment": {
+    "updated": "2026-10-29",
+    "fingerprint": "d993d31ecd9b5c3d"
+  },
+  "seasonal-promotion-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "dc7f4ee7d2e4b28b"
+  },
+  "self-organised-agenda": {
+    "updated": "2026-10-30",
+    "fingerprint": "c0b677145d9222ba"
+  },
+  "seo-content-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "bfbe2cebcd7dc2e9"
+  },
+  "sequence-diagram": {
+    "updated": "2026-10-28",
+    "fingerprint": "30bfb35f7df710db"
+  },
+  "service-blueprint": {
+    "updated": "2026-10-28",
+    "fingerprint": "487de445ec3cc837"
+  },
+  "service-ownership-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "315234f942d64725"
+  },
+  "shift-cover-gaps": {
+    "updated": "2026-11-02",
+    "fingerprint": "f0c3032d194f8643"
+  },
+  "shift-handover": {
+    "updated": "2026-10-29",
+    "fingerprint": "6bd30409689dfd16"
+  },
+  "should-this-be-a-meeting": {
+    "updated": "2026-10-30",
+    "fingerprint": "2c31d2b629ea26d9"
+  },
+  "shrinkage-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "0f2555256be853cd"
+  },
+  "side-project-planner": {
+    "updated": "2026-10-30",
+    "fingerprint": "da7d07122488262a"
+  },
+  "sipoc": {
+    "updated": "2026-10-29",
+    "fingerprint": "fc3757a0df42060c"
+  },
+  "site-daily-report": {
+    "updated": "2026-11-02",
+    "fingerprint": "a4d386cfbf6c0268"
+  },
+  "sitemap": {
+    "updated": "2026-10-28",
+    "fingerprint": "81371b3f84120c99"
+  },
+  "skills-matrix": {
+    "updated": "2026-10-29",
+    "fingerprint": "521356663bf2d860"
+  },
+  "slo-workshop": {
+    "updated": "2026-10-30",
+    "fingerprint": "31be34bc4cbf183b"
+  },
+  "socratic-seminar-prep": {
+    "updated": "2026-10-30",
+    "fingerprint": "bca4de8956d938ec"
+  },
+  "software-spend-audit": {
+    "updated": "2026-11-02",
+    "fingerprint": "315e1dfdceeca8bb"
+  },
+  "sop": {
+    "updated": "2026-10-29",
+    "fingerprint": "ef51567bcdf3233b"
+  },
+  "spike-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "bc97b245e0bffaff"
+  },
+  "sprint-board": {
+    "updated": "2026-10-28",
+    "fingerprint": "e398b2abffb1a3ff"
+  },
+  "sprint-capacity": {
+    "updated": "2026-10-30",
+    "fingerprint": "0554edc360757089"
+  },
+  "sprint-goal-canvas": {
+    "updated": "2026-10-30",
+    "fingerprint": "f81752401c61db9e"
+  },
+  "sprint-planning": {
+    "updated": "2026-10-28",
+    "fingerprint": "9cda8c1346ce5905"
+  },
+  "sprint-review": {
+    "updated": "2026-10-28",
+    "fingerprint": "2801ef9c0b7b8128"
+  },
+  "sprint-timeline-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "c96a46a2efbe665c"
+  },
+  "staff-learning-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "bec9acbad6bb1a07"
+  },
+  "stakeholder-communication-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "b67dcd7c85af10d4"
+  },
+  "stakeholder-interview-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "203e6550d8bf4948"
+  },
+  "stakeholder-map": {
+    "updated": "2026-10-29",
+    "fingerprint": "bc5fa048e9b3acbc"
+  },
+  "starbursting": {
+    "updated": "2026-10-28",
+    "fingerprint": "ce00c94dd03dfb65"
+  },
+  "starfish-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "a452494973b5039e"
+  },
+  "station-rotation": {
+    "updated": "2026-10-29",
+    "fingerprint": "38121bd5cf61ab73"
+  },
+  "stay-interview": {
+    "updated": "2026-10-29",
+    "fingerprint": "b34da2828f299073"
+  },
+  "stock-count-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "00160ab231283370"
+  },
+  "store-daily-huddle": {
+    "updated": "2026-11-02",
+    "fingerprint": "d359d28ae1d4b6d2"
+  },
+  "store-visit-report": {
+    "updated": "2026-11-02",
+    "fingerprint": "b95f8df0a6b3ed08"
+  },
+  "story-arc": {
+    "updated": "2026-10-29",
+    "fingerprint": "40ce369626e5a2e8"
+  },
+  "story-map": {
+    "updated": "2026-10-27",
+    "fingerprint": "1f6ed787f9aff213"
+  },
+  "story-splitting": {
+    "updated": "2026-10-30",
+    "fingerprint": "8ac7da13f720678c"
+  },
+  "strategic-pillars": {
+    "updated": "2026-10-30",
+    "fingerprint": "8f1b96236889f91b"
+  },
+  "strategy-diagnosis": {
+    "updated": "2026-10-30",
+    "fingerprint": "281c353757452437"
+  },
+  "strategy-on-a-page": {
+    "updated": "2026-10-29",
+    "fingerprint": "deb5e01c3614c366"
+  },
+  "straw-sticks-bricks-retro": {
+    "updated": "2026-10-30",
+    "fingerprint": "e38d576953bf5acc"
+  },
+  "student-goals": {
+    "updated": "2026-10-29",
+    "fingerprint": "606c8122aeac097f"
+  },
+  "study-group-board": {
+    "updated": "2026-12-07",
+    "fingerprint": "0636a4491b8edfa7"
+  },
+  "succession-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "0cafcb6252e069a3"
+  },
+  "superpowers-and-weak-spots": {
+    "updated": "2026-10-30",
+    "fingerprint": "3627516ed6bb3cb7"
+  },
+  "supplier-quality-complaint": {
+    "updated": "2026-11-02",
+    "fingerprint": "303b64907ef4077e"
+  },
+  "supplier-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "faec754cd4a015c4"
+  },
+  "support-escalation-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "b4d64ecde2585aa9"
+  },
+  "support-playbook": {
+    "updated": "2026-11-02",
+    "fingerprint": "7efbc7ccf9229020"
+  },
+  "support-ticket-themes": {
+    "updated": "2026-10-30",
+    "fingerprint": "6104a07873af6ff2"
+  },
+  "support-triage-board": {
+    "updated": "2026-11-02",
+    "fingerprint": "571dd5c7dbe31d48"
+  },
+  "survey-builder": {
+    "updated": "2026-10-29",
+    "fingerprint": "45b79a428ba85218"
+  },
+  "survey-readout": {
+    "updated": "2026-10-30",
+    "fingerprint": "fff3b117753d510d"
+  },
+  "survey-score-follow-up": {
+    "updated": "2026-11-02",
+    "fingerprint": "be29b73effe26e06"
+  },
+  "swimlane": {
+    "updated": "2026-10-28",
+    "fingerprint": "dcb6ed9aa9955e6b"
+  },
+  "swot": {
+    "updated": "2026-10-27",
+    "fingerprint": "74a4578bc12379c9"
+  },
+  "swot-to-actions": {
+    "updated": "2026-10-30",
+    "fingerprint": "0dab77b80c38d956"
+  },
+  "system-architecture": {
+    "updated": "2026-10-28",
+    "fingerprint": "cd6a2a9561122959"
+  },
+  "system-context-sketch": {
+    "updated": "2026-10-30",
+    "fingerprint": "227ed762911b3c66"
+  },
+  "table-rotation-conversations": {
+    "updated": "2026-10-30",
+    "fingerprint": "58c53586ed126733"
+  },
+  "team-bingo": {
+    "updated": "2026-10-30",
+    "fingerprint": "7e6da0df36c94596"
+  },
+  "team-charter": {
+    "updated": "2026-10-29",
+    "fingerprint": "87ae8decb23bb9e4"
+  },
+  "team-dependencies": {
+    "updated": "2026-10-29",
+    "fingerprint": "97509a46132c41bc"
+  },
+  "team-health-check": {
+    "updated": "2026-10-29",
+    "fingerprint": "04d02e03430e07b4"
+  },
+  "team-journey-line": {
+    "updated": "2026-10-29",
+    "fingerprint": "5ac4b1416e889570"
+  },
+  "team-radar-check": {
+    "updated": "2026-10-30",
+    "fingerprint": "9d908f701b8cb349"
+  },
+  "team-rituals-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "c058705414f9e17f"
+  },
+  "team-trading-cards": {
+    "updated": "2026-10-29",
+    "fingerprint": "e59a55d7060e2c79"
+  },
+  "tech-debt-register": {
+    "updated": "2026-10-29",
+    "fingerprint": "20838967451891f6"
+  },
+  "technical-design-doc": {
+    "updated": "2026-10-30",
+    "fingerprint": "169f1395604f9f27"
+  },
+  "telehealth-visit-workflow": {
+    "updated": "2026-11-02",
+    "fingerprint": "d9e1055c7a2afc20"
+  },
+  "territory-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "13a8f6b1e1e40804"
+  },
+  "theory-of-change": {
+    "updated": "2026-10-30",
+    "fingerprint": "1c7de60c1082ab3a"
+  },
+  "think-pair-share": {
+    "updated": "2026-10-30",
+    "fingerprint": "b1983959066b56b6"
+  },
+  "thinking-levels": {
+    "updated": "2026-10-30",
+    "fingerprint": "80bd6c9a0b31c8ab"
+  },
+  "this-or-that": {
+    "updated": "2026-10-29",
+    "fingerprint": "5997bb2f00dba59d"
+  },
+  "threat-model-diagram": {
+    "updated": "2026-11-03",
+    "fingerprint": "b982b02666697a0f"
+  },
+  "threat-modelling": {
+    "updated": "2026-10-30",
+    "fingerprint": "b6682e8c242e9803"
+  },
+  "timeline": {
+    "updated": "2026-10-28",
+    "fingerprint": "bb08cad81ab0d901"
+  },
+  "toil-inventory": {
+    "updated": "2026-11-02",
+    "fingerprint": "6bca1906e4c1125e"
+  },
+  "training-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "e4872d8e217b87c8"
+  },
+  "trends-to-watch": {
+    "updated": "2026-10-30",
+    "fingerprint": "9c035d5643da5eb4"
+  },
+  "trip-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "cba95862559ce473"
+  },
+  "trustee-board-meeting": {
+    "updated": "2026-11-02",
+    "fingerprint": "2b2ec5c9d81e9757"
+  },
+  "two-stars-and-a-wish": {
+    "updated": "2026-10-29",
+    "fingerprint": "8cb66472f9f8f199"
+  },
+  "two-truths-one-lie": {
+    "updated": "2026-10-29",
+    "fingerprint": "f24321c1c009d42a"
+  },
+  "unit-economics": {
+    "updated": "2026-11-02",
+    "fingerprint": "9fa800e528f71479"
+  },
+  "unit-planner": {
+    "updated": "2026-10-29",
+    "fingerprint": "abc1ffded23dda03"
+  },
+  "university-applications": {
+    "updated": "2026-11-02",
+    "fingerprint": "2c671f70510359a8"
+  },
+  "usability-findings": {
+    "updated": "2026-10-29",
+    "fingerprint": "54359954f2911748"
+  },
+  "usability-test-plan": {
+    "updated": "2026-10-29",
+    "fingerprint": "78bdd49b57a95203"
+  },
+  "user-flow": {
+    "updated": "2026-10-29",
+    "fingerprint": "4947e474096a59c1"
+  },
+  "value-chain": {
+    "updated": "2026-10-29",
+    "fingerprint": "54eb3ceaec08e525"
+  },
+  "value-proposition-fit": {
+    "updated": "2026-10-29",
+    "fingerprint": "4c470e5122cfabac"
+  },
+  "value-stream-map": {
+    "updated": "2026-10-30",
+    "fingerprint": "a840a024f77277c7"
+  },
+  "vegetable-garden-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "91b6a402f1bbc5f9"
+  },
+  "vendor-comparison": {
+    "updated": "2026-10-29",
+    "fingerprint": "70a5ec5b05666ad1"
+  },
+  "vendor-security-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "c760123cb76c0193"
+  },
+  "venn": {
+    "updated": "2026-10-28",
+    "fingerprint": "d4e830d8de643a5a"
+  },
+  "visual-merchandising-plan": {
+    "updated": "2026-11-02",
+    "fingerprint": "1f0facb127d2a8f1"
+  },
+  "voice-of-customer-programme": {
+    "updated": "2026-11-02",
+    "fingerprint": "4379a97182a6c123"
+  },
+  "volunteer-onboarding": {
+    "updated": "2026-11-02",
+    "fingerprint": "938660220290d0b3"
+  },
+  "volunteer-role-description": {
+    "updated": "2026-11-02",
+    "fingerprint": "93985d4d5f52e79f"
+  },
+  "volunteer-rota": {
+    "updated": "2026-11-02",
+    "fingerprint": "936ec6a33d0df880"
+  },
+  "webinar-plan": {
+    "updated": "2026-10-30",
+    "fingerprint": "664c056d65be2dce"
+  },
+  "wedding-planner": {
+    "updated": "2026-11-02",
+    "fingerprint": "039785274765465f"
+  },
+  "weekly-metrics-review": {
+    "updated": "2026-11-02",
+    "fingerprint": "22c94634be45276e"
+  },
+  "weekly-planner": {
+    "updated": "2026-10-27",
+    "fingerprint": "3f1d1ff2eee5b7f7"
+  },
+  "weekly-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "d62c2cab328a96c9"
+  },
+  "wellbeing-check-in": {
+    "updated": "2026-10-30",
+    "fingerprint": "c040a79101e2146c"
+  },
+  "what-if-scenarios": {
+    "updated": "2026-11-02",
+    "fingerprint": "f0d5f02e14aeadb5"
+  },
+  "win-loss-review": {
+    "updated": "2026-10-29",
+    "fingerprint": "438fffae9ba8d7b2"
+  },
+  "wip-limit-board": {
+    "updated": "2026-10-30",
+    "fingerprint": "71a8fb3f1005dc50"
+  },
+  "wireframe-review": {
+    "updated": "2026-10-30",
+    "fingerprint": "e911a153f9fde3fc"
+  },
+  "word-wall": {
+    "updated": "2026-10-30",
+    "fingerprint": "2228aae8e3da6d69"
+  },
+  "work-breakdown-structure": {
+    "updated": "2026-11-02",
+    "fingerprint": "75455e0ecf6f9f03"
+  },
+  "work-instruction": {
+    "updated": "2026-11-02",
+    "fingerprint": "27bc5b09b778596b"
+  },
+  "working-with-me": {
+    "updated": "2026-10-29",
+    "fingerprint": "82c3a8fc8f73fd89"
+  },
+  "workplace-hazard-assessment": {
+    "updated": "2026-11-02",
+    "fingerprint": "3ae0beb32e3340de"
+  },
+  "workplace-organisation-audit": {
+    "updated": "2026-10-30",
+    "fingerprint": "c10b4fe1010a1b61"
+  },
+  "workshop-agenda": {
+    "updated": "2026-10-28",
+    "fingerprint": "d8ef3e99313b3115"
+  },
+  "workshop-design-canvas": {
+    "updated": "2026-10-30",
+    "fingerprint": "9b236c3d2a409659"
+  },
+  "writing-conference": {
+    "updated": "2026-11-02",
+    "fingerprint": "eb8446913e400765"
+  }
+}

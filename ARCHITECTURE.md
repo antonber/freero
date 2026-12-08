@@ -579,8 +579,11 @@ absolutely positioned memoized component; off-screen elements are culled. Screen
   alike; hand-coded templates stay for layouts no archetype fits (sequence diagrams, ERDs…). After
   adding or editing a spec run `npm run templates:index`: it writes `lib/specs/index.ts`, what the
   picker lists and searches plus one lazy loader per file, so spec content loads per file on first
-  preview or insert (`TemplateDef.load`; insert through `addTemplate`). A layout no archetype
-  covers is a new archetype (with its validation limits), not a one-off spec.
+  preview or insert (`TemplateDef.load`; insert through `addTemplate`). Then `npm run
+  templates:dates`: it stamps today on each template whose public page (apps/site) is new or
+  changed, in `apps/site/src/lib/templateDates.json` (a fingerprint of what the page shows), so
+  each /templates/<id> page has its own sitemap lastmod; the site's tests fail until it is run.
+  A layout no archetype covers is a new archetype (with its validation limits), not a one-off spec.
 - The app reaches the built-in catalog only through `loadTemplates()` (`lib/catalog/load.ts`): the
   hand-coded builders and the spec index are one chunk, fetched when the picker opens or
   `templates.insert` runs, so opening a board doesn't grow with the catalog. `TEMPLATES`
