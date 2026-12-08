@@ -488,8 +488,21 @@ export function Canvas(props: { worldOverlay?: ReactNode; screenOverlay?: ReactN
       ui.setState({ contextMenu: { x: e.clientX, y: e.clientY, world: editor.screenToWorld(screen) } });
     };
 
+    // Text dragged out of a field being typed in — a note's text, a frame title — is the browser's
+    // own text move (pressing inside a selection and moving drags it: someone re-selecting after a
+    // double-click, Cmd+A, or a title that starts selected). It may land back in that field, but
+    // never becomes a new item on the board (it used to: the note seemed to duplicate itself).
+    let draggingEditorText = false;
+    const onDragStart = (e: DragEvent) => {
+      const t = e.target instanceof Element ? e.target : (e.target as Node | null)?.parentElement;
+      draggingEditorText = !!t?.closest('[data-fr-text-editor], input, textarea, [contenteditable]:not([contenteditable="false"])');
+    };
+    const onDragEnd = () => {
+      draggingEditorText = false;
+    };
+
     const onDragOver = (e: DragEvent) => {
-      if (!e.dataTransfer) return;
+      if (!e.dataTransfer || draggingEditorText) return;
       if ([...e.dataTransfer.types].some((t) => t === 'Files' || t === 'text/plain' || t === 'text/html')) {
         e.preventDefault();
         e.dataTransfer.dropEffect = 'copy';
@@ -497,6 +510,10 @@ export function Canvas(props: { worldOverlay?: ReactNode; screenOverlay?: ReactN
     };
 
     const onDrop = (e: DragEvent) => {
+      if (draggingEditorText) {
+        draggingEditorText = false;
+        return;
+      }
       if (!e.dataTransfer) return;
       e.preventDefault();
       const dt = e.dataTransfer;
@@ -516,6 +533,8 @@ export function Canvas(props: { worldOverlay?: ReactNode; screenOverlay?: ReactN
     el.addEventListener('gesturestart', onGestureStart);
     el.addEventListener('gesturechange', onGestureChange);
     el.addEventListener('contextmenu', onContextMenu);
+    el.addEventListener('dragstart', onDragStart);
+    el.addEventListener('dragend', onDragEnd);
     el.addEventListener('dragover', onDragOver);
     el.addEventListener('drop', onDrop);
     window.addEventListener('keydown', onModifierKey, true);
@@ -534,6 +553,8 @@ export function Canvas(props: { worldOverlay?: ReactNode; screenOverlay?: ReactN
       el.removeEventListener('gesturestart', onGestureStart);
       el.removeEventListener('gesturechange', onGestureChange);
       el.removeEventListener('contextmenu', onContextMenu);
+      el.removeEventListener('dragstart', onDragStart);
+      el.removeEventListener('dragend', onDragEnd);
       el.removeEventListener('dragover', onDragOver);
       el.removeEventListener('drop', onDrop);
       window.removeEventListener('keydown', onModifierKey, true);
