@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "幻灯片",
   "classicSlides": "经典幻灯片",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "每个框架都是一张幻灯片。添加一个带布局的框架即可开始制作幻灯片组；演示和 PDF 导出都遵循此顺序。",
   "viewersAndCommentersSeeThis": "查看者和评论者看到的此框架是空的；其内容永远不会发送给他们",
   "moveSlideEarlier": "将幻灯片前移",
-  "moveSlideLater": "将幻灯片后移"
+  "moveSlideLater": "将幻灯片后移",
+  "sortFramesByPosition": "按位置排序",
+  "framesSortedByPosition": "框架现在按白板上的位置排列：从上到下逐行，每行从左到右。",
+  "framesAlreadyInBoardOrder": "框架已经是白板上的顺序。",
+  "undo": "撤销"
 }

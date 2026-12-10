@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "Diapositivas",
   "classicSlides": "Diapositivas clásicas",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "Cada marco es una diapositiva. Añade uno con un diseño para empezar una presentación; presentar y exportar a PDF siguen este orden.",
   "viewersAndCommentersSeeThis": "Los lectores y comentaristas ven este marco vacío; su contenido nunca les llega",
   "moveSlideEarlier": "Mover la diapositiva antes",
-  "moveSlideLater": "Mover la diapositiva después"
+  "moveSlideLater": "Mover la diapositiva después",
+  "sortFramesByPosition": "Ordenar por posición",
+  "framesSortedByPosition": "Los marcos siguen ahora el tablero: filas de arriba abajo, de izquierda a derecha.",
+  "framesAlreadyInBoardOrder": "Los marcos ya están en el orden del tablero.",
+  "undo": "Deshacer"
 }

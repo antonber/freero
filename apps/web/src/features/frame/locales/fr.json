@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "Diapositives",
   "classicSlides": "Diapositives classiques",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "Chaque cadre est une diapositive. Ajoutez-en un avec une disposition pour commencer une présentation ; la présentation et l’export PDF suivent cet ordre.",
   "viewersAndCommentersSeeThis": "Les lecteurs et les commentateurs voient ce cadre vide ; son contenu ne leur parvient jamais",
   "moveSlideEarlier": "Avancer la diapositive",
-  "moveSlideLater": "Reculer la diapositive"
+  "moveSlideLater": "Reculer la diapositive",
+  "sortFramesByPosition": "Trier par position",
+  "framesSortedByPosition": "Les cadres suivent désormais le tableau : rangées de haut en bas, de gauche à droite.",
+  "framesAlreadyInBoardOrder": "Les cadres sont déjà dans l’ordre du tableau.",
+  "undo": "Annuler"
 }

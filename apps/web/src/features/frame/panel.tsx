@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
-import { Frame, Pencil, Play, Plus, SquarePen, Trash2 } from 'lucide-react';
+import { ArrowDownWideNarrow, Frame, Pencil, Play, Plus, SquarePen, Trash2 } from 'lucide-react';
 import type { BoardElement, FrameElement } from '@freero/shared';
 import { DockHeader, definePanel, useCanEdit, useSelection, type Editor } from '@engine';
 import { Button, IconButton, Input } from '@ui';
 import { PANEL_ID, reorderPatches, TOOL_ID } from './lib/frames';
 import { useSlides } from './lib/useSlides';
-import { renameFrame, zoomToFrame } from './lib/actions';
+import { renameFrame, sortFramesByPosition, zoomToFrame } from './lib/actions';
 import { SlideThumb } from './lib/Thumb';
 import { DeckPanel, DECK_PANEL_ID } from './lib/DeckPanel';
 import { Filmstrip, FILMSTRIP_ID } from './lib/Filmstrip';
@@ -141,6 +141,7 @@ function FramesPanel({ editor }: { editor: Editor }) {
       <DockHeader className="fr-frames__head">
         <h2 className="fr-frames__title">{t('frames')}{frames.length > 0 && <span className="fr-frames__count">{frames.length}</span>}
         </h2>
+        {canEdit && frames.length > 1 && <IconButton icon={ArrowDownWideNarrow} label={t('sortFramesByPosition')} size={32} onClick={() => sortFramesByPosition(editor)} />}
         <Button size="sm" variant="primary" icon={Play} onClick={() => editor.runCommand('present.start')}>{t('present')}</Button>
       </DockHeader>
       {frames.length ? (

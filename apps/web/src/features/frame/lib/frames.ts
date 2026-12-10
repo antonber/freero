@@ -60,6 +60,30 @@ export function reorderPatches(frames: readonly FrameElement[], id: string, slot
   return list.flatMap((f, i) => (f.index === i ? [] : [{ id: f.id, index: i }]));
 }
 
+/**
+ * Frames in reading order of where they sit on the board: rows from top to bottom, left to right
+ * within a row. A frame is in a row when it overlaps the row's first (topmost) frame vertically by
+ * at least half the shorter of the two, so slightly uneven rows still read as one row, and a
+ * staircase doesn't merge into a single row.
+ */
+export function spatialOrder(frames: readonly FrameElement[]): FrameElement[] {
+  const rows: FrameElement[][] = [];
+  for (const f of [...frames].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const row = rows.find(([first]) => Math.min(f.y + f.h, first.y + first.h) - Math.max(f.y, first.y) >= Math.min(f.h, first.h) / 2);
+    if (row) row.push(f);
+    else rows.push([f]);
+  }
+  return rows.flatMap((row) => row.sort((a, b) => a.x - b.x || a.y - b.y));
+}
+
+/**
+ * "Sort by position": the index patches that make the presentation order the frames' reading order
+ * on the board (spatialOrder). Only indexes change, and only those that differ.
+ */
+export function spatialOrderPatches(frames: readonly FrameElement[]): Array<{ id: string; index: number }> {
+  return spatialOrder(frames).flatMap((f, i) => (f.index === i ? [] : [{ id: f.id, index: i }]));
+}
+
 const center = (r: Rect) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 const containsPoint = (r: Rect, p: { x: number; y: number }) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
 

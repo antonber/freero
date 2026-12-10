@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { richTextToPlain, type BoardElement, type FrameElement, type StickyElement } from '@freero/shared';
 import { createTestBoard, type NewElement } from '@engine';
-import { membershipPatches, nextFrameIndex, nextFrameTitle, orderFrames, reorderPatches } from './lib/frames';
+import { membershipPatches, nextFrameIndex, nextFrameTitle, orderFrames, reorderPatches, spatialOrder } from './lib/frames';
 import frameManifest from './feature';
 import frameDef from './element';
-import { applyLayout, duplicateSlide, framesInOrder, newSlide } from './lib/actions';
+import { applyLayout, duplicateSlide, framesInOrder, newSlide, sortFramesByPosition } from './lib/actions';
 import { layoutItems, SLIDE_LAYOUTS } from './lib/layouts';
 import { slideSignature, ThumbCache } from './lib/thumbnails';
 import { editSlide, focusChanged, leaveSlide, slideEditStore, stepSlide } from './lib/slideEditor';
@@ -67,6 +67,48 @@ describe('Frames panel drag-reorder', () => {
     expect(applyIndexes(frames, patches)).toEqual(['D', 'A', 'B', 'C']);
     const after = frames.map((f) => ({ ...f, index: patches.find((p) => p.id === f.id)?.index ?? f.index }));
     expect(after.map((f) => f.index).sort()).toEqual([0, 1, 2, 3]);
+  });
+});
+
+describe('sort frames by position (an imported deck in the wrong order)', () => {
+  it('reads rows top to bottom and left to right, keeps a slightly uneven row together, and doesn’t merge a staircase into one row', () => {
+    const at = (id: string, x: number, y: number, w = 1280, h = 720, index = 0) => frame(id, index, { x, y, w, h });
+    const frames = [
+      // Row 1, hand-placed: 30 units of drift, and a short frame aligned to the top of a tall one.
+      at('r1c3', 3000, 25),
+      at('r1c1', 0, 0),
+      at('r1c2', 1500, -30, 400, 300),
+      // Row 2, below row 1 with a gap.
+      at('r2c2', 1500, 1000),
+      at('r2c1', 0, 1010),
+      // A staircase: each frame overlaps the one before by a third of its height, so each is its own row.
+      at('s1', 0, 2000, 500, 300),
+      at('s2', 600, 2200, 500, 300),
+      at('s3', 1200, 2400, 500, 300),
+    ];
+    expect(spatialOrder(frames).map((f) => f.id)).toEqual(['r1c1', 'r1c2', 'r1c3', 'r2c1', 'r2c2', 's1', 's2', 's3']);
+  });
+
+  it('only the presentation order changes, in one undo step: no frame moves, resizes or is renamed', () => {
+    const board = createTestBoard({ users: ['ann'], features: [{ manifest: frameManifest, elements: [frameDef], tools: [], formats: [], panels: [], commands: [] }] });
+    const [ed] = board.editors('frame');
+    // Imported out of order: index runs right to left along the row, then the row below.
+    [
+      { title: 'Intro', x: 0, y: 0, index: 2 },
+      { title: 'Agenda', x: 1500, y: 0, index: 1 },
+      { title: 'Goals', x: 3000, y: 0, index: 0 },
+      { title: 'Wrap-up', x: 0, y: 1000, index: 3 },
+    ].forEach((f) => ed.create({ type: 'frame', w: 1280, h: 720, fill: '#fff', ...f } as NewElement));
+    const before = new Map(ed.getElements().map((el) => [el.id, { ...el }]));
+    sortFramesByPosition(ed);
+    expect(framesInOrder(ed).map((f) => f.title)).toEqual(['Intro', 'Agenda', 'Goals', 'Wrap-up']);
+    for (const f of framesInOrder(ed)) {
+      const was = before.get(f.id) as FrameElement;
+      expect({ x: f.x, y: f.y, w: f.w, h: f.h, title: f.title }).toEqual({ x: was.x, y: was.y, w: was.w, h: was.h, title: was.title });
+    }
+    ed.undo();
+    expect(framesInOrder(ed).map((f) => f.title)).toEqual(['Goals', 'Agenda', 'Intro', 'Wrap-up']);
+    board.destroy();
   });
 });
 

@@ -2,12 +2,12 @@
 // presenting and PDF export use. Drag to reorder, skip, duplicate, give a slide a layout, and
 // write its speaker notes (the present feature's presenter notes, written through its command).
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { EyeOff, MoreHorizontal, Play, Plus, Presentation, SquarePen } from 'lucide-react';
+import { ArrowDownWideNarrow, EyeOff, MoreHorizontal, Play, Plus, Presentation, SquarePen } from 'lucide-react';
 import type { BoardElement, FrameElement } from '@freero/shared';
 import { DockHeader, useCanEdit, useCollection, useSelection, type Editor } from '@engine';
-import { Button, Menu } from '@ui';
+import { Button, IconButton, Menu } from '@ui';
 import { useSlides } from './useSlides';
-import { moveSlide, newSlide, zoomToFrame } from './actions';
+import { moveSlide, newSlide, sortFramesByPosition, zoomToFrame } from './actions';
 import type { SlideLayoutId } from './layouts';
 import { layoutMenu, slideMenu } from './slideMenu';
 import { editSlide, slideEditStore } from './slideEditor';
@@ -184,6 +184,7 @@ export function DeckPanel({ editor }: { editor: Editor }) {
       <DockHeader className="fr-frames__head">
         <h2 className="fr-frames__title">{tr('slides')}{frames.length > 0 && <span className="fr-frames__count">{shown === frames.length ? frames.length : tr('shownOfLength', { shown, length: frames.length })}</span>}
         </h2>
+        {canEdit && frames.length > 1 && <IconButton icon={ArrowDownWideNarrow} label={tr('sortFramesByPosition')} size={32} onClick={() => sortFramesByPosition(editor)} />}
         <Button size="sm" variant="primary" icon={Play} disabled={!shown} onClick={() => editor.runCommand('present.start')}>{tr('present')}</Button>
       </DockHeader>
       {frames.length ? (

@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "スライド",
   "classicSlides": "標準スライド",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "各フレームが1枚のスライドになります。レイアウトを選んで追加するとスライド資料を始められます。発表と PDF エクスポートはこの順序に従います。",
   "viewersAndCommentersSeeThis": "閲覧者とコメント者にはこのフレームが空に見え、内容は一切届きません",
   "moveSlideEarlier": "スライドを前に移動",
-  "moveSlideLater": "スライドを後ろに移動"
+  "moveSlideLater": "スライドを後ろに移動",
+  "sortFramesByPosition": "位置で並べ替え",
+  "framesSortedByPosition": "フレームはボード上の配置順になりました：行は上から下、各行は左から右。",
+  "framesAlreadyInBoardOrder": "フレームはすでにボードの配置順です。",
+  "undo": "元に戻す"
 }

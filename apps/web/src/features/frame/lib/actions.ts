@@ -13,6 +13,7 @@ import {
   padRect,
   presetById,
   reorderPatches,
+  spatialOrderPatches,
   type FramePreset,
 } from './frames';
 import { layoutItems, relayoutPlan, type SlideLayoutId } from './layouts';
@@ -193,6 +194,21 @@ export function newSlide(editor: Editor, layout: SlideLayoutId | null, after?: s
 export function moveSlide(editor: Editor, id: string, slot: number): void {
   const patches = reorderPatches(allFrames(editor), id, slot);
   if (patches.length) editor.transact(() => patches.forEach(({ id: fid, index }) => editor.update<FrameElement>(fid, { index })));
+}
+
+/**
+ * "Sort by position": the presentation order follows where the frames sit on the board (rows top to
+ * bottom, left to right), as one undo step. Nothing moves; only the order changes.
+ */
+export function sortFramesByPosition(editor: Editor): void {
+  if (!editor.can('editor')) return;
+  const patches = spatialOrderPatches(allFrames(editor));
+  if (!patches.length) {
+    editor.host.notify(t('framesAlreadyInBoardOrder'), 'info');
+    return;
+  }
+  editor.transact(() => patches.forEach(({ id, index }) => editor.update<FrameElement>(id, { index })));
+  editor.host.notify(t('framesSortedByPosition'), 'success', { action: { label: t('undo'), run: () => editor.undo() } });
 }
 
 /** Duplicates a slide with its contents (and notes, element content) right after it in the deck. */

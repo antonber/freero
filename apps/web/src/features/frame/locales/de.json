@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "Folien",
   "classicSlides": "Klassische Folien",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "Jeder Rahmen ist eine Folie. Fügen Sie einen mit Layout hinzu, um einen Foliensatz zu beginnen; Präsentation und PDF-Export folgen dieser Reihenfolge.",
   "viewersAndCommentersSeeThis": "Betrachter und Kommentierende sehen diesen Rahmen leer; sein Inhalt erreicht sie nie",
   "moveSlideEarlier": "Folie nach vorne verschieben",
-  "moveSlideLater": "Folie nach hinten verschieben"
+  "moveSlideLater": "Folie nach hinten verschieben",
+  "sortFramesByPosition": "Nach Position sortieren",
+  "framesSortedByPosition": "Die Frames folgen jetzt dem Board: Zeilen von oben nach unten, von links nach rechts.",
+  "framesAlreadyInBoardOrder": "Die Frames sind bereits in der Reihenfolge des Boards.",
+  "undo": "Rückgängig"
 }

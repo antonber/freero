@@ -1,6 +1,6 @@
-import { EyeOff, Frame, GalleryVertical, Maximize2, Presentation, SquarePen } from 'lucide-react';
+import { ArrowDownWideNarrow, EyeOff, Frame, GalleryVertical, Maximize2, Presentation, SquarePen } from 'lucide-react';
 import { defineCommands } from '@engine';
-import { applyLayout, frameSelection, newSlide, selectedFrames, setSkipped, zoomToFrame } from './lib/actions';
+import { allFrames, applyLayout, frameSelection, newSlide, selectedFrames, setSkipped, sortFramesByPosition, zoomToFrame } from './lib/actions';
 import { FILMSTRIP_ID } from './lib/Filmstrip';
 import { editSlide } from './lib/slideEditor';
 import { SLIDE_LAYOUTS, type SlideLayoutId } from './lib/layouts';
@@ -66,6 +66,18 @@ export default defineCommands([
     detail: (editor) => (editor.getBottomDock() === FILMSTRIP_ID ? '(on)' : ''),
     run(editor) {
       editor.openBottomDock(editor.getBottomDock() === FILMSTRIP_ID ? null : FILMSTRIP_ID);
+    },
+  },
+  {
+    // The presentation order from where frames sit on the board: rows top to bottom, left to right
+    // (a board imported from Miro keeps its frames' places but not always their order).
+    id: 'frame.sortByPosition',
+    icon: ArrowDownWideNarrow,
+    label: t('sortFramesByPosition'),
+    menus: ['board'],
+    when: (editor) => allFrames(editor).length > 1,
+    run(editor) {
+      sortFramesByPosition(editor);
     },
   },
   {

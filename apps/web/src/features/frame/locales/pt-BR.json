@@ -103,7 +103,11 @@
     "eachFrameIsASlide",
     "viewersAndCommentersSeeThis",
     "moveSlideEarlier",
-    "moveSlideLater"
+    "moveSlideLater",
+    "sortFramesByPosition",
+    "framesSortedByPosition",
+    "framesAlreadyInBoardOrder",
+    "undo"
   ],
   "slides": "Slides",
   "classicSlides": "Slides clássicos",
@@ -208,5 +212,9 @@
   "eachFrameIsASlide": "Cada moldura é um slide. Adicione uma com um layout para começar uma apresentação; a apresentação e a exportação em PDF seguem esta ordem.",
   "viewersAndCommentersSeeThis": "Leitores e comentaristas veem esta moldura vazia; o conteúdo dela nunca chega até eles",
   "moveSlideEarlier": "Mover slide para antes",
-  "moveSlideLater": "Mover slide para depois"
+  "moveSlideLater": "Mover slide para depois",
+  "sortFramesByPosition": "Ordenar por posição",
+  "framesSortedByPosition": "Os quadros agora seguem o quadro branco: linhas de cima para baixo, da esquerda para a direita.",
+  "framesAlreadyInBoardOrder": "Os quadros já estão na ordem do quadro branco.",
+  "undo": "Desfazer"
 }
