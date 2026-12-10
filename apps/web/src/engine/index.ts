@@ -84,6 +84,8 @@ export type { DocThread, DocCommentMessage, CommentAuthor } from './docs/comment
 
 // Renders an element's rich-text field; switches to the shared editor while editing.
 export { ElementText } from './text/ElementText';
+// Whether an item's own text still reads at a zoom (instead of a fixed zoom where it turns into lines).
+export { READABLE_TEXT_PX, textReadable } from './text/readable';
 // [additive] Dark mode at paint time (canvas/theme.ts): default inks light on the live canvas;
 // an item's inks follow what is shown behind it (useCanvasInk, canvas/backdrop.ts).
 export { canvasInk, canvasPaper, isLightSurface, isDefaultInk, useCanvasInk } from './canvas/theme';

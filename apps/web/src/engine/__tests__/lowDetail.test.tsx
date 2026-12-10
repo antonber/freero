@@ -155,6 +155,16 @@ describe('low detail', () => {
     expect(drawn(world)).toEqual(['low ×1', b, table, 'low ×1', huge]);
   });
 
+  it('a note whose text still reads on screen keeps it zoomed out, while a note the same size full of small print turns into lines', () => {
+    const { board, ed } = setup();
+    // 600 units at 10% is 60 px on screen, well under LOW_DETAIL_MAX_PX: only the text decides.
+    const words = ed.create({ ...sticky(), x: 0, y: 0, w: 600, h: 600, text: 'Ship it' } as NewElement<'sticky'>);
+    ed.create({ ...sticky(), x: 700, y: 0, w: 600, h: 600, text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, '.repeat(12) } as NewElement<'sticky'>);
+    const world = mount(board.world(0));
+    act(() => ed.setCamera({ x: -100, y: -100, zoom: 0.1 }));
+    expect(drawn(world)).toEqual([words, 'low ×1']);
+  });
+
   it('marks each item selected and unselected as the selection changes', () => {
     const { board, ed } = setup();
     const ids = [0, 1, 2].map((i) => ed.create({ ...sticky(), x: i * 300, y: 0 }));

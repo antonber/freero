@@ -12,6 +12,7 @@ import type { ChildPresentation, DecorationDefinition, Insets, Rect } from '../a
 import type { EngineCore } from '../runtime/core';
 import type { UiState } from '../state/uiStore';
 import { drawsLowDetail } from './detail';
+import { textReadable } from '../text/readable';
 import { LowDetailLayer } from './LowDetailLayer';
 import { backdrops } from './backdrop';
 import type { Backdrop } from './theme';
@@ -225,6 +226,8 @@ function lowDetailRuns(
       id !== editingId &&
       !moves?.has(id) &&
       drawsLowDetail(true, el.w, el.h, zoom, typeof max === 'function' ? max(el as never) : max) &&
+      // Its text would still read on screen: drawn in full, text and all.
+      !(def.textField && textReadable(el, def.textField, zoom)) &&
       core.store.layerOf(id) !== 'private';
     if (low) {
       if (!run) out.push((run = leaving ? { ids: [], painted: [] } : { ids: [] }));

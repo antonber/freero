@@ -1,16 +1,13 @@
 import { Shapes as ShapesIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { looksLikeMermaid, looksLikePlantUml, type ShapeElement, type ShapeKind } from '@freero/shared';
-import { canvasInk, defineElement, ElementText, useCanvasInk, richTextToPlain, type ElementRenderProps, type LowDetailPaint, type NewElement } from '@engine';
+import { canvasInk, defineElement, ElementText, textReadable, useCanvasInk, richTextToPlain, type ElementRenderProps, type LowDetailPaint, type NewElement } from '@engine';
 import { anchorOnOutline, classDividers, ENTITY_FONT, ENTITY_LINE, ENTITY_PAD, entityDivider, hitShape, insetPaths, outlineToward, textBox } from './lib/geometry';
 import { DEFAULT_SIZE } from './lib/constants';
 import { shapeDefaults } from './lib/actions';
 import { decodeDrag, insertShape } from './lib/insert';
 import { t } from './messages';
 import './shape.css';
-
-/** Below this zoom text is unreadable: skip laying it out (big boards stay fast). */
-const LOD_ZOOM = 0.12;
 
 function dashArray(style: ShapeElement['strokeStyle'], sw: number): string | undefined {
   if (style === 'dashed') return `${Math.max(6, sw * 3)} ${Math.max(4, sw * 2)}`;
@@ -75,7 +72,8 @@ const ShapeView = memo(function ShapeView({ element, zoom }: ElementRenderProps<
           />
         )}
       </svg>
-      {zoom >= LOD_ZOOM && (
+      {/* Text too small to read on screen isn't laid out at all (big boards stay fast). */}
+      {textReadable(textEl, 'text', zoom, { padding: pad, ...(entity && element.fontSize === 'auto' ? { fontSize: ENTITY_FONT } : {}) }) && (
         <div className="fr-shape__text" style={{ left: tb.x, top: tb.y, width: tb.w, height: tb.h }}>
           {entity ? (
             <ElementText
