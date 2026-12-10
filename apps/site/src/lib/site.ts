@@ -22,6 +22,8 @@ export const APP = {
   connect: '/settings/connect',
   /** Apps & agents (#87): everything that connects; `/apps/<id>` is one entry's connect step. */
   apps: '/apps',
+  /** Suggestions people post and vote on (server modules/ideas); readable signed out. */
+  ideas: '/ideas',
 } as const;
 
 export const SITE_NAME = 'Freero';

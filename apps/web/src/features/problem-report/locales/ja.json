@@ -1,6 +1,8 @@
 {
   "@@unreviewed": [
-    "reportAProblem"
+    "reportAProblem",
+    "whatsNew"
   ],
-  "reportAProblem": "問題を報告…"
+  "reportAProblem": "問題を報告…",
+  "whatsNew": "新機能"
 }

@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "無題のフレーム",
   "couldNotChangeEmbedding": "埋め込み設定を変更できませんでした",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "先にリンクを「編集可」にしてください。ゲストは編集用リンクからのみ編集できます。",
   "errors.guest_removed": "ボードの所有者があなたをこのボードから削除しました。",
   "verifyEmail.sent": "{email} に送信しました。届くまで数分かかることがあります。受信トレイにない場合は、迷惑メールフォルダーを確認してください。勤務先のアドレスでは、新しい送信者からのメールが検疫（隔離）されることがあります。そこで Freero からのメールを探すか、IT 担当者に受信の許可を依頼してください。",
-  "verifyEmail.limited": "すでに複数のリンクを送信しています。有効なのは最新のリンクだけです。迷惑メールや検疫（隔離）フォルダーで Freero からのメールを確認するか、{unit, select, minutes {{count, plural, other {#分}}後に} seconds {{count, plural, other {#秒}}後に} other {しばらくしてから}}もう一度お試しください。"
+  "verifyEmail.limited": "すでに複数のリンクを送信しています。有効なのは最新のリンクだけです。迷惑メールや検疫（隔離）フォルダーで Freero からのメールを確認するか、{unit, select, minutes {{count, plural, other {#分}}後に} seconds {{count, plural, other {#秒}}後に} other {しばらくしてから}}もう一度お試しください。",
+  "whatsNew": "新機能"
 }

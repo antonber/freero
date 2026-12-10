@@ -1153,6 +1153,49 @@ tbody th code {
   vertical-align: middle;
 }
 
+/* ---- What's new (/changelog) ---- */
+.change {
+  padding-block: 18px;
+  border-block-end: 1px solid var(--fr-line);
+  scroll-margin-top: 90px;
+}
+.change:last-child {
+  border-block-end: 0;
+}
+.change h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.change p {
+  margin: 0;
+  color: var(--fr-ink-2);
+}
+.change .change__more {
+  margin-block-start: 8px;
+  font-size: 15px;
+}
+.change__kind {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  background: var(--fr-surface-3);
+  color: var(--fr-ink-2);
+}
+.change__kind--new {
+  background: var(--fr-primary-soft);
+  color: var(--fr-primary-press);
+}
+.change__kind--improved {
+  background: var(--fr-success-soft);
+  color: var(--fr-success);
+}
+
 /* ---- Comparison sources ---- */
 .sources {
   padding-left: 1.4em;

@@ -106,6 +106,7 @@ function SiteFooter() {
         ['/vs', 'Compare'],
         ['/answers', 'Answers'],
         ['/facts', 'Key facts'],
+        ['/changelog', 'What’s new'],
         ['/about', 'About'],
       ],
     },

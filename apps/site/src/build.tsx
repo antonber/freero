@@ -15,6 +15,7 @@ import { Document } from './components/Document';
 import { ASSETS_PREFIX, emitAsset, emittedAssets, resetAssets, SRC_DIR } from './lib/assets';
 import { LOGO_SVG } from './lib/brand';
 import type { PageDef } from './lib/define';
+import { changelogAtom } from './lib/changelog';
 import { llmsFullTxt, llmsTxt } from './lib/llms';
 import { logoPng, ogImage } from './lib/og';
 import { crumbsOf, jsonLdFor, LOGO_PNG_PATH, robotsTxt, sitemaps } from './lib/seo';
@@ -146,6 +147,9 @@ export async function buildSite(outDir = DEFAULT_OUT): Promise<BuildResult> {
   }
   write('robots.txt', robotsTxt());
   files.push({ path: '/robots.txt', file: 'robots.txt', type: 'text/plain' });
+  // What's new (lib/changelog.ts) as an Atom feed, for feed readers.
+  write('changelog.xml', changelogAtom());
+  files.push({ path: '/changelog.xml', file: 'changelog.xml', type: 'application/atom+xml' });
   // For agents (llmstxt.org): what Freero is, its MCP endpoint, sign-in and tools.
   for (const [name, text] of [
     ['llms.txt', llmsTxt(pages)],

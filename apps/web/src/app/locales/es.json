@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "Marco sin título",
   "couldNotChangeEmbedding": "No se pudo cambiar la inserción",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "Primero configura el enlace como «Puede editar»: los invitados solo editan mediante un enlace de edición.",
   "errors.guest_removed": "El propietario del tablero te quitó de este tablero.",
   "verifyEmail.sent": "Enviado a {email}. Puede tardar unos minutos en llegar. ¿No está en tu bandeja de entrada? Revisa spam o correo no deseado. Las direcciones de trabajo a veces retienen en cuarentena el correo de remitentes nuevos: busca ahí un mensaje de Freero o pide a tu equipo de TI que lo deje pasar.",
-  "verifyEmail.limited": "Ya te hemos enviado varios enlaces y solo funciona el más reciente. Busca un mensaje de Freero en spam o en cuarentena, o vuelve a intentarlo {unit, select, minutes {en {count, plural, one {# minuto} other {# minutos}}} seconds {en {count, plural, one {# segundo} other {# segundos}}} other {más tarde}}."
+  "verifyEmail.limited": "Ya te hemos enviado varios enlaces y solo funciona el más reciente. Busca un mensaje de Freero en spam o en cuarentena, o vuelve a intentarlo {unit, select, minutes {en {count, plural, one {# minuto} other {# minutos}}} seconds {en {count, plural, one {# segundo} other {# segundos}}} other {más tarde}}.",
+  "whatsNew": "Novedades"
 }

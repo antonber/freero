@@ -1,4 +1,4 @@
-import { Lightbulb, MessageSquareWarning } from 'lucide-react';
+import { Lightbulb, MessageSquareWarning, Sparkles } from 'lucide-react';
 import { defineCommands } from '@engine';
 
 import { t } from './messages';
@@ -28,6 +28,18 @@ export default defineCommands([
     when: (editor) => !!editor.host.reportProblem,
     run() {
       window.open('/ideas', '_blank', 'noopener');
+    },
+  },
+  // What's new on freero.app (the site's /changelog), beside the ideas many of its entries came from.
+  {
+    id: 'problem-report.whatsNew',
+    icon: Sparkles,
+    label: t('whatsNew'),
+    menus: ['board'],
+    minRole: 'viewer',
+    when: (editor) => !!editor.host.reportProblem,
+    run() {
+      window.open('/changelog', '_blank', 'noopener');
     },
   },
 ]);

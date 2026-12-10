@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "Cadre sans titre",
   "couldNotChangeEmbedding": "Impossible de modifier l’intégration",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "Réglez d’abord le lien sur « Peut modifier » : les invités ne modifient que par un lien de modification.",
   "errors.guest_removed": "Le propriétaire du tableau vous a retiré de ce tableau.",
   "verifyEmail.sent": "Envoyé à {email}. L’arrivée peut prendre quelques minutes. Pas dans votre boîte de réception ? Vérifiez les spams ou courriers indésirables. Les adresses professionnelles mettent parfois en quarantaine les messages de nouveaux expéditeurs : cherchez-y un message de Freero, ou demandez à votre service informatique de le laisser passer.",
-  "verifyEmail.limited": "Nous vous avons déjà envoyé plusieurs liens, et seul le plus récent fonctionne. Cherchez un message de Freero dans les spams ou la quarantaine, ou réessayez {unit, select, minutes {dans {count, plural, one {# minute} other {# minutes}}} seconds {dans {count, plural, one {# seconde} other {# secondes}}} other {plus tard}}."
+  "verifyEmail.limited": "Nous vous avons déjà envoyé plusieurs liens, et seul le plus récent fonctionne. Cherchez un message de Freero dans les spams ou la quarantaine, ou réessayez {unit, select, minutes {dans {count, plural, one {# minute} other {# minutes}}} seconds {dans {count, plural, one {# seconde} other {# secondes}}} other {plus tard}}.",
+  "whatsNew": "Nouveautés"
 }

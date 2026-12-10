@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "Moldura sem título",
   "couldNotChangeEmbedding": "Não foi possível alterar a incorporação",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "Defina primeiro o link como “Pode editar”: convidados só editam por um link de edição.",
   "errors.guest_removed": "O proprietário do quadro removeu você deste quadro.",
   "verifyEmail.sent": "Enviado para {email}. Pode levar alguns minutos para chegar. Não está na caixa de entrada? Verifique o spam ou lixo eletrônico. Endereços de trabalho às vezes retêm em quarentena e-mails de remetentes novos: procure lá uma mensagem do Freero ou peça à equipe de TI para liberá-la.",
-  "verifyEmail.limited": "Já enviamos vários links para você, e só o mais recente funciona. Procure uma mensagem do Freero no spam ou na quarentena, ou tente de novo {unit, select, minutes {em {count, plural, one {# minuto} other {# minutos}}} seconds {em {count, plural, one {# segundo} other {# segundos}}} other {mais tarde}}."
+  "verifyEmail.limited": "Já enviamos vários links para você, e só o mais recente funciona. Procure uma mensagem do Freero no spam ou na quarentena, ou tente de novo {unit, select, minutes {em {count, plural, one {# minuto} other {# minutos}}} seconds {em {count, plural, one {# segundo} other {# segundos}}} other {mais tarde}}.",
+  "whatsNew": "Novidades"
 }

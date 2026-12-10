@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "未命名框架",
   "couldNotChangeEmbedding": "无法更改嵌入设置",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "请先将链接设为“可编辑”：访客只能通过编辑链接进行编辑。",
   "errors.guest_removed": "白板所有者已将你移出此白板。",
   "verifyEmail.sent": "已发送到 {email}。可能需要几分钟才能收到。收件箱里没有？请查看垃圾邮件文件夹。工作邮箱有时会隔离新发件人的邮件：请在隔离区查找来自 Freero 的邮件，或请 IT 部门放行。",
-  "verifyEmail.limited": "我们已经给你发送了多个链接，只有最新的一个有效。请在垃圾邮件或隔离区查找来自 Freero 的邮件，或{unit, select, minutes {在 {count, plural, other {# 分钟}}后} seconds {在 {count, plural, other {# 秒}}后} other {稍后}}重试。"
+  "verifyEmail.limited": "我们已经给你发送了多个链接，只有最新的一个有效。请在垃圾邮件或隔离区查找来自 Freero 的邮件，或{unit, select, minutes {在 {count, plural, other {# 分钟}}后} seconds {在 {count, plural, other {# 秒}}后} other {稍后}}重试。",
+  "whatsNew": "新功能"
 }

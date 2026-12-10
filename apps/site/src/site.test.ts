@@ -8,6 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { INTEGRATIONS } from '@freero/shared';
 import { buildSite, SITE_PREFIXES } from './build';
 import { MatrixSection } from './lib/answers';
+import { CHANGES, changeId } from './lib/changelog';
 import { defineComparison, type ComparisonDef } from './lib/compare';
 import type { PageDef } from './lib/define';
 import { MCP_PROMPTS, MCP_TOOLS } from './lib/mcp';
@@ -284,6 +285,25 @@ describe('IndexNow submissions (scripts/indexnow.mjs)', () => {
     const changed = await sitemapUrls(read, `${HOST}/sitemap.xml`, { since: newest });
     expect(changed.length).toBeGreaterThan(0);
     expect(changed).toEqual(builtIndexable().filter((p) => p.updated >= newest).map((p) => `${HOST}${p.path === '/' ? '/' : p.path}`).sort());
+  });
+});
+
+describe('what’s new (/changelog and its feed)', () => {
+  it('the feed carries every entry, newest first, each linking to its own entry on the page on this host, and the page is dated by its newest entry', () => {
+    const feed = served('changelog.xml');
+    expect(manifest.files.find((f) => f.path === '/changelog.xml')?.file).toBe('changelog.xml');
+    const links = attr(feed, /<entry>[\s\S]*?<link rel="alternate" type="text\/html" href="([^"]+)"/g);
+    const dates = attr(feed, /<entry>[\s\S]*?<updated>([^<]+)<\/updated>/g);
+    expect(links).toHaveLength(CHANGES.length);
+    expect(dates).toEqual([...dates].sort().reverse());
+    const page = html.get('/changelog')!;
+    for (const link of links) {
+      expect(link.startsWith(`${HOST}/changelog#`), link).toBe(true);
+      expect(page.includes(`id="${link.split('#')[1]}"`), `${link} has no entry on /changelog`).toBe(true);
+    }
+    expect(new Set(CHANGES.map(changeId)).size, 'two entries share an anchor').toBe(CHANGES.length);
+    const newest = CHANGES.map((c) => c.date).sort().at(-1);
+    expect(pages.find((p) => p.path === '/changelog')?.updated).toBe(newest);
   });
 });
 

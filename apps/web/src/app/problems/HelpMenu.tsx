@@ -1,7 +1,7 @@
-// The "?" in the top bar of the dashboard and the settings page: help, "Report a problem…" and the ideas page.
+// The "?" in the top bar of the dashboard and the settings page: help, "Report a problem…", the ideas page and what's new.
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChartNoAxesColumn, CircleHelp, LifeBuoy, Lightbulb, MessageSquareWarning } from 'lucide-react';
+import { ChartNoAxesColumn, CircleHelp, LifeBuoy, Lightbulb, MessageSquareWarning, Sparkles } from 'lucide-react';
 import { IconButton, Menu, useToast } from '@ui';
 import { toggleAnalytics, useAnalyticsState } from '../analytics/bridge';
 import { PROBLEM_SHORTCUT, useProblemReport } from './ProblemReport';
@@ -27,6 +27,7 @@ export function HelpMenu({ size = 40, className }: { size?: 32 | 40; className?:
         items={[
           ...(available ? [{ id: 'problem', label: t('reportAProblem2'), icon: MessageSquareWarning, shortcut: PROBLEM_SHORTCUT, onSelect: () => open() }] : []),
           { id: 'ideas', label: t('suggestAnIdea'), icon: Lightbulb, onSelect: () => navigate('/ideas') },
+          { id: 'whatsNew', label: t('whatsNew'), icon: Sparkles, onSelect: () => window.open('/changelog', '_blank', 'noopener') },
           { id: 'support', label: t('helpAndSupport'), icon: LifeBuoy, onSelect: () => window.open('/support', '_blank', 'noopener') },
           // Where this server measures with Google Analytics: this browser's opt-out (a GPC / Do Not Track signal can't be overridden).
           ...(analytics

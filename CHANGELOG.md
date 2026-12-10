@@ -2,6 +2,8 @@
 
 Freero's releases. Each version is a git tag (`v0.1.0`) and a Docker image
 (`ghcr.io/antonber/freero:0.1.0`); `:latest` follows `main`, which is what https://freero.app runs.
+For what changed for people using the board, as it ships, see https://freero.app/changelog
+(written in `apps/site/src/lib/changelog.ts`).
 
 ## 0.1.1 — 2026-11-08
 

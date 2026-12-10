@@ -593,7 +593,8 @@
     "errors.guest_editing_needs_edit_link",
     "errors.guest_removed",
     "verifyEmail.sent",
-    "verifyEmail.limited"
+    "verifyEmail.limited",
+    "whatsNew"
   ],
   "untitledFrame": "Unbenannter Rahmen",
   "couldNotChangeEmbedding": "Einbettung konnte nicht geändert werden",
@@ -1188,5 +1189,6 @@
   "errors.guest_editing_needs_edit_link": "Stellen Sie den Link zuerst auf „Kann bearbeiten“: Gäste bearbeiten nur über einen Bearbeitungslink.",
   "errors.guest_removed": "Der Eigentümer des Boards hat Sie von diesem Board entfernt.",
   "verifyEmail.sent": "An {email} gesendet. Es kann ein paar Minuten dauern. Nicht im Posteingang? Sehen Sie im Spam- oder Junk-Ordner nach. Geschäftliche Adressen halten Mails von neuen Absendern manchmal in Quarantäne: Suchen Sie dort nach einer Nachricht von Freero, oder bitten Sie Ihre IT, sie freizugeben.",
-  "verifyEmail.limited": "Wir haben Ihnen bereits mehrere Links geschickt, und nur der neueste funktioniert. Sehen Sie im Spam-Ordner oder in der Quarantäne nach einer Nachricht von Freero, oder versuchen Sie es {unit, select, minutes {in {count, plural, one {# Minute} other {# Minuten}}} seconds {in {count, plural, one {# Sekunde} other {# Sekunden}}} other {später}} erneut."
+  "verifyEmail.limited": "Wir haben Ihnen bereits mehrere Links geschickt, und nur der neueste funktioniert. Sehen Sie im Spam-Ordner oder in der Quarantäne nach einer Nachricht von Freero, oder versuchen Sie es {unit, select, minutes {in {count, plural, one {# Minute} other {# Minuten}}} seconds {in {count, plural, one {# Sekunde} other {# Sekunden}}} other {später}} erneut.",
+  "whatsNew": "Neuigkeiten"
 }
